@@ -16,7 +16,13 @@ references: references.yaml
 
 ## Abstract
 
-*Step 2 drafts this early, stating the three points of the paper in order. It is the template for every other section. Step 8 revises it against the finished report. Keep this note below the working abstract until then.*
+Caseworkers deciding asylum claims read long case files, check country information and work to tight targets. Generative AI is now being tried on parts of that work. In 2024, the UK Home Office piloted two tools; one tool that summarizes interview transcripts, Asylum Case Summarization (ACS), and another that searches policy notes, Asylum Policy Search (APS), and reported time savings in small trials. This report asks whether generative AI can support a caseworker's reasoning without taking over the decision. We built the Case Reflection Assistant (CRA), a chat tool that reviews a caseworker's initial assessment of a fictional case. The Case Reflection Assistant (CRA) checks that assessment against eleven topic areas drawn from the refugee definition, and asks one open question for each area the assessment leaves out. It is designed never to state an outcome. We describe what the tool does at each step and which steps it could simplify. We also set out the risks that come with this, including omitted information, misquoted law and caseworkers skipping their own checks because they rely on the tool. Finally, we identify which decisions must stay with the caseworker and propose an experiment, comparing assessments written with the Good CRA and with the Bad CRA on either sides. No tests have yet been run, so the report shows what the tool could do and where it could fail, not how well it works.
+
+*Step 8 revises it against the finished report. Keep this note below the working abstract until then.*
+
+## What We Have Built
+
+Case Reflection Assistant (CRA) is a chat tool used with fictional asylum cases, built on Open AI's GPT-4-nano API. The caseworker chooses one of four cases and writes an initial assessment of whether the applicant may qualify for refugee status. The Case Reflection Assistant (CRA) then checks the assessment against eleven topic areas drawn from the Refugee definition in the 1951 Refugee Convention, from identity and nationality to country of origin information (*Table 1*). It checks whether each area is addressed, not whether the reasoning is correct. For each topic area the assessment leaves out, the Case Reflection Assistant (CRA) asks one open question and explains why it is asking. The caseworker answers, and the session ends with a recap of the questions and answers. Case Reflection Assistant is designated never to state, recommend or hint at an outcome: it questions the reasoning, and the caseworker decides.
 
 ## Introduction
 
