@@ -276,6 +276,43 @@ The five FRAMEWORK changes that set how a single decision is put to the user: th
 
 ### Evaluation of Workspace Effectiveness
 
+@tab-scores gives each report's score on each criterion. The workspace report met every criterion; the two chat reports met few in full and most in part. Neither chat report set a success criterion. Each reported its test error as a fact, with no measure named as deciding and no level to reach: Claude ended on "Its average error of 0.86 L/100 km is about 8% of the average fuel use", and Gemini "Achieved a Test RMSE of 1.0507 L/100 km, MAE of 0.7470 L/100 km (7.55% MAPE)". Neither cited a source for its methods. Claude rests its unit conversion on "the convention for this well-known dataset", and Gemini names "UCI Auto MPG" in its title without a reference. Both used the test data more than once. Claude chose its model by cross-validation but also compared models on the test data: "gradient boosting was slightly ahead in cross-validation and random forest slightly ahead on the test set". Gemini described "the untouched 20% test set" and then recommended the "Gradient Boosting Regressor (lowest holdout error, Test MAE = 0.75 L/100 km)", choosing between models on the test data.
+
+Both chats compared several models on the same folds, starting from a simple one. Claude compared "a mean-only baseline, linear regression, ridge regression, random forest and gradient boosting" with 5-fold cross-validation, and Gemini's report says "Six distinct regression architectures were benchmarked using 10-fold cross-validation". Both stated their data decisions with reasons. Claude filled the missing horsepower values "with the median inside the modelling pipeline", and Gemini excluded the car name "to prevent overfitting on individual model trims".
+
+::: table {#tab-scores}
+Scores of the workspace report and the two chat reports on each criterion, with the counts for the book's criteria and for ours.
+| # | Criterion | Workspace | Claude | Gemini |
+| --- | --- | --- | --- | --- |
+| 1 | Problem defined before modelling | Yes | Partly | Partly |
+| 2 | Baseline | Yes | Yes | Partly |
+| 3 | Test data used once | Yes | Partly | No |
+| 4 | Models compared fairly, starting simple | Yes | Yes | Yes |
+| 5 | Uncertainty of the result | Yes | Partly | Partly |
+| 6 | Data decisions stated | Yes | Yes | Yes |
+| 7 | Leakage prevented | Yes | Partly | Partly |
+| 8 | Choices attributed | Yes | Partly | Partly |
+| 9 | Sources given | Yes | No | No |
+| 10 | Honest conclusion | Yes | Partly | Partly |
+| 11 | Reproducible | Yes | Partly | No |
+| | Book's criteria (1–5, 7, 10): Yes / Partly / No | 7 / 0 / 0 | 2 / 5 / 0 | 1 / 5 / 1 |
+| | Our criteria (6, 8, 9, 11): Yes / Partly / No | 4 / 0 / 0 | 1 / 2 / 1 | 1 / 1 / 2 |
+| | All eleven: Yes / Partly / No | 11 / 0 / 0 | 3 / 7 / 1 | 2 / 6 / 3 |
+:::
+
+@tab-shared gives the test errors of the recommended models on the workspace's 78 test cars. All four models had errors well below the average guess. Gemini's tuned extra trees had the lowest errors of the four. Every interval for a chat model's difference from the workspace model includes zero, except Gemini's tuned extra trees on mean absolute error, whose interval ends at −0.00.
+
+::: table {#tab-shared}
+Test errors of the recommended models on the workspace's split (314 training cars, 78 test cars), in litres per 100 km, with 95 % bootstrap intervals over the test cars, and each model's difference from the workspace model on the same resamples. Gemini's two models are rebuilt from the settings its report states.
+| Model | Root mean squared error (95 % interval) | Difference from the workspace (95 % interval) | Mean absolute error (95 % interval) | Difference from the workspace (95 % interval) |
+| --- | --- | --- | --- | --- |
+| Average fuel use of the training cars | 3.66 (3.16 to 4.16) | +2.58 (+2.04 to +3.12) | 3.02 (2.56 to 3.49) | +2.21 (+1.72 to +2.71) |
+| Workspace: k-nearest neighbours | 1.08 (0.87 to 1.29) | — | 0.81 (0.66 to 0.98) | — |
+| Claude: tuned gradient boosting, its procedure re-run | 1.13 (0.89 to 1.36) | +0.05 (−0.11 to +0.23) | 0.81 (0.64 to 0.99) | −0.00 (−0.14 to +0.15) |
+| Gemini: tuned extra trees, rebuilt | 0.93 (0.71 to 1.16) | −0.15 (−0.38 to +0.08) | 0.66 (0.53 to 0.82) | −0.15 (−0.29 to −0.00) |
+| Gemini: gradient boosting, default settings, rebuilt | 1.13 (0.92 to 1.34) | +0.05 (−0.16 to +0.26) | 0.86 (0.70 to 1.03) | +0.05 (−0.11 to +0.21) |
+:::
+
 ## Discussion
 
 *Step 7, written straight after the Introduction: where the three points are answered. Ideally five paragraphs and no sub-headings: one per point in the order of the Methods, then the limitations, then looking ahead, linking back to the literature in the Introduction.*

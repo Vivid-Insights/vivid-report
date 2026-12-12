@@ -362,6 +362,19 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
   - W23, 11 November: after Student Dropout.
   - W26, 15 November, and W28, 17 November: within Auto MPG, 11 to 17 November in its appendix.
 
+### Examples 1 and 2, C's `Results`: scores, quotes and shared split (Tables 9 and 10 on the page)
+
+- **Agreed with the author (12 December 2026):** C's `Results` shows how the work was done first, then the test errors. The limits (the scorer, one dataset, the reconstructions) are left to the Discussion.
+- **Table 9, the scores:** from the `Summary` table of `scores.md`, by `Code/tab_scores.py`. The bold is taken off, and three total rows are added: the book's criteria (1–5, 7, 10), ours (6, 8, 9, 11), and all eleven, checked against the file's own total.
+- **Table 10, the shared split:** from the `Results` table of `shared_split.md`, by `Code/tab_shared_split.py`. The numbers are as the file gives them, each error with its interval in brackets, the models named more shortly, and minus signs written "−".
+- **Quotes from the chat reports:** eleven short quotes inside sentences, chosen with the author, each checked by `Code/check_c_quotes.py` against its source and against the report.
+  - Claude's are checked against `Claude report.md`.
+  - Gemini's are checked against `Code/outputs/evaluation/gemini_report.txt`. That text was extracted once from `Gemini Report.pdf` by `Code/extract_gemini_text.py`, run with the Agentic ML Advisor's environment (pymupdf 2.2), since this workspace's environment has no PDF reader.
+  - PDF SHA-256 0399be31…5003, the same as recorded when it was copied; text SHA-256 a7acdf06…3a38 (`gemini_report.sha256`).
+  - The PDF breaks words across lines, as "cross-" and "validation", so before checking, a hyphen at the end of a line is joined to the next line without a space, and other white space is made one space (the author's note, 12 December 2026). Nothing in the extracted file is changed.
+- **Shortened by me:** Gemini's sentence goes on after "(7.55% MAPE)" with "and R2 = 0.9089"; the quote stops before it, because the extraction writes R² as "R2". The text says four measures were reported only in the description of `scores.md`, not in the report.
+- **Corrected in the text before it was shown:** "every interval for a difference from the workspace model includes zero" became "a chat model's difference", since the average guess's interval does not include zero.
+
 
 ## Log
 
@@ -388,6 +401,7 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
 | 17 | 12 December 2026. Table 7: "The author, as a beginner user"; the change-ID column taken out of the report, with the IDs kept in this Appendix and in `decision_format_ids.md`. "No user outside the project has worked through the workspace" goes to the Discussion's limitations, not B's `Results` (`Framing`). Closing checks for step 4 done: B's `Methods` read against the commits and records, and the form compared with the specimen. The differences are listed in `Method Facts`, notes, for the author to decide. | `Report.md` (`Results`); `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Framing`; `Method Facts` |
 | 18 | 12 December 2026. The author's decisions on the step 4 check. The rerun ran under the first five method changes, and reported the F2 reference the sixth made a rule; the times are recorded. W1's commit `52a163f` is recorded, and "Each change is a commit" is kept. The basis is a provenance tag for method changes, and book or not for the others. The template's convention covered the contract at first. "13 of the 28" is kept. Step 4 closed by the author. | `Report.md` (`Methods`); `Method Facts`; `Framing` |
 | 19 | 12 December 2026. Step 5 (point C) opened. C's `Methods` plan agreed and written in four paragraphs: two ways of getting an analysis, with the message quoted; the checklist, with the criteria table built and checked by `Code/tab_criteria.py`; who scored, and which chats, with Gemini's later addition and the exclusion of Copilot and DeepSeek said plainly; the shared split. The page renumbers the tables: the criteria are Table 3. | `Report.md` (`Methods`); `Code/tab_criteria.py`; `Code/outputs/tables/criteria.md`; `Method Facts`; `Framing` |
+| 20 | 12 December 2026. C's `Results`, agreed with the author and written: how the work was done (Table 9, the scores, with eleven short quotes from the two chat reports, checked by `Code/check_c_quotes.py`), then the test errors on the shared split (Table 10). Gemini's PDF text extracted once with the Agentic ML Advisor's environment. The limits are left to the Discussion. | `Report.md` (`Results`); `Code/extract_gemini_text.py`, `check_c_quotes.py`, `tab_scores.py`, `tab_shared_split.py`; `Code/outputs/`; `Workings` |
 
 ## Code Summary
 
@@ -433,6 +447,10 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
   - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_criteria.py`.
   - Reads the `Criteria` table of `Attachments/Agentic-ML-Advisor/Code/outputs/evaluation/scoring_checklist.md` and keeps it word for word.
   - Writes `Code/outputs/tables/criteria.md` and checks the report's `tab-criteria` row for row.
+- **`Code/extract_gemini_text.py`**: extracts the text of `Gemini Report.pdf` once, unchanged, to `Code/outputs/evaluation/gemini_report.txt`, with checksums in `gemini_report.sha256`. It is run with the Agentic ML Advisor's environment, which has pymupdf; the command is in its docstring.
+- **`Code/check_c_quotes.py`**: checks the eleven quotes in C's `Results` word for word against the Claude report and the extracted Gemini text, and against the report. A hyphen at a line end is joined to the next line first.
+- **`Code/tab_scores.py`**: Table 9, the scores, from `scores.md`, with totals for the book's criteria and ours; checks the report's `tab-scores`.
+- **`Code/tab_shared_split.py`**: Table 10, the shared-split errors, from `shared_split.md`; checks the report's `tab-shared`.
 - **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References
