@@ -108,6 +108,7 @@ Nothing else for now (author, 12 December 2026).
 - The definition of FRAMEWORK change ends its second sentence with "; the contract asks for it to be recorded with its date and reason", at the author's wording (first "and recorded with its date and reason", changed by the author on 12 December 2026 so that it does not claim more than the record shows). The `Methods`' third paragraph says how the recording was done in practice: each change a commit with its date; the author's notes file assembled on 17 November from the commits, with every entry now giving its reason; and all changes from 16 October gathered into one table on 28 November.
 - The two notes files are copied into `Attachments/`.
 - The `Methods` gives only which version of the method rules each analysis ran under. The stages of how decisions are put to the user go to B's `Results`.
+- **To step 7 (the Discussion's limitations), not in B's `Results` (author, 12 December 2026):** no user outside the project has worked through the workspace.
 - **To step 7 (the Discussion's limitations):** the code version in a Decision Record can differ from the repository's by line endings (DR-35; see `Method Facts`). Also no one outside the project has checked the rules against the book, and the interim cores were not reviewed.
 - **For later work on the shared core:** [I] thresholds as named constants (see `Method Facts`).
 
@@ -212,6 +213,19 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 - **The core's version in DR-35 (decision: note it, and flag it for the Discussion's limitations, step 7).** DR-35 gives `core_recommend.py` the SHA-256 63165b95…, which is the file on disk with Windows line endings. The same code as committed, with Unix line endings, has SHA-256 ede6c1d1…. A reader who clones the repository gets the second value, so the code version a record names cannot always be matched byte for byte from the repository.
 - **The user-involvement values (decision: add "or none").** The guide's §24.3 has none, informed, asked and approved. The `Methods` now names all four.
 - **Facts resting on the Whole-Project Report.** Tables 1 and 2 were read against the analyses' own records: the training and test counts, the 39,088 Sepsis patients, the eleven Heart Failure inputs, hours 7 to 54, and seed 2026. All match.
+
+Notes from the check at the close of step 4 (12 December 2026), B's `Methods` read against the records. The author's decisions are still to come.
+- **The Heart Failure rerun and M6.**
+  - The `Methods` says the rerun ran under the first six method changes, as the Whole-Project Report does.
+  - Its commits run from 16:04 to 21:25 on 28 October, with a pointer edit on 29 October at 09:08. Its appendix records only 28 October. M5 was committed at 15:59 that day, just before the rerun began. M6 (`2a821ed`) was committed on 30 October at 11:50, after the rerun was finished, and no later commit touches the rerun.
+  - By the records, the rerun ran under the first five. It already reports the flag-everyone F2 as context, which M6 then wrote into the guide.
+- **Mobile Price and M5.** Mobile Price was worked through on 28 October, 09:36 to 16:04. Its recommendation (DR-21, 14:41) came before M5 (15:59), so "ran under the first four" holds.
+- **Sepsis** ran from 15 to 27 October, with M2 to M4 made on its last day. The Whole-Project Report says its first diagnosis pass was re-run after M4. "Ran under the first four" holds.
+- **The original Heart Failure analysis** was worked through on 14 October; the later dates in its records are review edits (26 October). "Ran before any of them" holds.
+- **"Each change is a commit."** 36 of the 37 rows of `framework_changes.md` name a commit. W1 (David, 16 October, purpose section and report template) names none.
+- **"Its basis as a provenance tag."** Only the method changes have a tag ([B→I] or [I]). The workspace changes' basis is "ours" or "cites a book page".
+- **"The workspace began as David Sumpter's … template, which also gives the way to change it: a message … changes the contract, the guide's Part II or the core."** The first commit (`1932529`) has the FRAMEWORK convention for the contract. The guide's Part II and the core were brought under it later, as the contract stood at `3ba97f5`.
+- **Committed on its own.** In Auto MPG the author asked the agent not to commit, and not to add entries to `Notes/Davids Changes.md`. So, for example, the option rule (W26) was added to the contract on 14 November and committed on 15 November. The definition says "the contract asks for it to be recorded", which covers this.
 
 ## Workings
 
@@ -323,7 +337,8 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 - **The rule for the rows:** the changes that alter how a single decision is put to the user, that is, the message, the question and its options. Left out:
   - W22 (at most two numbers per message) and W24 (explain the user's own analysis);
   - the glossary (W7, W27), the welcome (W25), page references (W6), and the report's layout.
-- **The table:** made by `Code/tab_decision_format.py`. The change is given as `framework_changes.md` gives it, without the commit, and "Florentine" in "Prompted by" is written "the author".
+- **The table:** made by `Code/tab_decision_format.py`. The change is given as `framework_changes.md` gives it, without the commit. In "Prompted by", "Florentine" is written "the author", and "beginner use" "as a beginner user" (author, 12 December 2026).
+- **Change IDs, kept here and not in the report (author, 12 December 2026).** Table 7's rows, in order: W2, W4, W23, W26, W28. The same rows with their IDs are written to `Code/outputs/tables/decision_format_ids.md`.
 - **The dates behind the sentence, from `framework_changes.md` and the analyses' appendices (each checked by the script):**
   - W2, 27 October: the original Heart Failure analysis's last recorded date is 26 October, and Sepsis's last is 27 October.
   - W4, 3 November: after Mobile Price and the rerun, which end on 28 October, and before Student Dropout, on 10 November.
@@ -353,6 +368,7 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 | 14 | 12 December 2026. B's `Methods` closed by the author (definition reworded: "the contract asks for it to be recorded with its date and reason"). B's `Results`: the author's expectations checked ("the largest group", not "mostly"); the order of events behind screenshots 13, 13a and 13b read from the session. Example 1 written: Figure 2, three cropped panels, with the rule quoted as a `prompt` block and the lapse at 13a said plainly. | `Report.md` (`Results`); `Code/fig_option_rule.py`; `Code/outputs/figures/option_rule_*.png`; `Workings` |
 | 15 | 12 December 2026. The sentence on Figure 2b corrected by the author: the first attempt described the methods in plain words but missed the layout. B's `Results`, example 2: Table 6, the 37 FRAMEWORK changes by kind and theme, made and checked by `Code/tab_changes.py`, with the text on basis, what prompted the method changes, and the limit that 16 of David's 17 workspace changes came from his expected-goals analysis. | `Report.md` (`Results`); `Code/tab_changes.py`; `Code/outputs/tables/changes.md`; `Workings` |
 | 16 | 12 December 2026. Author: calendar dates taken out of the report body, except the dates of the chat reports. They are replaced by the order of events and the analysis that was running; Table 6's column becomes "After Student Dropout", checked against Student Dropout's records. The Figure 2b sentence reworded. B's `Results`, example 3: Table 7, five rows, no dates, with one sentence on which analysis ran under which change, checked against the analyses' recorded dates. | `Report.md` (`Methods`, `Results`); `Code/tab_changes.py`, `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Workings` |
+| 17 | 12 December 2026. Table 7: "The author, as a beginner user"; the change-ID column taken out of the report, with the IDs kept in this Appendix and in `decision_format_ids.md`. "No user outside the project has worked through the workspace" goes to the Discussion's limitations, not B's `Results` (`Framing`). Closing checks for step 4 done: B's `Methods` read against the commits and records, and the form compared with the specimen. The differences are listed in `Method Facts`, notes, for the author to decide. | `Report.md` (`Results`); `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Framing`; `Method Facts` |
 
 ## Code Summary
 
@@ -392,6 +408,7 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
   - Reads `framework_changes.md`, table B, and the six analyses' appendices, for their recorded dates.
   - Checks the order the report states (which analysis ran under which change).
   - Writes `Code/outputs/tables/decision_format.md` and checks the report's `tab-decision-format` row for row.
+  - Also writes `Code/outputs/tables/decision_format_ids.md`, the same rows with their change IDs, for this Appendix.
 - **`Code/tab_changes.py`** (changed): its last column is now "After Student Dropout", the changes dated after Student Dropout's last recorded date, still checked against the file's count of 7.
 - **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 

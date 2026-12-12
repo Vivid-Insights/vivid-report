@@ -4,7 +4,9 @@ Reads table B of `Code/outputs/project/framework_changes.md` as copied from comm
 Advisor (`Attachments/Agentic-ML-Advisor/`) and takes the rows W2, W4, W23, W26 and W28: the changes that
 alter how a single decision is put to the user (the message, the question and its options), agreed with
 the author on 12 December 2026. The change is given as the file gives it, without its commit; "Florentine"
-in the file's "Prompted by" is written "the author". No dates are shown; the file keeps them.
+in the file's "Prompted by" is written "the author", and "beginner use" "as a beginner user". No dates and
+no change IDs are shown in the report; the file keeps them, and `Code/outputs/tables/decision_format_ids.md`
+gives each row with its ID for the Appendix.
 
 Checks the sentence the report gives on which analysis ran under which change, against the dates each
 analysis's appendix records:
@@ -62,10 +64,16 @@ for name, ok in checks.items():
         raise SystemExit(f"Not borne out by the analyses' records: {name}")
     print(f"  checked: {name}")
 
-rows = ["| Change | What changed, as recorded | Prompted by |", "| --- | --- | --- |"]
+rows = ["| What changed, as recorded | Prompted by |", "| --- | --- |"]
+with_ids = ["| Change | What changed, as recorded | Prompted by |", "| --- | --- | --- |"]
 for c in ROWS:
     change = re.sub(r"\s*\(`[^)]*`\)\s*$", "", found[c][1])
     prompted = found[c][2].replace("Florentine's", "the author's").replace("Florentine", "the author")
-    rows.append(f"| {c} | {change} | {prompted[0].upper() + prompted[1:]} |")
+    prompted = prompted.replace("beginner use", "as a beginner user")
+    prompted = prompted[0].upper() + prompted[1:]
+    rows.append(f"| {change} | {prompted} |")
+    with_ids.append(f"| {c} | {change} | {prompted} |")
 
 write_and_check("decision_format", "tab-decision-format", rows)
+(Path(__file__).resolve().parent / "outputs" / "tables" / "decision_format_ids.md").write_text(chr(10).join(with_ids) + chr(10), encoding="utf-8")
+print("  table: Code/outputs/tables/decision_format_ids.md (with change IDs, for the Appendix)")
