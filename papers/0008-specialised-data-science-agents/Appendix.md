@@ -53,6 +53,14 @@
 
 Nothing else for now (author, 12 December 2026).
 
+**6. The Auto MPG analysis's Claudian chat (recorded in step 3, not copied).** Named by the author on 12 December 2026 as the source for the model used in Auto MPG.
+
+- **Where it is:** `C:\Users\user\.claude\projects\d--CoRE-AI-Research-Visit-human-agentic-data-analysis-human-agentic-data-analysis\f74e09a5-caf6-4e2f-8fc4-a93b82bdb032.jsonl`, Claude Code's saved session f74e09a5 for the workspace, with two subagent transcripts in the folder of the same name. 15,252,112 bytes; SHA-256 d6aca7a93721b01ab5a4ce880ecf964f5a1059adca434fb792b785c837e1fcad, read 12 December 2026.
+- **What it holds:** 5,186 entries from 12 November 2026 15:42 UTC to 25 November 2026 10:14 UTC. Every reply in it is from `claude-haiku-5-5`: 544 replies, written as 1,036 entries because Claude Code saves one reply as several entries, and 4 more entries (2 replies) in the subagents. No other model appears. 1,586 lines name the model: the 1,036 reply entries, 549 request entries and 1 attachment.
+- **Basis for the model statement in the `Methods`:** Claude Haiku 5.5 for the Auto MPG analysis rests on this session. Claude Opus 5.5 for the other analyses rests on the commit records of the repository: 37 commits from 23 September to 10 November 2026 carry a "Co-Authored-By: Claude Opus 5.5" trailer (9 of them "(1M context)"), and 2 commits, on 3 and 6 October 2026, carry "Claude Opus 5". Only 39 of the 261 commits name a model, and no commit from 11 to 17 November names one. The model was not recorded for each analysis.
+- **Not copied:** it is a full working session, 15 MB, and the report quotes nothing from it. Copy it into `Attachments/` if a conversation from it is quoted.
+- **Permission:** the author's own session.
+
 ## Framing
 
 *Step 2. The reader, the kind of report (method, application, evaluation), the three points of the paper and what will show each, whether the report has a `What We Have Built` section, and what was considered and set aside.*
@@ -80,6 +88,40 @@ Nothing else for now (author, 12 December 2026).
 - **Considered and set aside.**
   - "The user decides" as part of A: moved to the frame of the paper.
   - The six analyses' own results as a point (success criterion met in 4 of 6, selection confidence Low in 5): they are material for A and the applications, not a point.
+
+**Step 3, 12 December 2026: sub-headings, aims and models (author).**
+
+- **Sub-headings.** The `Methods` opens with *The workspace and the six analyses*, for what the three points share. Then, in the `Methods` and `Results`, the author's three titles from the Whole-Project Report, in its Title Case:
+  - A: *Book-Grounded AI Agent Decision Framework*;
+  - B: *Development of an Agentic AI Workspace*;
+  - C: *Evaluation of Workspace Effectiveness*.
+
+  Here the tag tally sits under A; in the Whole-Project Report it sits under B. The six analyses' splits and datasets go under the opening sub-heading.
+- **Aims, for the Introduction (step 6), not headings.** The author chose these wordings, checked against the material:
+  - A: Develop an AI agent whose rules are grounded in chapters 2, 3, 4 and 13 of Lindholm et al. (2026), *Machine Learning – A First Course for Engineers and Scientists*, each rule tagged as the book's advice, a fact from the book we turned into advice, or our own, and whose model choice is computed by code.
+  - B: Develop and refine an interactive, user-in-the-loop workspace that guides users through the supervised machine-learning workflow, revising the agent's rules and the way it works with the user through FRAMEWORK changes, the convention from David Sumpter's workspace template by which a message prefixed FRAMEWORK changes the agent's contract.
+  - C: Evaluate the workspace by comparing its Auto MPG report with the reports that two general-purpose AI chats, Claude and Gemini, wrote from the same data and a single request, against a checklist of eleven criteria written before their reports were read.
+- **What changed from the author's first wording of the aims:**
+  - A: "tagged as the book's or our own" names the three tags.
+  - B: "iteratively improve" became "revising", since the material does not show the changes made things better. "The FRAMEWORK method" became FRAMEWORK changes, a convention credited to David: it is already in the first commit of the repository, his "Data analysis workspace template" (`1932529`, 23 September 2026).
+  - C: "the same dataset and task" became the same data and a single request, against the checklist. The chats had 398 cars and one message; the workspace dropped six cars and took five steps with the user.
+- **Models and software.** Stated once, under the opening sub-heading of the `Methods`, with each provider. The basis for each model is in `Source Material` 6.
+- **Defined terms.** Decision Record, provenance tag and core, as definition blocks in the `Methods` and in `Terms` below. They are kept in this Appendix rather than in the shared `WRITING.md`: the rule for shared changes puts a paper's own terms in its Appendix, although `instructions.md` says to add them to `WRITING.md`. The contradiction in the contract is to be raised with David.
+- **The author's expectations for A's Results, with the corrections accepted:**
+  - Every rule applied is recorded with its source, the book or ours. This is a claim about rules, not about choices.
+  - 206 of the 329 rules applied trace to the book: 153 are its advice and 53 are book facts turned into advice.
+  - Within an analysis, the expected order was written before any model was fitted and the recommendation follows a fixed rule. Across the project the rules changed nine times, which A states by naming the rules' version for each analysis.
+  - Each Decision Record names its rules, their tags and the version of the code. No one outside the project has checked them against the book.
+
+## Terms
+
+*The terms this report depends on, used the same way throughout. Each is also a definition block in the `Methods`, where it is first used.*
+
+| Term | Meaning |
+| --- | --- |
+| Decision Record | The record the agent writes when a decision is made: the question, the evidence, the rules applied with their provenance tags, the decision, the user's involvement (quoting their answer when they were asked) and the version of the code that computed it (`ML Guide.md` §24). |
+| provenance tag | The label on each rule saying where it comes from: [B], the book's explicit advice; [B→I], a fact from the book that we turned into advice; or [I], our own inference or threshold (`ML Guide.md` §8). |
+| core | The code that computes the mechanical parts of the model choice: the admissible set, the prior ranking, the nested cross-validation, the selection confidence and the recommendation. The agent copies its outputs into the Decision Records unchanged. In these analyses it was an interim core, written by the agent for each analysis, approved by the user, and not reviewed by anyone else (`instructions.md`, `Machine Learning Scope and Reasoning`). |
 
 ## Literature
 
@@ -111,6 +153,7 @@ Nothing else for now (author, 12 December 2026).
 | 4 | 12 December 2026. Step 2: the author's three points checked against the attachments; corrections accepted; the user's decisions made the frame of the paper; reader, kind (method) and a `What We Have Built` section agreed. `provenance_tally.md` copied for A. Working abstract written into `Report.md`; the book added to `references.yaml` as `lindholm2026`. | `Framing`; `Report.md` (`Abstract`, `What We Have Built`); `references.yaml`; `Attachments/Agentic-ML-Advisor.sha256` |
 | 5 | 12 December 2026. Authors set in the front matter: Florentine Mukamana, David Sumpter, Mahi (name and affiliation to confirm). David and Mahi recorded as co-authors; Mahi's contribution to be described with Mahi. Step 2 closed by the author; the abstract's step note cut to its last two sentences. | `Report.md` (front matter, `Abstract`); `Source Material`; `Framing` |
 | 6 | 12 December 2026. Mahi's placeholders in the front matter replaced by `[CHECK: Mahi's full name]` and `[CHECK: Mahi's affiliation]`; Mahi's name, affiliation and contribution to be confirmed later with David and Mahi. | `Report.md` (front matter); `Source Material` |
+| 7 | 12 December 2026. Step 3 (point A) opened. Sub-headings agreed (the opening *The workspace and the six analyses*, then the author's three titles in Title Case) and put in the `Methods` and `Results`, still empty. Aims for the Introduction agreed. Models and software, with providers, written under the opening sub-heading. Decision Record, provenance tag and core written as definition blocks and in `Terms`. Auto MPG's Claudian session recorded as the source for Claude Haiku 5.5. | `Report.md` (`Methods`, `Results`); `Framing`; `Terms`; `Source Material` |
 
 ## Code Summary
 

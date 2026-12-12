@@ -39,9 +39,37 @@ AI agents can now carry out a data analysis from a single request: they choose a
 
 *Steps 3, 4 and 5, one point each — A, then B, then C — each written together with its Results: from the code and repository, thoroughly, with one sub-heading per point in the order of the Introduction, and every normative choice named.*
 
+### The workspace and the six analyses
+
+The agent is Claude Code, from Anthropic, run inside Obsidian through the Claudian plugin. It ran mainly on Anthropic's Claude Opus 5.5, and most of the Auto MPG analysis ran on Claude Haiku 5.5; the model was not recorded for each analysis. The analysis code runs in Python 3.12.15 with scikit-learn 1.9.1, pandas 3.0.5, NumPy 2.5.2 and SciPy 1.18.1, in an environment managed by uv. In the comparison, Claude (claude.ai), from Anthropic, was used on 25 November 2026 and Gemini, from Google, on 27 November 2026; the models behind them were not recorded.
+
+::: definition {#def-decision-record title="Decision Record"}
+The record the agent writes when a decision is made: the question, the evidence, the rules applied with their provenance tags, the decision, the user's involvement, quoting their answer when they were asked, and the version of the code that computed it.
+:::
+
+### Book-Grounded AI Agent Decision Framework
+
+::: definition {#def-provenance-tag title="Provenance tag"}
+The label on each rule saying where it comes from: [B], the book's explicit advice; [B→I], a fact from the book that we turned into advice; or [I], our own inference or threshold.
+:::
+
+::: definition {#def-core title="Core"}
+The code that computes the mechanical parts of the model choice: the admissible set, the prior ranking, the nested cross-validation, the selection confidence and the recommendation. The agent copies its outputs into the Decision Records unchanged. In these analyses it was an interim core, written by the agent for each analysis, approved by the user, and not reviewed by anyone else.
+:::
+
+### Development of an Agentic AI Workspace
+
+### Evaluation of Workspace Effectiveness
+
 ## Results
 
 *Steps 3, 4 and 5: the examples and evidence for each point, under the same sub-headings as the Methods, written in the same step as the point's Methods.*
+
+### Book-Grounded AI Agent Decision Framework
+
+### Development of an Agentic AI Workspace
+
+### Evaluation of Workspace Effectiveness
 
 ## Discussion
 
