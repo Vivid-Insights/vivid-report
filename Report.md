@@ -35,6 +35,16 @@ AI agents can now carry out a data analysis from a single request: they choose a
 
 *Step 6, written after the Methods and Results: a review of the area in four to six paragraphs, citing at least 20 papers, building from the general to the specific, with one paragraph of background for each of the three points, in order.*
 
+[TO WRITE: Plan, paragraph 1 — the area. AI agents now carry out data analyses and research tasks from a request: writing code, choosing methods, reporting results. What this does to the people who ask: oversight is harder when the agent works faster than it can be followed; reliance and automation bias; the decisions a statistician used to make become the agent's. Leads to the frame of this report: which decisions stay with the user. Literature: agents for data science and research; human oversight of agents; over-reliance and critical thinking.]
+
+[TO WRITE: Plan, paragraph 2 — background to A, grounding an agent's rules and computing its choices. How agents are given domain rules (prompts, guidelines, retrieval from a trusted source, case-grounded clinical agents); language models' weakness at exact computation and the use of code or tools for it; attribution of what a system asserts to a source. Established practice for model choice and evaluation that a textbook sets out, and how it is often not followed (leakage, test data reused). Work that disagrees: automated machine learning that searches models without a person, and agents that choose methods freely.]
+
+[TO WRITE: Plan, paragraph 3 — background to B, building an agent's way of working through use. Agents and prompts are refined by iteration; guidelines for human–AI interaction; how novices and beginners work with data-science tools and explanations; cognitive forcing and asking the user to decide. Work that disagrees or warns: rules tuned on the cases that test them; specification by iteration instead of evaluation.]
+
+[TO WRITE: Plan, paragraph 4 — background to C, evaluating an analysis rather than a model. Reporting and reproducibility checklists for machine learning; leakage and the reproducibility of ML-based science; benchmarks of language-model data-science agents, which mostly score accuracy or task completion; language models as judges, and the bias of a judge towards its own or its builder's work. Work that disagrees: benchmarks in which one-request agents do well.]
+
+[TO WRITE: Plan, paragraph 5 — what this report does, in the order A, B, C, from the three aims recorded in Framing, without saying what was found.]
+
 ## Methods
 
 *Steps 3, 4 and 5, one point each — A, then B, then C — each written together with its Results: from the code and repository, thoroughly, with one sub-heading per point in the order of the Introduction, and every normative choice named.*

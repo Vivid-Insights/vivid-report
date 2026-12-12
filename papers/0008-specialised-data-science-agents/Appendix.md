@@ -169,6 +169,15 @@ Nothing else for now (author, 12 December 2026).
 
 | Work | Point or paragraph | Found by | Read | Cited |
 | --- | --- | --- | --- | --- |
+| Kapoor and Narayanan, "Leakage and the reproducibility crisis in ML-based science", arXiv:2207.07048 v1 (2022); published in *Patterns* 4, 100804 (2023), not opened | Paragraph 4 (C): leakage, test data | agent | arXiv v1: abstract and about a quarter of the full text. The PMC copy of the *Patterns* version was blocked; its numbers may differ from v1. | no |
+| Kapoor et al. (19 authors), "REFORMS: Consensus-based recommendations for machine-learning-based science", *Science Advances* 10(18), eadk3452 (2024), doi:10.1126/sciadv.adk3452 | Paragraph 4 (C): reporting checklists | agent | Abstract, front matter and the checklist (Table 1) in full; Methods onwards not read | no |
+| Zheng et al. (13 authors), "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 36, Datasets and Benchmarks (2023), arXiv:2306.05685 | Paragraph 4 (C): language models as judges; disagrees in part | agent | Abstract, and the full text up to section 4.3 (bias analysis and agreement results) | no |
+| Panickssery, Bowman and Feng, "LLM evaluators recognize and favor their own generations", arXiv:2404.13076 (2024) | Paragraph 4 (C): self-preference of a judge | agent | Abstract only; venue not confirmed | no |
+| Gu, Shang, Althoff, Wang and Drucker, "How do analysts understand and verify AI-assisted data analyses?", CHI 2024, doi:10.1145/3613904.3642497 | Paragraph 4 (C), or 1: checking an AI's analysis | agent | Abstract and about a quarter of the full text | no |
+| Huang et al. (11 authors), "DA-Code: Agent data science code generation benchmark for large language models", EMNLP 2024, 13487–13521, doi:10.18653/v1/2024.emnlp-main.748 | Paragraph 4 (C): benchmarks of data-science agents | agent | Abstract only | no |
+| Jing et al. (9 authors), "DSBench: How far are data science agents from becoming data science experts?", arXiv:2409.07703 (2024) | Paragraph 4 (C): benchmarks of data-science agents | agent | Abstract only; venue not confirmed | no |
+| Chan et al. (12 authors), "MLE-bench: Evaluating machine learning agents on machine learning engineering", arXiv:2410.07095 (2024; arXiv says "ICLR version") | Paragraph 4 (C): benchmarks of ML agents | agent | Abstract only; venue not confirmed | no |
+| Collins et al., TRIPOD+AI statement, *BMJ* 385 (2024) | Paragraph 4 (C): reporting checklists | agent | Not read: BMJ returned 403, PubMed blocked. Asked the author to download it. | no |
 
 ## Method Facts
 
