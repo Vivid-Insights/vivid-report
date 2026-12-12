@@ -111,6 +111,11 @@ Nothing else for now (author, 12 December 2026).
 - The `Methods` gives only which version of the method rules each analysis ran under. The stages of how decisions are put to the user go to B's `Results`.
 - **To step 7 (the Discussion's limitations), not in B's `Results` (author, 12 December 2026):** no user outside the project has worked through the workspace.
 
+**Paragraph rule for this paper (author, 13 December 2026), as in the Whole-Project Report.** Tables, figures, definitions and quoted outputs do not count as paragraphs.
+- `Methods` and `Results`: exactly three paragraphs for each of A, B and C. The opening `Methods` sub-section has at most three.
+- `Introduction`: five paragraphs. These are the area, the background to A, to B and to C, and what this paper does.
+- `Discussion`: five paragraphs, with no sub-headings. One each for A, B and C, one on the limits and one on next steps.
+
 **Step 5 closed by the author, 13 December 2026, and with it phase 3 (revise).** Points A, B and C each have their `Methods` and `Results`. Carried forward to step 7 (the Discussion's limitations), as agreed: the scorer is the agent that helped build the workspace, with no blind scorer yet; one dataset and one run of each chat; four criteria ours and two partly ours; Gemini's models rebuilt, and its settings tuned on its own split.
 
 **Step 5, 12 December 2026: C's `Methods` (author).**
@@ -178,6 +183,14 @@ Nothing else for now (author, 12 December 2026).
 | Jing et al. (9 authors), "DSBench: How far are data science agents from becoming data science experts?", arXiv:2409.07703 (2024) | Paragraph 4 (C): benchmarks of data-science agents | agent | Abstract only; venue not confirmed | no |
 | Chan et al. (12 authors), "MLE-bench: Evaluating machine learning agents on machine learning engineering", arXiv:2410.07095 (2024; arXiv says "ICLR version") | Paragraph 4 (C): benchmarks of ML agents | agent | Abstract only; venue not confirmed | no |
 | Collins et al., TRIPOD+AI statement, *BMJ* 385 (2024) | Paragraph 4 (C): reporting checklists | agent | Not read: BMJ returned 403, PubMed blocked. Asked the author to download it. | no |
+| Schluntz and Zhang, "Building effective agents", Anthropic Engineering, 19 December 2024 (the page names "Erik S."; paper 0001 cites Schluntz) | Paragraph 2 (A): workflows and agents | agent (from paper 0001) | Whole page | no |
+| Zöller et al., "Clinical decision support in hematological malignancies using a case-grounded AI agent", *Nature Medicine* (2026), doi:10.1038/s41591-026-04494-4 | Paragraph 2 (A): grounded domain agents | agent (from paper 0001) | Not read: sign-in required. Asked the author to download it. | no |
+| Gao et al. (8 authors), "PAL: Program-aided language models", ICML 2023, PMLR 202, 10764–10799 | Paragraph 2 (A): computation handed to code | agent | Abstract only | no |
+| Schick et al., "Toolformer: Language models can teach themselves to use tools", NeurIPS 36 (2023), doi:10.52202/075280-2997; arXiv lists 8 authors, NeurIPS 9 | Paragraph 2 (A): tools for arithmetic and lookup | agent | Abstract only | no |
+| Rashkin et al. (10 authors), "Measuring attribution in natural language generation models", arXiv:2112.12870; *Computational Linguistics* version not opened (403) | Paragraph 2 (A): attribution to a source | agent | arXiv abstract only | no |
+| Feurer, Klein, Eggensperger, Springenberg, Blum and Hutter, "Efficient and robust automated machine learning", NeurIPS 28 (2015) | Paragraph 2 (A): disagreeing work, AutoML without a person | agent | Abstract only | no |
+| Hutter, Kotthoff and Vanschoren (eds.), *AutoML: Methods, Systems, Challenges*, open-access book | Paragraph 2 (A): AutoML | agent | Book's own page only; year, publisher and DOI not seen, preface not readable | no |
+| Hong et al. (27 authors), "Data Interpreter: An LLM agent for data science", arXiv:2402.18679 (2024) | Paragraph 2 (A): disagreeing work, end-to-end data-science agent | agent | Abstract only; no venue stated | no |
 
 ## Method Facts
 
