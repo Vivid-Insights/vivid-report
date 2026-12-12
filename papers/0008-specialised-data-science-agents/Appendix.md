@@ -276,6 +276,31 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 - **Counts:** agree 2 (Sepsis, Student Dropout), partial 1 (Heart Failure rerun), disagree 3 (Heart Failure, Mobile Price, Auto MPG), as in the Whole-Project Report.
 - **Sepsis, not in the table.** Its Recommendation Report also says that, against the agent's fuller expectation of the order (DR-13), the outcome is partial. The table uses the §17 field throughout.
 
+### Example 1, B's `Results`: the option rule, before and after (Figure 2)
+
+- **Chosen by the author (12 December 2026):** the pair she used in her presentation, with 13a added between them. 13 → 13b is the before-and-after; 13a, the lapse in between, is shown and said plainly in the text. Three panels, cropped to the question box.
+- **Order of events, session f74e09a5 (UTC, 14 November 2026):**
+  - 19:24, line 740: the question with options "Average size of the miss" and "Like the first, but large misses count more" (screenshot 13, saved 21:47 local time).
+  - 20:28, line 746: the author answers with a FRAMEWORK message, asking that an option naming a method read "Name (short name): what it is, in plain words. Why choose it: a few words", with no entry in `Notes/Davids Changes.md` and no commit.
+  - 20:30, lines 776–777: the rule is added to `instructions.md`; the agent re-asks "in the new format", with "Average size of the miss (mean absolute error)" first and no "What it is" (13a).
+  - 20:44, line 778: the author asks it to "redo the two options so they follow the new rule the same way"; line 788 is the redo (13b).
+- **The rule as committed:** W26, `6f1ca1c`, 15 November 2026 09:49 (+01:00), "options with name, meaning and why; Glossary simplified for beginners". The quoted text is the same at `6f1ca1c` and `3ba97f5`, and the `prompt` block is checked against the copied `instructions.md`.
+- **The crops:** made by `Code/fig_option_rule.py`. 13 from row 467 and 13a from row 150, the top border of the question box (RGB 228, 228, 228), checked by the script; 13b whole. Nothing else is changed. The descriptions in 13a and 13b are cut at the right edge in the screenshots themselves, and the caption says so.
+- **Model:** the session's replies are all Claude Haiku 5.5 (`Source Material` 6).
+- **The sentence on 13a, corrected by the author (12 December 2026).** Before: "neither option said what the method is". After: both options described the method in plain words; the first attempt missed the layout the rule asks for, since the first option led with "Average size of the miss" instead of the method's name, and neither was laid out as name, what it is, why choose it. In 13a the second option, "Root mean squared error (RMSE)", has its name with its short name, a description and "Why choose it"; what it lacks against 13b is the "What it is:" label, and its description uses "square root", a word the author then asked to avoid.
+
+### Example 2, B's `Results`: the changes by kind and theme (Table 6)
+
+- **Agreed with the author (12 December 2026):** the table and its columns; "—" for the method changes' authors, with one sentence on what prompted them; the limit that 16 of David's 17 workspace changes came from his expected-goals analysis.
+- **Source:** `Attachments/Agentic-ML-Advisor/Code/outputs/project/framework_changes.md`, tables A and B and the `Counts` section.
+- **Counts:** made by `Code/tab_changes.py` from the 37 rows. Workspace authors come from the change IDs in the file's `Counts` (David W1, W5–W20; the author W2, W3, W4, W21–W28). "After 10 November" is the date of each row, from 11 November. Each theme count, the author totals and the count after 10 November are checked against the file's own `Counts` section.
+- **Numbers in the text, not in the table, from `Counts`:**
+  - method changes by basis: [B→I] 6, [I] 3, [B] 0;
+  - workspace changes by basis: book page 2, ours 26;
+  - method changes by prompt: Sepsis 3, Student Dropout 2, and 1 each for Mobile Price, the two Heart Failure analyses, the expected-goals analysis (M7) and the open item in `Note for Florentine.md` (M3);
+  - David 16 of 17 on 9–10 November, during the expected-goals analysis;
+  - none reversed.
+
 
 ## Log
 
@@ -296,6 +321,8 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 | 11 | 12 December 2026. A's `Results`, example 3: Table 5, prior agreement in each analysis, read from the final records in force by `Code/tab_prior_agreement.py`, with two sentences: the ranking decides only what is compared first; the choice is made by cross-validation. | `Report.md` (`Results`); `Code/tab_prior_agreement.py`; `Code/outputs/tables/prior_agreement.md`; `Workings` |
 | 12 | 12 December 2026. Closing checks for step 3.<br>– A's `Methods` was read against the code and the records, and six differences were decided by the author (`Method Facts`, notes). The `Methods` now says the decision format is "as the contract stood at the end of the work", and names "none" among the user-involvement values. The user's approval of the core is recorded in all six analyses, so that sentence is unchanged.<br>– The form was compared with the specimen. The reference to B became a section link (`{#sec-development}`); the rest of the comparison changed nothing.<br>Step 3 closed by the author. | `Report.md` (`Methods`); `Method Facts`; `Framing` |
 | 13 | 12 December 2026. Step 4 (point B) opened. B's `Methods` plan agreed with the author: M5 as the concrete case; the definition of FRAMEWORK change, with the author's addition; the two notes files copied with checksums; only the version of the method rules per analysis in the `Methods`, the decision-format history moved to B's `Results`. B's `Methods` written in four paragraphs, with the definition. | `Report.md` (`Methods`); `Attachments/Agentic-ML-Advisor/Notes/`; `Source Material`; `Method Facts`; `Framing` |
+| 14 | 12 December 2026. B's `Methods` closed by the author (definition reworded: "the contract asks for it to be recorded with its date and reason"). B's `Results`: the author's expectations checked ("the largest group", not "mostly"); the order of events behind screenshots 13, 13a and 13b read from the session. Example 1 written: Figure 2, three cropped panels, with the rule quoted as a `prompt` block and the lapse at 13a said plainly. | `Report.md` (`Results`); `Code/fig_option_rule.py`; `Code/outputs/figures/option_rule_*.png`; `Workings` |
+| 15 | 12 December 2026. The sentence on Figure 2b corrected by the author: the first attempt described the methods in plain words but missed the layout. B's `Results`, example 2: Table 6, the 37 FRAMEWORK changes by kind and theme, made and checked by `Code/tab_changes.py`, with the text on basis, what prompted the method changes, and the limit that 16 of David's 17 workspace changes came from his expected-goals analysis. | `Report.md` (`Results`); `Code/tab_changes.py`; `Code/outputs/tables/changes.md`; `Workings` |
 
 ## Code Summary
 
@@ -321,6 +348,15 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
   - Reads the six analyses' appendices in `Attachments/Agentic-ML-Advisor/Demonstration/`.
   - Checks that each final record named is in force and gives the agreement shown, and that each reason quoted is word for word in its record.
   - Writes `Code/outputs/tables/prior_agreement.md`, checks the report's `tab-prior` row for row, and prints the counts (agree 2, partial 1, disagree 3).
+- **`Code/fig_option_rule.py`**: Figure 2, panels (a) to (c).
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/fig_option_rule.py`.
+  - Reads three screenshots in `Attachments/media/screenshots/Auto MPG/` (13, 13a, 13b) and crops them to the question box, checking that the crop starts on the box's top border.
+  - Writes `Code/outputs/figures/option_rule_a.png`, `_b.png` and `_c.png`. No scaling or marks; one version only, since the screenshots are of the light theme.
+- **`Code/tab_changes.py`**: Table 6, the FRAMEWORK changes by kind and theme.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_changes.py`.
+  - Reads `Attachments/Agentic-ML-Advisor/Code/outputs/project/framework_changes.md`.
+  - Counts the 37 changes by kind, theme, author (workspace only) and date; checks every count against the file's `Counts` section.
+  - Writes `Code/outputs/tables/changes.md` and checks the report's `tab-changes` row for row.
 - **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References

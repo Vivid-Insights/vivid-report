@@ -189,6 +189,47 @@ Prior agreement in each analysis, as its final record in force gives it, with th
 
 ### Development of an Agentic AI Workspace
 
+@fig-option-rule shows one FRAMEWORK change in use. In Auto MPG, the agent asked which single number should decide between models, and gave two options without naming the methods: "Average size of the miss" and "Like the first, but large misses count more" (@fig-option-rule-a). The user answered with a FRAMEWORK change that set how an option naming a method or measure is written, and the agent added it to the contract:
+
+::: prompt {source="Attachments/Agentic-ML-Advisor/instructions.md"}
+> When an option is a named method or measure, write it in at most two short lines: the name with its short name in brackets, then what it is in plain words, then why choose it in a few words. Add a short example only where it is needed to understand the option.
+:::
+
+The agent then asked the same question again, but its first attempt did not follow the layout the rule asks for: both options described the method in plain words, but the first led with "Average size of the miss" instead of the method's name, and neither was laid out as name, what it is and why to choose it (@fig-option-rule-b). Only when the user asked it to redo the options did they give the name with its short name, what it is and why to choose it (@fig-option-rule-c).
+
+:::: figure {#fig-option-rule cols=1 width=wide}
+::: panel {#fig-option-rule-a src="Code/outputs/figures/option_rule_a.png" alt="A question box asking which single number should decide between models, with the options Average size of the miss, and Like the first, but large misses count more"}
+![[papers/0008-specialised-data-science-agents/Code/outputs/figures/option_rule_a.png]]
+Before the change.
+:::
+::: panel {#fig-option-rule-b src="Code/outputs/figures/option_rule_b.png" alt="The same question box after the change, with the options Average size of the miss (mean absolute error) and Root mean squared error (RMSE)"}
+![[papers/0008-specialised-data-science-agents/Code/outputs/figures/option_rule_b.png]]
+The first attempt after the change.
+:::
+::: panel {#fig-option-rule-c src="Code/outputs/figures/option_rule_c.png" alt="The same question box after the redo, with the options Mean absolute error (MAE) and Root mean squared error (RMSE), each with What it is and Why choose it"}
+![[papers/0008-specialised-data-science-agents/Code/outputs/figures/option_rule_c.png]]
+After the user asked the agent to redo the options.
+:::
+The same question in the Auto MPG analysis on 14 November 2026, asking which single number should decide between models, cropped from the author's screenshots to the question box: (a) before the FRAMEWORK change on how options are written; (b) the agent's first attempt after the change; (c) after the user asked it to redo the options. Each option shows its name and, below it, its description; the descriptions in (b) and (c) are cut at the right edge in the screenshots.
+::::
+
+Across the project there were 37 FRAMEWORK changes from 16 October to 17 November 2026 (@tab-changes). More of them changed the way the agent works with the user than the method, and the largest group, 13 of the 28 workspace changes, concerned how the agent explains and asks. Every change after 10 November was of this kind. None was reversed; later changes narrowed or extended earlier ones. The method changes rest mostly on facts from the book turned into advice: six are tagged [B→I], three [I] and none [B]. Of the workspace changes, two cite a book page and 26 rest on our own reasoning. The method changes are recorded by what prompted them rather than by who made them: three by Sepsis, two by Student Dropout, and one each by Mobile Price, the two Heart Failure analyses together, David Sumpter's expected-goals analysis and an open item in the project's notes. Sixteen of David Sumpter's seventeen workspace changes were made during that expected-goals analysis, which is not one of the six, so the table counts changes to the workspace, not only changes that the six analyses prompted.
+
+::: table {#tab-changes}
+FRAMEWORK changes from 16 October to 17 November 2026, by kind and theme. Authors are given for the workspace changes only; the method changes are recorded by what prompted them. After 10 November counts the changes made from 11 November.
+| Kind | Theme | Changes | By David | By the author | After 10 November |
+| --- | --- | --- | --- | --- | --- |
+| Method | Outcome measured correctly | 5 | — | — | 0 |
+| Method | Validation protocol | 2 | — | — | 0 |
+| Method | Which configurations may be chosen | 2 | — | — | 0 |
+| Workspace | Communication | 13 | 5 | 8 | 7 |
+| Workspace | Order of the work and a report built as it goes | 7 | 5 | 2 | 0 |
+| Workspace | Checking against the book | 4 | 4 | 0 | 0 |
+| Workspace | The user's control over decisions | 2 | 1 | 1 | 0 |
+| Workspace | Record-keeping and layout | 2 | 2 | 0 | 0 |
+| All | | 37 | 17 | 11 | 7 |
+:::
+
 ### Evaluation of Workspace Effectiveness
 
 ## Discussion
