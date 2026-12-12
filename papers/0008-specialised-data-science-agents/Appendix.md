@@ -124,6 +124,7 @@ Nothing else for now (author, 12 December 2026).
   - The guide tags "among configurations that cannot be told apart, the fewest add-ons" `[B SML p. 332]` (§7 principle 3, §19 step 3).
   - The book's advice on p. 332, in "Try Simple Things First", is about the order of work: start with a low-complexity model, so as not to end with a too-complicated one where a simpler one would have been as good.
   - Applying it to the final choice between models is the guide's reading. The `Methods` says so in one clause, and the tag is left as the guide has it.
+- **For step 8, the abstract (author, 12 December 2026).** The abstract's "Of the 329 rules applied in them" should become "329 applications of a rule". The tally counts rows of the records' tables of rules applied, so a rule used in six records is counted six times. The `Results` already uses "applications of a rule".
 
 ## Terms
 
@@ -190,6 +191,41 @@ Notes for the check at the close of step 3:
   - The author first changed the target to litres per 100 km, and then had Glossary entries added, before answering.
 - **Model:** the reply is from Claude Haiku 5.5. The `Methods` says most of the Auto MPG analysis ran on it.
 
+### Example 1, A's `Results`: DR-21 of Mobile Price
+
+- **Chosen by the rule agreed with the author (12 December 2026):**
+  - a final recommendation record from an analysis other than Auto MPG, which the `Methods` uses;
+  - its rules applied carry all three tags;
+  - it quotes the user's answers;
+  - it records the agent's notes on the core's output without substituting them.
+
+  DR-21 is the record with the most rules among those that qualify. Student Dropout's DR-26 also has seven, but its only [B→I] is a count of zero in its grounding row.
+- **Source:** `Attachments/Agentic-ML-Advisor/Demonstration/Mobile Price/Appendix.md`, DR-21 (28 October 2026). The model is not recorded for this analysis; the commit records point to Claude Opus 5.5.
+- **What is quoted:**
+  - The user-involvement line, after its label "User involvement:".
+  - From the first of the agent's notes, the two sentences beginning "Against the best different configuration". The note's opening, "C1's runner-up is the same structural configuration (`Logistic + L2`, with the original λ grid), so C1 here compares two λ grids rather than two configurations", is described in the text, not quoted.
+  - The record's question and decision are described in the text, not quoted: they are not one passage in the file, and the build checks each `output` block as one passage.
+- **The table of seven rules** is written by `Code/tab_dr21_rules.py` from the record and checked by it, row for row, against the report. The build cannot check a quoted table (`::: box` skips its check when the text holds `|`), and the shared build is left unchanged at the author's request.
+- **How the rules' tags are counted in the text:** [B] in one row (§19.3); [B→I] in two (§17, with an [I] part, and the decision threshold); [I] only in four (§19.1, §19.2, interpretation z at the user's choice, final hyperparameters).
+
+### Example 2, A's `Results`: the tag tally
+
+- **Source:** `Attachments/Agentic-ML-Advisor/Code/outputs/project/provenance_tally.md`, made in the repository by `Code/project_01_provenance_tally.py`, which was not copied.
+- **Table:** written by `Code/tab_tag_tally.py`, number for number, with only names changed, as agreed with the author:
+  - the column "Rule rows" becomes "Applications of a rule", replacing "Rules applied" (12 December 2026);
+  - "UNLISTED" becomes "Not in the guide", and "no tag" becomes "No tag";
+  - the row "Heart Failure (original)" becomes "Heart Failure", as in Table 1;
+  - the bold comes off the total row.
+
+  The script checks the report's table against it.
+- **Table 3's labels, explained in the text (author, 12 December 2026).** Interpretation z is the user's choice in DR-21, "Agreed design only (Recommended)": only the agreed input design (all 20 inputs) is eligible. The 20 configurations made by dropping one input each in backward elimination (DR-19, none kept) count for the breadth note only, so the `wifi`-dropped one could not be recommended. Source: `Demonstration/Mobile Price/Appendix.md`, DR-19 and DR-21.
+- **Numbers in the text, not in the table:**
+  - 206 rows trace to the book: [B] 153 plus [B→I] 53.
+  - 123 rows carry [I] by mention, from the file's note on tag mentions. That is 28 more than the 95 counted under [I] as their strongest tag.
+
+  The script prints these from the file.
+
+
 ## Log
 
 *A numbered row per step taken, added as the work happens: what was done, what it changed, and where the output is. Decisions about the paper, not the troubleshooting behind them. Superseded decisions stay, marked as such. Review rounds, the disclaimer confirmation and publication are recorded here too.*
@@ -205,6 +241,7 @@ Notes for the check at the close of step 3:
 | 7 | 12 December 2026. Step 3 (point A) opened. Sub-headings agreed (the opening *The workspace and the six analyses*, then the author's three titles in Title Case) and put in the `Methods` and `Results`, still empty. Aims for the Introduction agreed. Models and software, with providers, written under the opening sub-heading. Decision Record, provenance tag and core written as definition blocks and in `Terms`. Auto MPG's Claudian session recorded as the source for Claude Haiku 5.5. | `Report.md` (`Methods`, `Results`); `Framing`; `Terms`; `Source Material` |
 | 8 | 12 December 2026. Step 3: paragraph plan for the opening and for A's `Methods` agreed. The opening (four paragraphs, the success-criterion exchange quoted from the session, Table 1) and A's `Methods` (five paragraphs, Table 2) written. Two session lines copied for the quote. Each fact entered in `Method Facts`. Dataset references marked `[CHECK]` until opened. Method figure (one rule's path) proposed, not drawn. | `Report.md` (`Methods`); `Attachments/claudian/`; `Method Facts`; `Workings`; `Source Material` 7 |
 | 9 | 12 December 2026. Author's decisions on the step 3 text:<br>(1) One clause added to A's first paragraph, saying that applying the book's advice on the order of work to the final choice is the guide's reading; the possible [B→I] reading is recorded in `Framing`.<br>(2) The eight dataset sources opened and added to `references.yaml`, and a Source column added to Table 1 in place of the `[CHECK]`. How far each was read:<br>– the UCI pages for Heart Failure Clinical Records, Students' Dropout and Auto MPG, and the PhysioNet page for the sepsis challenge, opened in full;<br>– the Kaggle dataset read from its metadata (owner, version 1, 28 January 2018);<br>– Chicco and Jurman (2020) and Reyna et al. (2020) checked against their Europe PMC records and abstracts. The publishers' pages and PubMed Central blocked the full text. Open copies: PMC6998201 and PMC6964870.<br>– Realinho et al. (2022) opened on the MDPI page.<br>(3) Figure 1 drawn as proposed, checked in both themes at full width, and referred to in A's first paragraph by one added sentence. | `Report.md` (`Methods`); `references.yaml`; `Code/fig_rule_path.py`; `Code/outputs/figures/`; `Framing`; `Code Summary` |
+| 10 | 12 December 2026. A's `Methods` closed by the author. A's `Results`: examples 1 and 2 agreed one at a time and written.<br>– Example 1 is DR-21 of Mobile Price: two checked `output` blocks (the user-involvement line and part of the agent's first note) and Table 3, its seven rules, written and checked by a script.<br>– Example 2 is Table 4, the tag tally, from `provenance_tally.md`, written and checked by a script.<br>The text says that no ranking entry from the guide applied to the recommended configuration, as in three of the six analyses. "329 applications of a rule" is used in the `Results`, and the change to the abstract is noted for step 8.<br>Author's decisions on the text: the first quote is kept as it is, with no third block. In Table 4, through the script, the row is renamed "Heart Failure" and the column "Applications of a rule". Table 3 is kept word for word, and one sentence explains interpretation z. | `Report.md` (`Results`); `Code/tab_dr21_rules.py`, `Code/tab_tag_tally.py`, `Code/paper_files.py`; `Code/outputs/tables/`; `Workings`; `Framing` |
 
 ## Code Summary
 
@@ -215,6 +252,17 @@ Notes for the check at the close of step 3:
   - Reads no data. Its labels are written in the script from `ML Guide.md` §7 and §19, the book's p. 332, `Code/Auto_MPG/core_recommend.py`, DR-35 of `Demonstration/Auto MPG/Appendix.md`, and `instructions.md` steps 2, 4b and 4g, all at commit `3ba97f5`.
   - Writes `Code/outputs/figures/rule_path.png` and `Code/outputs/figures/dark/rule_path.png`, 22 × 10.45 cm at 300 dpi, drawn with `viz_style` diagram helpers.
   - Colours: [B] violet (`primary`) and [I] amber (`secondary`). The same colours are kept for these tags in later figures.
+- **`Code/tab_dr21_rules.py`**: Table 3, the rules applied in DR-21 of Mobile Price.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_dr21_rules.py`.
+  - Reads `Attachments/Agentic-ML-Advisor/Demonstration/Mobile Price/Appendix.md`.
+  - Writes `Code/outputs/tables/dr21_rules_applied.md`.
+  - Checks the report's `tab-dr21` row for row, and stops if any row differs or if the record does not hold seven rules.
+- **`Code/tab_tag_tally.py`**: Table 4, the tag tally.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_tag_tally.py`.
+  - Reads `Attachments/Agentic-ML-Advisor/Code/outputs/project/provenance_tally.md`.
+  - Writes `Code/outputs/tables/tag_tally.md`.
+  - Checks the report's `tab-tally` row for row, and prints the numbers the text gives (206; 123 and 28).
+- **`Code/paper_files.py`**: helpers for the two table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References
 

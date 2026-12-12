@@ -119,6 +119,48 @@ Split, cross-validation folds, metric, decision threshold and uncertainty for ea
 
 ### Book-Grounded AI Agent Decision Framework
 
+In Mobile Price, the record of the final choice, DR-21, recommends logistic regression with L2 regularisation on all twenty inputs, with a selection confidence of High. @tab-dr21 lists its seven rules applied as the record gives them. One carries the book's advice, [B]; two carry book facts turned into advice, [B→I], one of them together with a part of our own; and the other four are ours, [I], one of them applied at the user's choice. The fewest-add-ons rule of @fig-rule-path was not needed, because only one configuration was within half a spread of the best. The record quotes the user's answers:
+
+::: output {source="Attachments/Agentic-ML-Advisor/Demonstration/Mobile Price/Appendix.md"}
+> asked — §19 scope: "Agreed design only (Recommended)"; core change approved ("Run recommend"); test set: "continue", then confirmed "Yes, evaluate once"
+:::
+
+::: table {#tab-dr21}
+The rules applied in DR-21, the record of the final choice in Mobile Price, as the record gives them.
+| Rule | Result | Provenance | Effect |
+| --- | --- | --- | --- |
+| §19.1 eligible = C2 clear and every must-have met | all five agreed-design entries eligible | [I] (C2 threshold) | — |
+| §19.2 candidates within the noise margin | one candidate | [I] threshold 0.5 × spread | — |
+| §19.3 fewest add-ons, then prior score, then CV mean | not needed (single candidate) | [B p.332] | recommended |
+| §17 C1, C2, C3 and the level rule | C1 clear, C2 clear, C3 adequate → High | [I]; C3 [B→I pp.334–336] + [I] | reported with its factors |
+| Interpretation z (agreed input design only) | the 20 drop entries are not candidates | [I], at the user's choice | without it, §19.3's CV-mean tie-break would have picked the `wifi`-dropped entry (DR-19) |
+| Final hyperparameters (interpretation s) | the most common setting across the outer folds | [I] | λ = 10⁻⁵ (4/10 folds) |
+| Decision threshold | none (P6 = no) | [B→I pp.53–54] | highest-probability band |
+:::
+
+In Table 3, "interpretation z" is the rule, chosen by the user with the answer "Agreed design only", that made only the input design agreed with the user eligible, so the twenty configurations made by dropping one input at a time, such as the one without wifi, could not be recommended. The agent also wrote notes on the core's outputs, raised in the record and not substituted for them. The first says that the runner-up for C1 was the same configuration with its original grid of regularisation strengths, so that C1 compared two grids, and goes on:
+
+::: output {source="Attachments/Agentic-ML-Advisor/Demonstration/Mobile Price/Appendix.md"}
+> Against the best different configuration, `Logistic + poly + L2`, the margin is 0.0275 with spread 0.0145, from the core's why-not evidence. That is also ≥ 1 × spread, so C1 would be clear either way, and the level would not change.
+:::
+
+No ranking entry from the guide applied to the recommended configuration: the record gives its grounding as no [B], no [B→I] and no [I] entries. This was so in three of the six analyses: Mobile Price, Student Dropout and Auto MPG.
+
+Across the six analyses, the Decision Records in force hold 329 applications of a rule (@tab-tally). Of these, 206 trace to the book, as its advice or as facts from it turned into advice. Counted by mention, 123 rows carry [I], because 28 rows counted under another tag also carry a part of our own, as C3 does in DR-21. The column for rules not in the guide counts rules the agent applied that the guide does not list. The column for rows without a tag counts rows that record a rule with nothing to act on, take a value from metadata, or cite the guide or the working contract without a tag.
+
+::: table {#tab-tally}
+Applications of a rule in the Decision Records in force, by provenance tag. Each row of a record's table of rules applied is counted once, under its strongest tag, in the order: not in the guide, [B→I], [B], [I]. Records superseded in full, and the diagnosis records, which have no such table, are left out.
+| Analysis | Records in force (of all) | Applications of a rule | [B] | [B→I] | [I] | Not in the guide | No tag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Heart Failure | 15 (19) | 45 | 17 | 12 | 15 | 1 | 0 |
+| Sepsis | 15 (20) | 52 | 31 | 11 | 7 | 3 | 0 |
+| Mobile Price | 17 (21) | 50 | 23 | 5 | 18 | 1 | 3 |
+| Heart Failure rerun | 16 (17) | 52 | 26 | 8 | 15 | 1 | 2 |
+| Student Dropout | 27 (28) | 71 | 28 | 14 | 23 | 0 | 6 |
+| Auto MPG | 34 (36) | 59 | 28 | 3 | 17 | 0 | 11 |
+| All six | 124 | 329 | 153 | 53 | 95 | 6 | 22 |
+:::
+
 ### Development of an Agentic AI Workspace
 
 ### Evaluation of Workspace Effectiveness
