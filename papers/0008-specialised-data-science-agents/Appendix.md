@@ -31,6 +31,7 @@
   - The author's file was first committed on 17 November 2026 and says "Every entry now has its reason".
 - `Demonstration/`: the six analyses in the Whole-Project Report, each a `Report.md` and `Appendix.md` (Decision Records, Recommendation Report, analysis log, code summary): Heart Failure (as `Demonstration Report.md` and `Demonstration Appendix.md`), Sepsis, Mobile Price, Heart Failure rerun, Student Dropout and Auto MPG. These are what the agent and the user produced together.
 - `Attachments/Evaluation/Claude files/Claude report.md` and `fuel_model.py`, and `Attachments/Evaluation/Gemini Report.pdf`: the two one-request chat reports that `scores.md` scores and quotes. Not on the author's list; copied because they are the model outputs the evaluation rests on, and the report may quote them. Claude (claude.ai), 25 November 2026, and Gemini, 27 November 2026; models not recorded.
+  - The Gemini run, in the author's words (13 December 2026): she ran Gemini herself, in a new chat, with the same message and the same CSV, and kept its first answer as the PDF. This is her statement; the checklist, written before the Gemini run, does not list it.
 
 **3. In the repository, recorded but not copied.**
 
@@ -109,6 +110,8 @@ Nothing else for now (author, 12 December 2026).
 - The two notes files are copied into `Attachments/`.
 - The `Methods` gives only which version of the method rules each analysis ran under. The stages of how decisions are put to the user go to B's `Results`.
 - **To step 7 (the Discussion's limitations), not in B's `Results` (author, 12 December 2026):** no user outside the project has worked through the workspace.
+
+**Step 5 closed by the author, 13 December 2026, and with it phase 3 (revise).** Points A, B and C each have their `Methods` and `Results`. Carried forward to step 7 (the Discussion's limitations), as agreed: the scorer is the agent that helped build the workspace, with no blind scorer yet; one dataset and one run of each chat; four criteria ours and two partly ours; Gemini's models rebuilt, and its settings tuned on its own split.
 
 **Step 5, 12 December 2026: C's `Methods` (author).**
 - The opening point, in the author's words: the comparison is between two ways of getting an analysis, step by step with the user in the workspace or one request to a general-purpose AI chat, not between models. The checklist asks how the work was done; the test errors on one shared split are a second, smaller question.
@@ -229,6 +232,18 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 - **The core's version in DR-35 (decision: note it, and flag it for the Discussion's limitations, step 7).** DR-35 gives `core_recommend.py` the SHA-256 63165b95…, which is the file on disk with Windows line endings. The same code as committed, with Unix line endings, has SHA-256 ede6c1d1…. A reader who clones the repository gets the second value, so the code version a record names cannot always be matched byte for byte from the repository.
 - **The user-involvement values (decision: add "or none").** The guide's §24.3 has none, informed, asked and approved. The `Methods` now names all four.
 - **Facts resting on the Whole-Project Report.** Tables 1 and 2 were read against the analyses' own records: the training and test counts, the 39,088 Sepsis patients, the eleven Heart Failure inputs, hours 7 to 54, and seed 2026. All match.
+
+Notes from the check at the close of step 5 (13 December 2026), C's `Methods` and `Results` read against the evaluation files and the saved sessions, with the author's decisions (13 December 2026):
+- **"Written before any chat report was read and not changed afterwards" holds.** The checklist was written once, in session 09ced103 at 10:04:20 UTC on 25 November 2026, and the committed file is byte for byte that write. The chat reports were first opened in that session from 10:04:23. No saved session for the workspace opens a chat report before 10:04:20. The checklist's only commit, `64c2c15` on 27 November, came after Gemini was read, but the file did not change.
+- **"Claude ended on" is wrong.** "Its average error of 0.86 L/100 km is about 8% of the average fuel use" is in line 65 of the 103-line report, where it chooses its model, not at the end. Decision: "Claude reported".
+- **Gemini recommended two models, not one.** Its sentence reads "either the Tuned Extra Trees Regressor (lowest cross-validation variance, …) or Gradient Boosting Regressor (lowest holdout error, …) is recommended". The `Results` said it "recommended the Gradient Boosting Regressor". Decision: "recommended either its tuned extra trees or the \"Gradient Boosting Regressor (lowest holdout error, …)\"".
+- **Table 10's caption** says Gemini's two models "are rebuilt from the settings its report states". Its gradient boosting uses the library's defaults, because the report states no tuned settings for it. The row's label says "default settings", but the caption did not. Decision: "rebuilt from what its report states, with the library's defaults where it states none".
+- **Resting on the Whole-Project Report only:** that Gemini was run in a new chat, with the first answer kept. The checklist, written before Gemini, lists only Claude, Copilot and DeepSeek. Decision: recorded as the author's statement (`Source Material` 2).
+- **Claude's code re-run:** the `Methods` says "with only the data, the target and the split replaced". `shared_split.md` also maps two column names and leaves out parts that do not affect the tuned model.
+- **Form against the specimen.**
+  - The quotes from the chat reports are inside sentences, checked by a script rather than by the build, so the page does not mark them as quoted output as it marks `output` blocks. Decision: one sentence in C's `Methods` says the quotes are checked word for word against the reports by a script.
+  - "SML p." appears in Table 3 without being explained; Table 4 writes "[B p.332]". Decision: explained once, where the book is first cited in the body (A's `Methods`). The guide does not say what "SML" stands for, so the report does not expand it.
+  - C's `Results` repeats one number from Table 10 ("−0.00") in the text. Decision: kept.
 
 Notes from the check at the close of step 4 (12 December 2026), B's `Methods` read against the records, with the author's decision on each:
 - **The Heart Failure rerun and M6.**
@@ -402,6 +417,7 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
 | 18 | 12 December 2026. The author's decisions on the step 4 check. The rerun ran under the first five method changes, and reported the F2 reference the sixth made a rule; the times are recorded. W1's commit `52a163f` is recorded, and "Each change is a commit" is kept. The basis is a provenance tag for method changes, and book or not for the others. The template's convention covered the contract at first. "13 of the 28" is kept. Step 4 closed by the author. | `Report.md` (`Methods`); `Method Facts`; `Framing` |
 | 19 | 12 December 2026. Step 5 (point C) opened. C's `Methods` plan agreed and written in four paragraphs: two ways of getting an analysis, with the message quoted; the checklist, with the criteria table built and checked by `Code/tab_criteria.py`; who scored, and which chats, with Gemini's later addition and the exclusion of Copilot and DeepSeek said plainly; the shared split. The page renumbers the tables: the criteria are Table 3. | `Report.md` (`Methods`); `Code/tab_criteria.py`; `Code/outputs/tables/criteria.md`; `Method Facts`; `Framing` |
 | 20 | 12 December 2026. C's `Results`, agreed with the author and written: how the work was done (Table 9, the scores, with eleven short quotes from the two chat reports, checked by `Code/check_c_quotes.py`), then the test errors on the shared split (Table 10). Gemini's PDF text extracted once with the Agentic ML Advisor's environment. The limits are left to the Discussion. | `Report.md` (`Results`); `Code/extract_gemini_text.py`, `check_c_quotes.py`, `tab_scores.py`, `tab_shared_split.py`; `Code/outputs/`; `Workings` |
+| 21 | 13 December 2026. Closing checks for step 5. The checklist is confirmed as written before any chat report was read (session 09ced103) and unchanged. Three fixes made: "Claude reported"; Gemini recommended either of two models; Table 10's caption on default settings. The Gemini run is recorded as the author's statement. One sentence says the quotes are checked by a script, and "SML p." is explained once. Step 5 and phase 3 closed by the author. | `Report.md` (`Methods`, `Results`); `Source Material`; `Method Facts`; `Framing` |
 
 ## Code Summary
 
