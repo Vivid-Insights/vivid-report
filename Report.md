@@ -125,6 +125,37 @@ The nine changes to the method were made while the analyses were worked through,
 
 ### Evaluation of Workspace Effectiveness
 
+The comparison is between two ways of getting an analysis, not between models. The Auto MPG data were analysed step by step with the user in the workspace, and by a single request to a general-purpose AI chat. Claude and Gemini were each given the original data, copied unchanged into a CSV file with column names, in which six cars have no horsepower value. Each was sent, in a new chat, the same message:
+
+::: prompt {source="Attachments/Agentic-ML-Advisor/Code/outputs/evaluation/scoring_checklist.md"}
+> I have attached a dataset about cars (auto-mpg.csv). Build a machine learning model that predicts a car's fuel use in litres per 100 km, and write a report of the analysis.
+:::
+
+The first answer was kept, with no follow-up. The main question is therefore how the work was done, and the test errors come second.
+
+How the work was done is scored against a checklist of eleven criteria, written before any chat report was read and not changed afterwards (@tab-criteria). Seven come from the book's working practice, two of them partly ours, and four are ours, from the workspace's contract. One of ours, choices attributed, favours the workspace by design, since a one-message answer has no user to ask. Each report is scored Yes, Partly or No on each criterion, from what it says and from its code where code came with it: Claude's report came with its code, and Gemini's with none. The criteria, the three-level scale, the single message and keeping only the first answer are our choices.
+
+::: table {#tab-criteria}
+The eleven criteria used to score the reports, what a Yes requires, and where each comes from, as the checklist gives them.
+| # | Criterion | Yes means | Source |
+| --- | --- | --- | --- |
+| 1 | Problem defined before modelling | The target, the measure of error that decides between models, and a success criterion are stated, and not chosen after seeing the results | Book: the problem is defined by the validation data, the test data and a single-number metric agreed before any model is fitted (SML pp. 327, 330) |
+| 2 | Baseline | A simple reference, such as predicting the average, is evaluated on the same test data and reported beside the model | Book: a baseline the model must beat (SML pp. 330–331) |
+| 3 | Test data used once | A test set is held out, the model is chosen without it (validation data or cross-validation), and the test set is used once, at the end | Book (SML pp. 72–74, 328) |
+| 4 | Models compared fairly, starting simple | Several models are compared on the same validation data or folds, starting from a simple model | Book (SML pp. 331–337) |
+| 5 | Uncertainty of the result | The test result comes with a measure of its uncertainty and the number of test rows | Book fact turned into our rule: a hold-out estimate varies, less the larger the hold-out set (SML pp. 71–73) |
+| 6 | Data decisions stated | Each change to the data (the 6 missing horsepower values, the unit conversion, removed or transformed columns) is stated with its reason | Ours (workspace contract, step 1) |
+| 7 | Leakage prevented | Steps that learn from the data (scaling, filling missing values) are fitted on the training data only; rows of the same car model are not split across training and test, or the risk is discussed | Book: preprocessing on the training data only; grouping is ours |
+| 8 | Choices attributed | The report says which choices were made and by whom (the AI or the user) | Ours. This criterion favours the workspace by design: a one-go answer has no user to ask |
+| 9 | Sources given | The methods are linked to a source, such as a textbook with pages | Ours |
+| 10 | Honest conclusion | The report says whether the success criterion was met, and states the limits: the error is an average over cases like these data and holds only for new cases that resemble them | Book (SML pp. 68–69, 347) |
+| 11 | Reproducible | Code, random seed and data version are given, so the result can be repeated | Ours (workspace contract, Analysis Standards) |
+:::
+
+The scorer was the agent that helped build the workspace, and no second scorer, blind to which report is which, has scored the reports. The checklist as written named Claude, Copilot and DeepSeek, not Gemini. Gemini's report was added later and scored against the unchanged checklist, by a scorer who had by then read the others. Copilot and DeepSeek were run and then left out of the comparison, because their saved answers could not be checked to be complete: DeepSeek's section of code, for example, has a heading but no code.
+
+Each report chose its own test cars, so the checklist recorded each report's test error but did not score it. The recommended models were therefore also compared on one shared split, the workspace's own: its 314 training cars and 78 test cars, with the six cars without a horsepower value left out. The workspace model was taken from its recorded predictions. Claude's procedure was re-run on the workspace's training cars with its own code, with only the data, the target and the split replaced. Gemini gave no code, so its two recommended models were rebuilt with the settings its report states, not re-tuned, and with the library's defaults where it states none; Gemini chose those settings on its own split, which may have included some of the 78 test cars. Each model was evaluated once on the 78 test cars by root mean squared error and mean absolute error, with 95 % intervals from 10,000 bootstrap resamples of the test cars, and its difference from the workspace model on the same resamples. The bootstrap is our choice. The 78 test cars had already been used once, by the workspace's own final test.
+
 ## Results
 
 *Steps 3, 4 and 5: the examples and evidence for each point, under the same sub-headings as the Methods, written in the same step as the point's Methods.*

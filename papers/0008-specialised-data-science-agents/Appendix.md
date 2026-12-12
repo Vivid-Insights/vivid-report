@@ -110,6 +110,13 @@ Nothing else for now (author, 12 December 2026).
 - The `Methods` gives only which version of the method rules each analysis ran under. The stages of how decisions are put to the user go to B's `Results`.
 - **To step 7 (the Discussion's limitations), not in B's `Results` (author, 12 December 2026):** no user outside the project has worked through the workspace.
 
+**Step 5, 12 December 2026: C's `Methods` (author).**
+- The opening point, in the author's words: the comparison is between two ways of getting an analysis, step by step with the user in the workspace or one request to a general-purpose AI chat, not between models. The checklist asks how the work was done; the test errors on one shared split are a second, smaller question.
+- Said plainly in the `Methods`: the checklist as written named Claude, Copilot and DeepSeek, not Gemini; Gemini was added later and scored against the unchanged checklist; Copilot and DeepSeek were left out because their saved answers could not be checked to be complete.
+- The criteria are a table (Table 3 on the page), built and checked by `Code/tab_criteria.py`. The message is quoted as a `prompt` block. Scores come from what each report says, and from its code where code came with it.
+- The `Methods` says that Claude's procedure was re-run on the workspace's training cars, and that Gemini's two models were rebuilt with the settings its report states, not re-tuned.
+- No calendar dates in the body, except the two days the chat reports were made.
+
 **Step 4 closed by the author, 12 December 2026.** Point B's `Methods` and `Results` are written. The text beside Table 6 keeps "13 of the 28" at the author's choice, although the number is also in the table. Carried forward to step 7: no user outside the project has worked through the workspace; each change was tried on the analyses that prompted it; most workspace changes came from David's expected-goals analysis.
 - **To step 7 (the Discussion's limitations):** the code version in a Decision Record can differ from the repository's by line endings (DR-35; see `Method Facts`). Also no one outside the project has checked the rules against the book, and the interim cores were not reviewed.
 - **For later work on the shared core:** [I] thresholds as named constants (see `Method Facts`).
@@ -194,6 +201,13 @@ Nothing else for now (author, 12 December 2026).
 | B: the author's notes file assembled on 17 November from the commits; every entry now gives its reason | `Notes/Florentine's Changes.md` (first commit `8c86faa`, 17 November 2026; opening paragraph) | `3ba97f5` |
 | B: the table of changes built on 28 November from the version note, the two notes files, the git log and three analyses' logs; scope from 16 October; not counted: building the contract before 16 October, the merge of 10 November, folder moves | `framework_changes.md`, opening paragraphs | `3ba97f5` |
 | B: the nine method changes between 18 October and 10 November; Heart Failure before any; Sepsis and Mobile Price under the first four; Heart Failure rerun under the first five, having reported the flag-everyone F2 reference that M6 then made a rule (corrected at the close of step 4; see the notes below); Student Dropout and Auto MPG under all nine | `framework_changes.md`, table A and `Counts`; `Whole-Project Report.md`, `Methods`, B | `3ba97f5` |
+| C: Claude and Gemini each given the original data as a CSV with column names, six cars without horsepower, in a new chat, with the same message; first answer kept, no follow-up | `scoring_checklist.md`, `What is compared` (the message, quoted); `Whole-Project Report.md`, `Methods`, C | `3ba97f5` |
+| C: eleven criteria written before any chat report was read, not changed afterwards; seven from the book (5 and 7 partly ours), four ours (6, 8, 9, 11); criterion 8 favours the workspace by design | `scoring_checklist.md`, opening paragraph and `Criteria` | `3ba97f5` |
+| C: scored Yes, Partly or No from what each report says, and from its code where code came with it (Claude's `fuel_model.py` read and cited; Gemini came with no code) | `scoring_checklist.md`, `Scores`; `scores.md`, "What was read for each report" and criterion 3 | `3ba97f5` |
+| C: the scorer is the agent that helped build the workspace; no blind scorer yet | `scores.md`, opening paragraph | `3ba97f5` |
+| C: the checklist as written names Claude, Copilot and DeepSeek; Gemini added later and scored against the unchanged checklist; Copilot and DeepSeek excluded because their saved answers may not be complete (DeepSeek's code section has a heading but no code) | `scoring_checklist.md`, `What is compared`; `scores.md`, opening paragraph and lines 9 and 30 | `3ba97f5` |
+| C: test errors recorded, not scored, because the reports use different test sets | `scoring_checklist.md`, `Recorded but not scored` | `3ba97f5` |
+| C: shared split, the workspace's 314 training and 78 test cars, the six cars without horsepower left out; workspace from recorded predictions; Claude's procedure re-run with data, target and split replaced; Gemini's two models rebuilt with stated settings, not re-tuned, scikit-learn defaults otherwise, its settings chosen on its own split; RMSE and MAE, 95 % bootstrap intervals, 10,000 resamples, paired differences; the 78 cars already used once | `shared_split.md`, opening paragraph, `Results`, `Changes made to Claude's code`, `Gemini: our reconstruction`, `Limits` | `3ba97f5` |
 | The rules changed during the analyses, so they did not all run under the same version | `Whole-Project Report.md`, `Methods`, B; `Code/outputs/project/framework_changes.md` | `3ba97f5` |
 
 Notes from the check at the close of step 3 (12 December 2026), with the author's decision on each:
@@ -373,6 +387,7 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
 | 16 | 12 December 2026. Author: calendar dates taken out of the report body, except the dates of the chat reports. They are replaced by the order of events and the analysis that was running; Table 6's column becomes "After Student Dropout", checked against Student Dropout's records. The Figure 2b sentence reworded. B's `Results`, example 3: Table 7, five rows, no dates, with one sentence on which analysis ran under which change, checked against the analyses' recorded dates. | `Report.md` (`Methods`, `Results`); `Code/tab_changes.py`, `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Workings` |
 | 17 | 12 December 2026. Table 7: "The author, as a beginner user"; the change-ID column taken out of the report, with the IDs kept in this Appendix and in `decision_format_ids.md`. "No user outside the project has worked through the workspace" goes to the Discussion's limitations, not B's `Results` (`Framing`). Closing checks for step 4 done: B's `Methods` read against the commits and records, and the form compared with the specimen. The differences are listed in `Method Facts`, notes, for the author to decide. | `Report.md` (`Results`); `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Framing`; `Method Facts` |
 | 18 | 12 December 2026. The author's decisions on the step 4 check. The rerun ran under the first five method changes, and reported the F2 reference the sixth made a rule; the times are recorded. W1's commit `52a163f` is recorded, and "Each change is a commit" is kept. The basis is a provenance tag for method changes, and book or not for the others. The template's convention covered the contract at first. "13 of the 28" is kept. Step 4 closed by the author. | `Report.md` (`Methods`); `Method Facts`; `Framing` |
+| 19 | 12 December 2026. Step 5 (point C) opened. C's `Methods` plan agreed and written in four paragraphs: two ways of getting an analysis, with the message quoted; the checklist, with the criteria table built and checked by `Code/tab_criteria.py`; who scored, and which chats, with Gemini's later addition and the exclusion of Copilot and DeepSeek said plainly; the shared split. The page renumbers the tables: the criteria are Table 3. | `Report.md` (`Methods`); `Code/tab_criteria.py`; `Code/outputs/tables/criteria.md`; `Method Facts`; `Framing` |
 
 ## Code Summary
 
@@ -414,6 +429,10 @@ Notes from the check at the close of step 4 (12 December 2026), B's `Methods` re
   - Writes `Code/outputs/tables/decision_format.md` and checks the report's `tab-decision-format` row for row.
   - Also writes `Code/outputs/tables/decision_format_ids.md`, the same rows with their change IDs, for this Appendix.
 - **`Code/tab_changes.py`** (changed): its last column is now "After Student Dropout", the changes dated after Student Dropout's last recorded date, still checked against the file's count of 7.
+- **`Code/tab_criteria.py`**: the criteria table (Table 3 on the page).
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_criteria.py`.
+  - Reads the `Criteria` table of `Attachments/Agentic-ML-Advisor/Code/outputs/evaluation/scoring_checklist.md` and keeps it word for word.
+  - Writes `Code/outputs/tables/criteria.md` and checks the report's `tab-criteria` row for row.
 - **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References
