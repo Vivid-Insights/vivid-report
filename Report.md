@@ -16,7 +16,13 @@ references: references.yaml
 
 ## Abstract
 
+AI agents can now carry out a data analysis from a single request: they choose a method, write and run the code and report a result. A user who asked for the analysis cannot then see which choices were made, by whom, or on what grounds. We built the Agentic ML Advisor, an Obsidian workspace in which an AI agent (Claude Code) takes a user through a supervised machine-learning analysis in five steps, and the user takes the decisions the workspace's contract gives them, each put to them as numbered options. The agent's rules are written from chapters 2, 3, 4 and 13 of the textbook by @lindholm2026, and each rule is tagged as the book's advice or our own. The comparison of models and the choice between them are computed by code, and every choice is recorded with the tags of the rules it applied. We carried the workflow through six analyses of five public datasets. Of the 329 rules applied in them, 206 trace to the book and 95 are our own. While we did so, the method changed 9 times and the way the agent works with the user 28 times, and the largest group of those 28 changes, 13, concerned how the agent explains and asks. Given the same car data and one request, two general-purpose AI chats, Claude and Gemini, each compared several models, but neither set a success criterion or cited a source, and both used the test data more than once. The workspace report met all eleven criteria of a checklist written before the chat reports were read, four of them our own, and its test error on the same 78 cars lay between the errors of the chat models, as re-run or reconstructed. The scores were given by the agent that helped build the workspace, on one dataset, and the rules were revised on the same analyses that test them. The next steps are a blind second scorer, more datasets, and a single reviewed version of the code that computes the model choice.
+
 *Step 2 drafts this early, stating the three points of the paper in order. It is the template for every other section. Step 8 revises it against the finished report. Keep this note below the working abstract until then.*
+
+## What We Have Built
+
+[TO WRITE: a short description of the Agentic ML Advisor for a reader who wants to see the workspace before the argument. It does not replace any part of the Methods.]
 
 ## Introduction
 
