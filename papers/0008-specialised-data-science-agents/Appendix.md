@@ -58,8 +58,16 @@ Nothing else for now (author, 12 December 2026).
 - **Where it is:** `C:\Users\user\.claude\projects\d--CoRE-AI-Research-Visit-human-agentic-data-analysis-human-agentic-data-analysis\f74e09a5-caf6-4e2f-8fc4-a93b82bdb032.jsonl`, Claude Code's saved session f74e09a5 for the workspace, with two subagent transcripts in the folder of the same name. 15,252,112 bytes; SHA-256 d6aca7a93721b01ab5a4ce880ecf964f5a1059adca434fb792b785c837e1fcad, read 12 December 2026.
 - **What it holds:** 5,186 entries from 12 November 2026 15:42 UTC to 25 November 2026 10:14 UTC. Every reply in it is from `claude-haiku-5-5`: 544 replies, written as 1,036 entries because Claude Code saves one reply as several entries, and 4 more entries (2 replies) in the subagents. No other model appears. 1,586 lines name the model: the 1,036 reply entries, 549 request entries and 1 attachment.
 - **Basis for the model statement in the `Methods`:** Claude Haiku 5.5 for the Auto MPG analysis rests on this session. Claude Opus 5.5 for the other analyses rests on the commit records of the repository: 37 commits from 23 September to 10 November 2026 carry a "Co-Authored-By: Claude Opus 5.5" trailer (9 of them "(1M context)"), and 2 commits, on 3 and 6 October 2026, carry "Claude Opus 5". Only 39 of the 261 commits name a model, and no commit from 11 to 17 November names one. The model was not recorded for each analysis.
-- **Not copied:** it is a full working session, 15 MB, and the report quotes nothing from it. Copy it into `Attachments/` if a conversation from it is quoted.
+- **Not copied in full:** it is a full working session, 15 MB. The two lines the report quotes are copied (see 7).
 - **Permission:** the author's own session.
+
+**7. Two lines of the Auto MPG session (copied in step 3, 12 December 2026).** `Attachments/claudian/auto-mpg-session-f74e09a5-lines-1202-1205.jsonl`, SHA-256 0a386d9675f9c4dbc2870b0387ab5f0d327eca73d06b845df85deaaf1fb3a4cc.
+
+- **What it is:** lines 1202 and 1205 of the session in 6, copied byte for byte and checked against the session after copying.
+  - Line 1202 is the agent's message of 15 November 2026, 08:49:49 UTC, from `claude-haiku-5-5`, asking for the success criterion again in litres per 100 km.
+  - Line 1205 is the author's reply at 08:59:49 UTC.
+- **Why:** the `Methods` quotes the question and the answer as a `conversation` block, and the build checks them against this file.
+- **Not covered by the checksums in 6:** the excerpt has its own checksum. The session's checksum, given in 6, identifies the file it came from.
 
 ## Framing
 
@@ -112,6 +120,10 @@ Nothing else for now (author, 12 December 2026).
   - 206 of the 329 rules applied trace to the book: 153 are its advice and 53 are book facts turned into advice.
   - Within an analysis, the expected order was written before any model was fitted and the recommendation follows a fixed rule. Across the project the rules changed nine times, which A states by naming the rules' version for each analysis.
   - Each Decision Record names its rules, their tags and the version of the code. No one outside the project has checked them against the book.
+- **The simplicity rule's tag (author, 12 December 2026).** A reviewer may see this rule as [B→I] rather than [B]:
+  - The guide tags "among configurations that cannot be told apart, the fewest add-ons" `[B SML p. 332]` (§7 principle 3, §19 step 3).
+  - The book's advice on p. 332, in "Try Simple Things First", is about the order of work: start with a low-complexity model, so as not to end with a too-complicated one where a simpler one would have been as good.
+  - Applying it to the final choice between models is the guide's reading. The `Methods` says so in one clause, and the tag is left as the guide has it.
 
 ## Terms
 
@@ -136,10 +148,47 @@ Nothing else for now (author, 12 December 2026).
 
 | Fact | Where in the code | Commit |
 | --- | --- | --- |
+| Five steps: import and scope the data; define the problem; explore the training data; select, train and evaluate; conclusions and limitations | `instructions.md`, `The Five Steps` (Step 1 to Step 5 headings) | `3ba97f5` |
+| The agent writes, runs and checks all the code; the user never writes code | `instructions.md`, `Step-by-Step Working`, "The agent does all the coding" | `3ba97f5` |
+| A decision opens with one plain sentence citing the book page, then 2 to 4 numbered options, in Claude Code's question tool where available | `instructions.md`, `Step-by-Step Working`, the rules on putting decisions to the user | `3ba97f5` |
+| The question stays open where the answer must be in the user's own words | `instructions.md`, `Step-by-Step Working`, "Keep the question open where the answer must be in the user's own words" | `3ba97f5` |
+| Auto MPG: the success criterion is recorded in the user's words in the problem definition; "usually" and "clearly better" were then put as options | `Demonstration/Auto MPG/Appendix.md`, `Problem`; session f74e09a5, lines 1248 and 1344 (the two option questions) | `3ba97f5`; session SHA-256 d6aca7a9… |
+| Decision Record fields, including the user-involvement field (none, informed, asked, approved, quoting the answer) | `ML Guide.md` §24.3 | `3ba97f5` |
+| The six analyses: data, what is predicted, rows used | `Whole-Project Report.md`, `Introduction` (the numbered list) and `Methods` Table 1 | `3ba97f5` |
+| Python 3.12.15, scikit-learn 1.9.1, pandas 3.0.5, NumPy 2.5.2, SciPy 1.18.1; uv | `Setup.md`, `What the environment contains` (checked by `check_env.py` on 14 October 2026); `Code/pyproject.toml` | `3ba97f5` |
+| Simplicity among configurations that cannot be told apart is tagged [B SML p. 332] | `ML Guide.md` §7, principle 3; §19, step 3 | `3ba97f5` |
+| The book's sentence at p. 332 | Local copy of the book, second edition draft of 1 September 2026, §13.2 "Try Simple Things First", top of p. 332 | (book) |
+| "Cannot be told apart": margin below half the spread, tagged [I] | `ML Guide.md` §19, step 2; `Appendix to Part II`, row §19 | `3ba97f5` |
+| Auto MPG: kNN best (CV mean 1.315); Linear (margin 0.066, half-spread 0.095) and Linear + poly (0.013, 0.109) candidates; kNN and Linear have no add-ons; prior scores 0 and −1 chose kNN | `Demonstration/Auto MPG/Appendix.md`, DR-35, `Section 19 trace`; `Code/Auto_MPG/core_recommend.py`, lines 100–113 | `3ba97f5` |
+| The guide's three parts | `ML Guide.md`, headings of Part I, Part II and Part III | `3ba97f5` |
+| Six model types, polynomial terms and L2, fourteen configurations; methods outside the chapters flagged, never fitted | `ML Guide.md` §9 and §23; `Whole-Project Report.md`, `Methods`, A | `3ba97f5` |
+| What the core computes; the agent copies outputs unchanged with the code version and never substitutes its own result; what the agent does | `instructions.md`, `Machine Learning Scope and Reasoning`; `ML Guide.md` §7, "Who does what" | `3ba97f5` |
+| The core is an interim script per analysis, approved by the user at step 4b, labelled "interim core, not reviewed" | `instructions.md`, `Machine Learning Scope and Reasoning` | `3ba97f5` |
+| The user's decisions: problem and success criterion, metric, inputs, must-haves, approval of the core (4b), approval of the test (4g) | `instructions.md`, Step 2 and Step 4; `Whole-Project Report.md`, `Methods` | `3ba97f5` |
+| Prior ranking, half-spread threshold and selection confidence (C1, C2, C3 and their levels) are ours; each [I] number is to be checked against two alternative values | `ML Guide.md` §15, §17, §19 and `Appendix to Part II`; `Whole-Project Report.md`, `Methods`, A | `3ba97f5` |
+| Split, shuffling, stratification, grouping by car name, seed 2026, 10 outer and 5 inner folds, learned steps inside the fold, test used once, uncertainty from the fold spread, and Table 2 | `Whole-Project Report.md`, `Methods`, A (paragraphs and Table 1); `ML Guide.md` §3 and §16 | `3ba97f5` |
+| The rules changed during the analyses, so they did not all run under the same version | `Whole-Project Report.md`, `Methods`, B; `Code/outputs/project/framework_changes.md` | `3ba97f5` |
+
+Notes for the check at the close of step 3:
+- **The [I] thresholds as named constants.** In Auto MPG's `core_recommend.py` the half-spread threshold is written in the code as `0.5 * s` (line 109), not as a named constant as `instructions.md` asks. The `Methods` therefore does not say the core holds it as a named constant.
+- **The core's version in DR-35.** DR-35 gives `core_recommend.py` the SHA-256 63165b95…, which is the file on disk with Windows line endings. The same code as committed, with Unix line endings, has SHA-256 ede6c1d1…. A reader who clones the repository gets the second value.
+- **Facts resting on the Whole-Project Report.** Several facts are recorded against the Whole-Project Report, not against the code. The check at the close of step 3 reads them against the code and the analyses' records.
 
 ## Workings
 
 *Steps 3 to 5. One sub-heading per example or evaluation: how each case was chosen, which outputs were generated with what model, prompt and configuration. Only what serves the writing: no bugs, set-up problems or debugging.*
+
+### The success-criterion question (the `Methods`, opening sub-heading)
+
+- **Chosen by:** the author, 12 December 2026, as the question in which the agent said the success criterion was the author's judgement and would not suggest a number.
+- **Source:** session f74e09a5, line 1202 (the agent, 15 November 2026, 08:49:49 UTC, `claude-haiku-5-5`) and line 1205 (the author, 08:59:49 UTC), copied as `Attachments/claudian/auto-mpg-session-f74e09a5-lines-1202-1205.jsonl`.
+- **What is quoted:**
+  - The agent's turn is the second paragraph of its message. The first paragraph, "Here is the success-criterion question again. For more information, look in the dictionary, Glossary.md.", is left out.
+  - The author's turn is the first sentence of her message. The rest of the message, a wording instruction and a FRAMEWORK change to `Glossary.md`, is left out.
+- **Context, not quoted:**
+  - The agent first asked on 14 November (line 894), in gallons per 100 miles, with the same closing sentence.
+  - The author first changed the target to litres per 100 km, and then had Glossary entries added, before answering.
+- **Model:** the reply is from Claude Haiku 5.5. The `Methods` says most of the Auto MPG analysis ran on it.
 
 ## Log
 
@@ -154,10 +203,18 @@ Nothing else for now (author, 12 December 2026).
 | 5 | 12 December 2026. Authors set in the front matter: Florentine Mukamana, David Sumpter, Mahi (name and affiliation to confirm). David and Mahi recorded as co-authors; Mahi's contribution to be described with Mahi. Step 2 closed by the author; the abstract's step note cut to its last two sentences. | `Report.md` (front matter, `Abstract`); `Source Material`; `Framing` |
 | 6 | 12 December 2026. Mahi's placeholders in the front matter replaced by `[CHECK: Mahi's full name]` and `[CHECK: Mahi's affiliation]`; Mahi's name, affiliation and contribution to be confirmed later with David and Mahi. | `Report.md` (front matter); `Source Material` |
 | 7 | 12 December 2026. Step 3 (point A) opened. Sub-headings agreed (the opening *The workspace and the six analyses*, then the author's three titles in Title Case) and put in the `Methods` and `Results`, still empty. Aims for the Introduction agreed. Models and software, with providers, written under the opening sub-heading. Decision Record, provenance tag and core written as definition blocks and in `Terms`. Auto MPG's Claudian session recorded as the source for Claude Haiku 5.5. | `Report.md` (`Methods`, `Results`); `Framing`; `Terms`; `Source Material` |
+| 8 | 12 December 2026. Step 3: paragraph plan for the opening and for A's `Methods` agreed. The opening (four paragraphs, the success-criterion exchange quoted from the session, Table 1) and A's `Methods` (five paragraphs, Table 2) written. Two session lines copied for the quote. Each fact entered in `Method Facts`. Dataset references marked `[CHECK]` until opened. Method figure (one rule's path) proposed, not drawn. | `Report.md` (`Methods`); `Attachments/claudian/`; `Method Facts`; `Workings`; `Source Material` 7 |
+| 9 | 12 December 2026. Author's decisions on the step 3 text:<br>(1) One clause added to A's first paragraph, saying that applying the book's advice on the order of work to the final choice is the guide's reading; the possible [B→I] reading is recorded in `Framing`.<br>(2) The eight dataset sources opened and added to `references.yaml`, and a Source column added to Table 1 in place of the `[CHECK]`. How far each was read:<br>– the UCI pages for Heart Failure Clinical Records, Students' Dropout and Auto MPG, and the PhysioNet page for the sepsis challenge, opened in full;<br>– the Kaggle dataset read from its metadata (owner, version 1, 28 January 2018);<br>– Chicco and Jurman (2020) and Reyna et al. (2020) checked against their Europe PMC records and abstracts. The publishers' pages and PubMed Central blocked the full text. Open copies: PMC6998201 and PMC6964870.<br>– Realinho et al. (2022) opened on the MDPI page.<br>(3) Figure 1 drawn as proposed, checked in both themes at full width, and referred to in A's first paragraph by one added sentence. | `Report.md` (`Methods`); `references.yaml`; `Code/fig_rule_path.py`; `Code/outputs/figures/`; `Framing`; `Code Summary` |
 
 ## Code Summary
 
 *Kept current whenever code is added or changed: what each script does, how to run it, what it reads and produces, and any model, prompt, seed or setting that affects the result. Installation belongs in [Setup.md](Setup.md).*
+
+- **`Code/fig_rule_path.py`**: Figure 1, one rule's path from the book to a Decision Record in Auto MPG, with the user's decisions beside it.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/fig_rule_path.py`.
+  - Reads no data. Its labels are written in the script from `ML Guide.md` §7 and §19, the book's p. 332, `Code/Auto_MPG/core_recommend.py`, DR-35 of `Demonstration/Auto MPG/Appendix.md`, and `instructions.md` steps 2, 4b and 4g, all at commit `3ba97f5`.
+  - Writes `Code/outputs/figures/rule_path.png` and `Code/outputs/figures/dark/rule_path.png`, 22 × 10.45 cm at 300 dpi, drawn with `viz_style` diagram helpers.
+  - Colours: [B] violet (`primary`) and [I] amber (`secondary`). The same colours are kept for these tags in later figures.
 
 ## References
 

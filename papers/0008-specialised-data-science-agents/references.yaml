@@ -9,3 +9,70 @@
   publisher: Cambridge University Press
   url: https://smlbook.org/
   note: "Second edition, online draft of 1 September 2026, not yet in print."
+- id: chicco2020
+  type: article
+  author: ["Chicco, Davide", "Jurman, Giuseppe"]
+  title: "Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone"
+  year: 2020
+  container: BMC Medical Informatics and Decision Making
+  volume: "20"
+  number: "16"
+  doi: 10.1186/s12911-020-1023-5
+- id: heartfailure2020
+  type: dataset
+  author: ["UCI Machine Learning Repository"]
+  title: "Heart Failure Clinical Records"
+  year: 2020
+  container: UCI Machine Learning Repository
+  doi: 10.24432/C5Z89R
+  note: "The repository names no creator; the associated paper is Chicco and Jurman (2020)."
+- id: reyna2019
+  type: dataset
+  author: ["Reyna, Matthew", "Josef, Chris", "Jeter, Russell", "Shashikumar, Supreeth", "Moody, Benjamin", "Westover, M. Brandon", "Sharma, Ashish", "Nemati, Shamim", "Clifford, Gari D."]
+  title: "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019"
+  year: 2019
+  container: PhysioNet
+  version: "1.0.0"
+  doi: 10.13026/v64v-d857
+- id: reyna2020
+  type: article
+  author: ["Reyna, Matthew A.", "Josef, Christopher S.", "Jeter, Russell", "Shashikumar, Supreeth P.", "Westover, M. Brandon", "Nemati, Shamim", "Clifford, Gari D.", "Sharma, Ashish"]
+  title: "Early prediction of sepsis from clinical data: the PhysioNet/Computing in Cardiology Challenge 2019"
+  year: 2020
+  container: Critical Care Medicine
+  volume: "48"
+  issue: "2"
+  pages: "210–217"
+  doi: 10.1097/CCM.0000000000004145
+- id: sharma2018
+  type: dataset
+  author: ["Sharma, Abhishek"]
+  title: "Mobile Price Classification"
+  year: 2018
+  container: Kaggle
+  version: "1"
+  url: https://www.kaggle.com/datasets/iabhishekofficial/mobile-price-classification
+- id: realinho2021
+  type: dataset
+  author: ["Realinho, Valentim", "Vieira Martins, Mónica", "Machado, Jorge", "Baptista, Luís"]
+  title: "Predict Students' Dropout and Academic Success"
+  year: 2021
+  container: UCI Machine Learning Repository
+  doi: 10.24432/C5MC89
+- id: realinho2022
+  type: article
+  author: ["Realinho, Valentim", "Machado, Jorge", "Baptista, Luís", "Martins, Mónica V."]
+  title: "Predicting Student Dropout and Academic Success"
+  year: 2022
+  container: Data
+  volume: "7"
+  issue: "11"
+  number: "146"
+  doi: 10.3390/data7110146
+- id: quinlan1993
+  type: dataset
+  author: ["Quinlan, R."]
+  title: "Auto MPG"
+  year: 1993
+  container: UCI Machine Learning Repository
+  doi: 10.24432/C5859H
