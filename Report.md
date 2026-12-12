@@ -43,14 +43,14 @@ AI agents can now carry out a data analysis from a single request: they choose a
 
 The workspace is an Obsidian vault in which an AI agent takes a user through a supervised machine-learning analysis in five steps: import and scope the data; define the problem; explore the training data; select, train and evaluate; and draw conclusions and state the limitations. The agent writes, runs and checks all the code, and the user never writes code. The user takes the decisions the workspace's contract gives them: what to predict and from what, the metric, what counts as success, which inputs a model receives, what any model must provide, and when the test data may be used.
 
-Each decision opens with one plain sentence on what it is about and why it matters, citing the book page, and then gives two to four numbered options, which Claude Code shows in a question box. Where the answer must be in the user's own words, the agent keeps the question open. In the Auto MPG analysis it asked for the success criterion like this:
+As the contract stood at the end of the work, each decision opens with one plain sentence on what it is about and why it matters, citing the book page, and then gives two to four numbered options, which Claude Code shows in a question box. Where the answer must be in the user's own words, the agent keeps the question open. In the Auto MPG analysis it asked for the success criterion like this:
 
 ::: conversation {source="Attachments/claudian/auto-mpg-session-f74e09a5-lines-1202-1205.jsonl" assistant="Agent"}
 > Agent: What size of typical miss, in litres per 100 km, would still make a prediction useful to someone deciding on a car, such as a buyer or a designer? Please answer in your own words. This is your judgement to make, so I will not suggest a number.
 > User: My answer: a good model is usually wrong by at most 1 litre per 100 km, and it does clearly better than guessing the average for every car.
 :::
 
-The answer was recorded in the user's words in the analysis's problem definition, and the two points it left open, what "usually" and "clearly better" mean, were then put to the user as numbered options. Each decision is written into a Decision Record, whose user-involvement field says whether the user was informed, asked or approved, and quotes the answer.
+The answer was recorded in the user's words in the analysis's problem definition, and the two points it left open, what "usually" and "clearly better" mean, were then put to the user as numbered options. Each decision is written into a Decision Record, whose user-involvement field says whether the user was informed, asked or approved, or none, and quotes the answer.
 
 ::: definition {#def-decision-record title="Decision Record"}
 The record the agent writes when a decision is made: the question, the evidence, the rules applied with their provenance tags, the decision, the user's involvement, quoting their answer when they were asked, and the version of the code that computed it.
@@ -87,7 +87,7 @@ The label on each rule saying where it comes from: [B], the book's explicit advi
 
 The guide has three parts. Part I summarises chapters 2, 3, 4 and 13 of the book with page references. Part II turns them into the rules the agent follows, each with a provenance tag, and Part III sets out the Decision Record. The rules allow six model types from chapters 2 and 3: linear and logistic regression, Poisson and exponential generalised linear models, k-nearest neighbours and decision trees. Polynomial terms and L2 regularisation can be added to the regression models where the book allows them, which gives fourteen configurations. Where the evidence suggests that a method from another chapter might help, the agent records it as a flag and does not fit it.
 
-The core computes the mechanical parts of the choice: which configurations are admissible for the problem, their ranking before any model is fitted, the nested cross-validation, the selection confidence and the recommendation. The agent passes the core its inputs and copies its outputs into the Decision Records unchanged, with the core's version. If it disagrees with an output, it says so in the record and does not substitute its own result. The agent asks the user for the properties of the problem, answers the admissibility questions with them, reads the diagnosis of under- and overfitting and chooses the next action, and writes every record. The decisions that are the user's stay with the user: the problem and its success criterion, the metric, the inputs, what any model must provide, the approval of the core before its first output is used, and the approval of the single evaluation on the test data. The rules changed while the analyses were worked through, as described under Development of an Agentic AI Workspace, so the six analyses did not all run under the same version.
+The core computes the mechanical parts of the choice: which configurations are admissible for the problem, their ranking before any model is fitted, the nested cross-validation, the selection confidence and the recommendation. The agent passes the core its inputs and copies its outputs into the Decision Records unchanged, with the core's version. If it disagrees with an output, it says so in the record and does not substitute its own result. The agent asks the user for the properties of the problem, answers the admissibility questions with them, reads the diagnosis of under- and overfitting and chooses the next action, and writes every record. The decisions that are the user's stay with the user: the problem and its success criterion, the metric, the inputs, what any model must provide, the approval of the core before its first output is used, and the approval of the single evaluation on the test data. The rules changed while the analyses were worked through, as described in @sec-development, so the six analyses did not all run under the same version.
 
 ::: definition {#def-core title="Core"}
 The code that computes the mechanical parts of the model choice: the admissible set, the prior ranking, the nested cross-validation, the selection confidence and the recommendation. The agent copies its outputs into the Decision Records unchanged. In these analyses it was an interim core, written by the agent for each analysis, approved by the user, and not reviewed by anyone else.
@@ -109,7 +109,7 @@ Split, cross-validation folds, metric, decision threshold and uncertainty for ea
 | Auto MPG | new, grouped by car name | 314 / 78 (no classes) | grouped by car name | root mean squared error | none | fold spread of the root mean squared error |
 :::
 
-### Development of an Agentic AI Workspace
+### Development of an Agentic AI Workspace {#sec-development}
 
 ### Evaluation of Workspace Effectiveness
 
@@ -159,6 +159,20 @@ Applications of a rule in the Decision Records in force, by provenance tag. Each
 | Student Dropout | 27 (28) | 71 | 28 | 14 | 23 | 0 | 6 |
 | Auto MPG | 34 (36) | 59 | 28 | 3 | 17 | 0 | 11 |
 | All six | 124 | 329 | 153 | 53 | 95 | 6 | 22 |
+:::
+
+Before any model was fitted, the prior ranking named the configuration it expected to lead, and each final record says whether cross-validation agreed (@tab-prior): the cross-validation leader was the prior's first in two analyses, in its top two in one, and neither in the other three. The ranking decides only what is compared first; the choice is made by cross-validation.
+
+::: table {#tab-prior}
+Prior agreement in each analysis, as its final record in force gives it, with the record's reason. Agree means the cross-validation winner was the prior ranking's first, partial that it was in the prior's top two, and disagree neither; configurations added in the diagnosis loop are left out.
+| Analysis | Final record | Prior agreement | The record's reason |
+| --- | --- | --- | --- |
+| Heart Failure | DR-19 (reason as in DR-18) | disagree | CV winner among prior-kept configurations `Tree`; prior order `Logistic`, `Logistic + L2`, `Tree`, `Logistic + poly` |
+| Sepsis | DR-20 (reason as in DR-18) | agree | the CV winner among the prior-kept configurations is `Logistic + L2`, the prior's first |
+| Mobile Price | DR-21 | disagree | the CV winner among the prior-kept configurations is `Logistic + L2` (prior rank 3); the prior's rank 1 was shared by `kNN` and `Tree` |
+| Heart Failure rerun | DR-17 | partial | the CV winner among the prior-kept configurations, `Logistic + poly`, has prior rank 2 |
+| Student Dropout | DR-26 | agree | the CV leader by mean F2 is the prior's first |
+| Auto MPG | DR-35 | disagree | The prior expected the exponential model first; cross-validation ranks the nearest-cases method first (DR-25, DR-29). |
 :::
 
 ### Development of an Agentic AI Workspace

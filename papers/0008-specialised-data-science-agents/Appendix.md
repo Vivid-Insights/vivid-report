@@ -97,6 +97,11 @@ Nothing else for now (author, 12 December 2026).
   - "The user decides" as part of A: moved to the frame of the paper.
   - The six analyses' own results as a point (success criterion met in 4 of 6, selection confidence Low in 5): they are material for A and the applications, not a point.
 
+**Step 3 closed by the author, 12 December 2026.** Point A's `Methods` and `Results` are written. Carried forward:
+- **To step 4 (point B):** the history of how decisions are put to the user (W2, W23, W26), which the `Methods` leaves to B.
+- **To step 7 (the Discussion's limitations):** the code version in a Decision Record can differ from the repository's by line endings (DR-35; see `Method Facts`). Also no one outside the project has checked the rules against the book, and the interim cores were not reviewed.
+- **For later work on the shared core:** [I] thresholds as named constants (see `Method Facts`).
+
 **Step 3, 12 December 2026: sub-headings, aims and models (author).**
 
 - **Sub-headings.** The `Methods` opens with *The workspace and the six analyses*, for what the three points share. Then, in the `Methods` and `Results`, the author's three titles from the Whole-Project Report, in its Title Case:
@@ -170,10 +175,25 @@ Nothing else for now (author, 12 December 2026).
 | Split, shuffling, stratification, grouping by car name, seed 2026, 10 outer and 5 inner folds, learned steps inside the fold, test used once, uncertainty from the fold spread, and Table 2 | `Whole-Project Report.md`, `Methods`, A (paragraphs and Table 1); `ML Guide.md` §3 and §16 | `3ba97f5` |
 | The rules changed during the analyses, so they did not all run under the same version | `Whole-Project Report.md`, `Methods`, B; `Code/outputs/project/framework_changes.md` | `3ba97f5` |
 
-Notes for the check at the close of step 3:
-- **The [I] thresholds as named constants.** In Auto MPG's `core_recommend.py` the half-spread threshold is written in the code as `0.5 * s` (line 109), not as a named constant as `instructions.md` asks. The `Methods` therefore does not say the core holds it as a named constant.
-- **The core's version in DR-35.** DR-35 gives `core_recommend.py` the SHA-256 63165b95…, which is the file on disk with Windows line endings. The same code as committed, with Unix line endings, has SHA-256 ede6c1d1…. A reader who clones the repository gets the second value.
-- **Facts resting on the Whole-Project Report.** Several facts are recorded against the Whole-Project Report, not against the code. The check at the close of step 3 reads them against the code and the analyses' records.
+Notes from the check at the close of step 3 (12 December 2026), with the author's decision on each:
+- **The decision format came in stages (decision: change the `Methods`).** The format at `3ba97f5` came in three parts (`framework_changes.md`):
+  - 2 to 4 numbered options and "the agent writes all code": W2, 27 October;
+  - one plain opening sentence: W23, 11 November;
+  - options that give a name, a meaning and a reason: W26, 15 November.
+
+  The `Methods` now says "As the contract stood at the end of the work". The history is left to point B.
+- **The user's approval of the core (decision: no change; all six record it).**
+  - Heart Failure: DR-12, "core.py approved.", and Analysis Log row 23.
+  - Sepsis: DR-13, the extended core approved before it was run, and Log row 13.
+  - Mobile Price: Log row 16, "Run it".
+  - Heart Failure rerun: Log row 17, "Run it".
+  - Student Dropout: "the user approved the interim core before it ran", in its records at step 4.
+  - Auto MPG: DR-26, "Approve the script".
+- **The core's inputs in Auto MPG (decision: Appendix only; the values match).** `Code/Auto_MPG/core_recommend.py` has the prior scores (`prior_score`, line 112) and the add-on counts (`add_ons`, line 52) typed into the script, not read from the ranking's output. They match `Code/outputs/Auto_MPG/core_prior.json` at `3ba97f5`: Exponential 1, Exponential + L2 1, kNN 0, Tree 0, Linear −1, Linear + poly −1; add-ons 0 except Exponential + L2 and Linear + poly, 1.
+- **The [I] thresholds as named constants (decision: no change to the report; a point for the shared core later).** In Auto MPG's `core_recommend.py` the half-spread threshold is written in the code as `0.5 * s` (line 109), not as a named constant as `instructions.md` asks. The `Methods` does not claim it is a named constant. When the single reviewed core (`Code/advisor/`) is built, its thresholds should be named constants, as the contract asks.
+- **The core's version in DR-35 (decision: note it, and flag it for the Discussion's limitations, step 7).** DR-35 gives `core_recommend.py` the SHA-256 63165b95…, which is the file on disk with Windows line endings. The same code as committed, with Unix line endings, has SHA-256 ede6c1d1…. A reader who clones the repository gets the second value, so the code version a record names cannot always be matched byte for byte from the repository.
+- **The user-involvement values (decision: add "or none").** The guide's §24.3 has none, informed, asked and approved. The `Methods` now names all four.
+- **Facts resting on the Whole-Project Report.** Tables 1 and 2 were read against the analyses' own records: the training and test counts, the 39,088 Sepsis patients, the eleven Heart Failure inputs, hours 7 to 54, and seed 2026. All match.
 
 ## Workings
 
@@ -225,6 +245,19 @@ Notes for the check at the close of step 3:
 
   The script prints these from the file.
 
+### Example 3, A's `Results`: prior agreement in each analysis
+
+- **Agreed with the author (12 December 2026):** a short table, read from the analyses' own records, with a checking script, and one or two sentences: the ranking decides only what is compared first; the choice is made by cross-validation.
+- **What is compared:** the "prior agreement" field of each final record in force (`ML Guide.md` §17). It compares the cross-validation winner with the prior ranking's first, not the whole expected order: agree if the winner is the prior's first, partial if it is in the prior's top two, disagree otherwise. Configurations added in the diagnosis loop are left out. The text and caption say this.
+- **The records in force:**
+  - Heart Failure DR-19, which supersedes DR-18;
+  - Sepsis DR-20, which supersedes DR-18;
+  - Mobile Price DR-21; Heart Failure rerun DR-17; Student Dropout DR-26; Auto MPG DR-35.
+
+  DR-19 and DR-20 reproduce the confidence of the record they supersede, so their reason is quoted from that record.
+- **Counts:** agree 2 (Sepsis, Student Dropout), partial 1 (Heart Failure rerun), disagree 3 (Heart Failure, Mobile Price, Auto MPG), as in the Whole-Project Report.
+- **Sepsis, not in the table.** Its Recommendation Report also says that, against the agent's fuller expectation of the order (DR-13), the outcome is partial. The table uses the §17 field throughout.
+
 
 ## Log
 
@@ -242,6 +275,8 @@ Notes for the check at the close of step 3:
 | 8 | 12 December 2026. Step 3: paragraph plan for the opening and for A's `Methods` agreed. The opening (four paragraphs, the success-criterion exchange quoted from the session, Table 1) and A's `Methods` (five paragraphs, Table 2) written. Two session lines copied for the quote. Each fact entered in `Method Facts`. Dataset references marked `[CHECK]` until opened. Method figure (one rule's path) proposed, not drawn. | `Report.md` (`Methods`); `Attachments/claudian/`; `Method Facts`; `Workings`; `Source Material` 7 |
 | 9 | 12 December 2026. Author's decisions on the step 3 text:<br>(1) One clause added to A's first paragraph, saying that applying the book's advice on the order of work to the final choice is the guide's reading; the possible [B→I] reading is recorded in `Framing`.<br>(2) The eight dataset sources opened and added to `references.yaml`, and a Source column added to Table 1 in place of the `[CHECK]`. How far each was read:<br>– the UCI pages for Heart Failure Clinical Records, Students' Dropout and Auto MPG, and the PhysioNet page for the sepsis challenge, opened in full;<br>– the Kaggle dataset read from its metadata (owner, version 1, 28 January 2018);<br>– Chicco and Jurman (2020) and Reyna et al. (2020) checked against their Europe PMC records and abstracts. The publishers' pages and PubMed Central blocked the full text. Open copies: PMC6998201 and PMC6964870.<br>– Realinho et al. (2022) opened on the MDPI page.<br>(3) Figure 1 drawn as proposed, checked in both themes at full width, and referred to in A's first paragraph by one added sentence. | `Report.md` (`Methods`); `references.yaml`; `Code/fig_rule_path.py`; `Code/outputs/figures/`; `Framing`; `Code Summary` |
 | 10 | 12 December 2026. A's `Methods` closed by the author. A's `Results`: examples 1 and 2 agreed one at a time and written.<br>– Example 1 is DR-21 of Mobile Price: two checked `output` blocks (the user-involvement line and part of the agent's first note) and Table 3, its seven rules, written and checked by a script.<br>– Example 2 is Table 4, the tag tally, from `provenance_tally.md`, written and checked by a script.<br>The text says that no ranking entry from the guide applied to the recommended configuration, as in three of the six analyses. "329 applications of a rule" is used in the `Results`, and the change to the abstract is noted for step 8.<br>Author's decisions on the text: the first quote is kept as it is, with no third block. In Table 4, through the script, the row is renamed "Heart Failure" and the column "Applications of a rule". Table 3 is kept word for word, and one sentence explains interpretation z. | `Report.md` (`Results`); `Code/tab_dr21_rules.py`, `Code/tab_tag_tally.py`, `Code/paper_files.py`; `Code/outputs/tables/`; `Workings`; `Framing` |
+| 11 | 12 December 2026. A's `Results`, example 3: Table 5, prior agreement in each analysis, read from the final records in force by `Code/tab_prior_agreement.py`, with two sentences: the ranking decides only what is compared first; the choice is made by cross-validation. | `Report.md` (`Results`); `Code/tab_prior_agreement.py`; `Code/outputs/tables/prior_agreement.md`; `Workings` |
+| 12 | 12 December 2026. Closing checks for step 3.<br>– A's `Methods` was read against the code and the records, and six differences were decided by the author (`Method Facts`, notes). The `Methods` now says the decision format is "as the contract stood at the end of the work", and names "none" among the user-involvement values. The user's approval of the core is recorded in all six analyses, so that sentence is unchanged.<br>– The form was compared with the specimen. The reference to B became a section link (`{#sec-development}`); the rest of the comparison changed nothing.<br>Step 3 closed by the author. | `Report.md` (`Methods`); `Method Facts`; `Framing` |
 
 ## Code Summary
 
@@ -262,7 +297,12 @@ Notes for the check at the close of step 3:
   - Reads `Attachments/Agentic-ML-Advisor/Code/outputs/project/provenance_tally.md`.
   - Writes `Code/outputs/tables/tag_tally.md`.
   - Checks the report's `tab-tally` row for row, and prints the numbers the text gives (206; 123 and 28).
-- **`Code/paper_files.py`**: helpers for the two table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
+- **`Code/tab_prior_agreement.py`**: Table 5, prior agreement in each analysis.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_prior_agreement.py`.
+  - Reads the six analyses' appendices in `Attachments/Agentic-ML-Advisor/Demonstration/`.
+  - Checks that each final record named is in force and gives the agreement shown, and that each reason quoted is word for word in its record.
+  - Writes `Code/outputs/tables/prior_agreement.md`, checks the report's `tab-prior` row for row, and prints the counts (agree 2, partial 1, disagree 3).
+- **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References
 
