@@ -8,13 +8,13 @@ authors:
     affiliation: [1, 2]
   - name: "David Sumpter"
     affiliation: [3]
-  - name: "Mahi [to confirm]"
+  - name: "[CHECK: Mahi's full name]"
     affiliation: [4]
 affiliations:
   1: University of Rwanda
   2: Rwanda Polytechnic – Tumba College
   3: Uppsala University
-  4: "to confirm"
+  4: "[CHECK: Mahi's affiliation]"
 date: 2026-10-09
 version: "0.1"
 keywords: []
