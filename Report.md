@@ -111,6 +111,18 @@ Split, cross-validation folds, metric, decision threshold and uncertainty for ea
 
 ### Development of an Agentic AI Workspace {#sec-development}
 
+In Mobile Price, the last tie-break of the recommendation rule, the better cross-validated score, would have recommended a configuration made by dropping the input wifi, a drop the user had not agreed. The agent raised this before the rule was run, and the user chose to make only the agreed input design eligible, the interpretation z of @tab-dr21. The same day, 28 October 2026, a FRAMEWORK change wrote the choice into the guide for every analysis: a configuration made by dropping an input, where the drop was not kept, cannot be recommended. The rule is tagged [I], our own. It is one of three changes that wrote into the guide a choice an analysis had already made.
+
+The workspace began as David Sumpter's data-analysis workspace template, which also gives the way to change it: a message to the agent that begins with the word FRAMEWORK changes the contract, the guide's Part II or the core. The workspace was built in this way during use. When an analysis, a presentation or a note showed a rule to be wrong, missing or unclear, the rule, or the way the agent works with the user, was changed by a FRAMEWORK change.
+
+::: definition {#def-framework-change title="FRAMEWORK change"}
+A change to the agent's working contract, its guide or its core, made by a message to the agent that begins with the word FRAMEWORK. The change is applied at once, also to the analysis in progress, and committed on its own; the contract asks for it to be recorded with its date and reason. The convention comes from David Sumpter's workspace template.
+:::
+
+Each change is a commit, with its date and a message saying what changed. A change to the method is also entered in the guide's version note, and the contract asks for an entry in a notes file at the same time. The author's notes file was assembled on 17 November from the commits, and every entry in it now gives its reason. On 28 November the changes made from 16 October were gathered into one table, from the guide's version note, the two notes files, the commit history and the logs of three analyses. Each change is listed with its date, what prompted it, its basis as a provenance tag, the problem it fixed and a theme. What counts as a change, and the themes, are our choices: the building of the contract before 16 October, the merge of two branches on 10 November and moves of folders are not counted.
+
+The nine changes to the method were made between 18 October and 10 November, so the six analyses did not all run under the same rules. The original Heart Failure analysis ran before any of them. Sepsis and Mobile Price ran under the first four, the Heart Failure rerun under the first six, and Student Dropout and Auto MPG under all nine.
+
 ### Evaluation of Workspace Effectiveness
 
 ## Results
