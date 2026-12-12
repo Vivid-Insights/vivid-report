@@ -16,6 +16,7 @@
 - **Working copy:** uncommitted changes only in `.obsidian/` settings, and two untracked items (`2026-12-12.md`, `Presentations/`). None of the files used here has uncommitted changes.
 - **Permission:** the author's own work, in a public repository. The datasets in the analyses are public (UCI, PhysioNet, Kaggle) and cited in the Whole-Project Report. The paper may quote the Claude and Gemini reports: the author produced them herself for the evaluation (confirmed 12 December 2026).
 - **Open: Mahi's part.** Mahi is listed as co-author in the plan, but none of the material recorded here is Mahi's. What Mahi contributes is to be agreed with Mahi and David (12 December 2026).
+- **Authors (author, 12 December 2026), in this order:** Florentine Mukamana (University of Rwanda; Rwanda Polytechnic – Tumba College), David Sumpter (Uppsala University), and Mahi, whose full name and affiliation are to be confirmed. David and Mahi are co-authors. Mahi's contribution is to be described with Mahi.
 
 **2. Copied into `Attachments/Agentic-ML-Advisor/` (12 December 2026).** 24 files, taken from commit `3ba97f5` with `git archive` (no line-ending conversion) and kept at their paths in the repository. SHA-256 for each: `Attachments/Agentic-ML-Advisor.sha256`. All 24 match the commit byte for byte. Twelve of the files in the working copy differ only by Windows line endings (CRLF); the text is the same. Originals were not changed.
 
@@ -56,7 +57,7 @@ Nothing else for now (author, 12 December 2026).
 
 *Step 2. The reader, the kind of report (method, application, evaluation), the three points of the paper and what will show each, whether the report has a `What We Have Built` section, and what was considered and set aside.*
 
-**12 December 2026. Step 2 open: the points, reader and kind are agreed; the abstract is a working draft.**
+**Step 2 closed by the author, 12 December 2026.** The points, reader and kind are agreed; the abstract is a working draft, which step 8 revises. Carried forward, not settled: the text of `What We Have Built`, which the author will write; Mahi's full name, affiliation and contribution.
 
 - **Reader:** teachers and researchers who want to use AI agents for data analysis with beginners, and people building specialised data science agents. After reading, they should be able to judge whether such an agent can be trusted, and to build one.
 - **Kind of report:** a method. The six analyses are its applications, and the comparison with Claude and Gemini is its evaluation. In paper 0001's plan it is type 3, "Description of Agentic AI solutions, where human decision-making is placed at the centre".
@@ -75,7 +76,7 @@ Nothing else for now (author, 12 December 2026).
   - "the rules are best built from real use" became "were built from use", since no comparison was made;
   - "at about the same accuracy" became "between the errors of the chat models, as re-run or reconstructed";
   - "reasonable models" became "compared several models".
-- **What We Have Built:** yes, the report has one (author, 12 December 2026). Not yet written.
+- **What We Have Built:** yes, the report has one (author, 12 December 2026). The author will write it later; the `[TO WRITE]` marker stays until then.
 - **Considered and set aside.**
   - "The user decides" as part of A: moved to the frame of the paper.
   - The six analyses' own results as a point (success criterion met in 4 of 6, selection confidence Low in 5): they are material for A and the applications, not a point.
@@ -108,6 +109,7 @@ Nothing else for now (author, 12 December 2026).
 | 2 | 12 December 2026. Author: the Claude and Gemini reports may be quoted; Mahi's part is open, to be agreed with Mahi and David. The Auto MPG screenshots (before and after FRAMEWORK changes) added; 62 files copied. No further material for now. | `Source Material`; `Attachments/media/screenshots/`, `Attachments/media/screenshots.sha256` |
 | 3 | 12 December 2026. Author: `Florentine's Changes - draft.png.docx` removed from `Attachments/media/screenshots/` (a draft, not a screenshot), leaving 61 screenshots; checksum list updated. The step 1 summary of the material confirmed: the slides' A, B and C are the Whole-Project Report's three parts (A Book-Grounded AI Agent Decision Framework, B Development of an Agentic AI Workspace, C Evaluation of Workspace Effectiveness). Step 1 closed by the author. | `Source Material`; `Attachments/media/screenshots.sha256` |
 | 4 | 12 December 2026. Step 2: the author's three points checked against the attachments; corrections accepted; the user's decisions made the frame of the paper; reader, kind (method) and a `What We Have Built` section agreed. `provenance_tally.md` copied for A. Working abstract written into `Report.md`; the book added to `references.yaml` as `lindholm2026`. | `Framing`; `Report.md` (`Abstract`, `What We Have Built`); `references.yaml`; `Attachments/Agentic-ML-Advisor.sha256` |
+| 5 | 12 December 2026. Authors set in the front matter: Florentine Mukamana, David Sumpter, Mahi (name and affiliation to confirm). David and Mahi recorded as co-authors; Mahi's contribution to be described with Mahi. Step 2 closed by the author; the abstract's step note cut to its last two sentences. | `Report.md` (front matter, `Abstract`); `Source Material`; `Framing` |
 
 ## Code Summary
 
