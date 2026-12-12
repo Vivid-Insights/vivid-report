@@ -111,7 +111,7 @@ Split, cross-validation folds, metric, decision threshold and uncertainty for ea
 
 ### Development of an Agentic AI Workspace {#sec-development}
 
-In Mobile Price, the last tie-break of the recommendation rule, the better cross-validated score, would have recommended a configuration made by dropping the input wifi, a drop the user had not agreed. The agent raised this before the rule was run, and the user chose to make only the agreed input design eligible, the interpretation z of @tab-dr21. The same day, 28 October 2026, a FRAMEWORK change wrote the choice into the guide for every analysis: a configuration made by dropping an input, where the drop was not kept, cannot be recommended. The rule is tagged [I], our own. It is one of three changes that wrote into the guide a choice an analysis had already made.
+In Mobile Price, the last tie-break of the recommendation rule, the better cross-validated score, would have recommended a configuration made by dropping the input wifi, a drop the user had not agreed. The agent raised this before the rule was run, and the user chose to make only the agreed input design eligible, the interpretation z of @tab-dr21. The same day, a FRAMEWORK change wrote the choice into the guide for every analysis: a configuration made by dropping an input, where the drop was not kept, cannot be recommended. The rule is tagged [I], our own. It is one of three changes that wrote into the guide a choice an analysis had already made.
 
 The workspace began as David Sumpter's data-analysis workspace template, which also gives the way to change it: a message to the agent that begins with the word FRAMEWORK changes the contract, the guide's Part II or the core. The workspace was built in this way during use. When an analysis, a presentation or a note showed a rule to be wrong, missing or unclear, the rule, or the way the agent works with the user, was changed by a FRAMEWORK change.
 
@@ -119,9 +119,9 @@ The workspace began as David Sumpter's data-analysis workspace template, which a
 A change to the agent's working contract, its guide or its core, made by a message to the agent that begins with the word FRAMEWORK. The change is applied at once, also to the analysis in progress, and committed on its own; the contract asks for it to be recorded with its date and reason. The convention comes from David Sumpter's workspace template.
 :::
 
-Each change is a commit, with its date and a message saying what changed. A change to the method is also entered in the guide's version note, and the contract asks for an entry in a notes file at the same time. The author's notes file was assembled on 17 November from the commits, and every entry in it now gives its reason. On 28 November the changes made from 16 October were gathered into one table, from the guide's version note, the two notes files, the commit history and the logs of three analyses. Each change is listed with its date, what prompted it, its basis as a provenance tag, the problem it fixed and a theme. What counts as a change, and the themes, are our choices: the building of the contract before 16 October, the merge of two branches on 10 November and moves of folders are not counted.
+Each change is a commit, with its date and a message saying what changed. A change to the method is also entered in the guide's version note, and the contract asks for an entry in a notes file at the same time. The author's notes file was assembled from the commits at the end of Auto MPG, and every entry in it now gives its reason. After the six analyses, the changes made while they were worked through were gathered into one table, from the guide's version note, the two notes files, the commit history and the logs of three analyses. Each change is listed with its date, what prompted it, its basis as a provenance tag, the problem it fixed and a theme. What counts as a change, and the themes, are our choices: the building of the contract before and at the start of the first analysis, a merge of two branches and moves of folders are not counted.
 
-The nine changes to the method were made between 18 October and 10 November, so the six analyses did not all run under the same rules. The original Heart Failure analysis ran before any of them. Sepsis and Mobile Price ran under the first four, the Heart Failure rerun under the first six, and Student Dropout and Auto MPG under all nine.
+The nine changes to the method were made while the analyses were worked through, so the six analyses did not all run under the same rules. The original Heart Failure analysis ran before any of them. Sepsis and Mobile Price ran under the first four, the Heart Failure rerun under the first six, and Student Dropout and Auto MPG under all nine.
 
 ### Evaluation of Workspace Effectiveness
 
@@ -195,7 +195,7 @@ Prior agreement in each analysis, as its final record in force gives it, with th
 > When an option is a named method or measure, write it in at most two short lines: the name with its short name in brackets, then what it is in plain words, then why choose it in a few words. Add a short example only where it is needed to understand the option.
 :::
 
-The agent then asked the same question again, but its first attempt did not follow the layout the rule asks for: both options described the method in plain words, but the first led with "Average size of the miss" instead of the method's name, and neither was laid out as name, what it is and why to choose it (@fig-option-rule-b). Only when the user asked it to redo the options did they give the name with its short name, what it is and why to choose it (@fig-option-rule-c).
+The agent then asked the same question again, but its first attempt did not follow the layout the rule asks for: both options described the method in plain words, but the first led with "Average size of the miss" instead of the method's name, and the second lacked the "What it is" label (@fig-option-rule-b). Only when the user asked it to redo the options did they give the name with its short name, what it is and why to choose it (@fig-option-rule-c).
 
 :::: figure {#fig-option-rule cols=1 width=wide}
 ::: panel {#fig-option-rule-a src="Code/outputs/figures/option_rule_a.png" alt="A question box asking which single number should decide between models, with the options Average size of the miss, and Like the first, but large misses count more"}
@@ -210,14 +210,14 @@ The first attempt after the change.
 ![[papers/0008-specialised-data-science-agents/Code/outputs/figures/option_rule_c.png]]
 After the user asked the agent to redo the options.
 :::
-The same question in the Auto MPG analysis on 14 November 2026, asking which single number should decide between models, cropped from the author's screenshots to the question box: (a) before the FRAMEWORK change on how options are written; (b) the agent's first attempt after the change; (c) after the user asked it to redo the options. Each option shows its name and, below it, its description; the descriptions in (b) and (c) are cut at the right edge in the screenshots.
+The same question in the Auto MPG analysis, asking which single number should decide between models, cropped from the author's screenshots to the question box: (a) before the FRAMEWORK change on how options are written; (b) the agent's first attempt after the change; (c) after the user asked it to redo the options. Each option shows its name and, below it, its description; the descriptions in (b) and (c) are cut at the right edge in the screenshots.
 ::::
 
-Across the project there were 37 FRAMEWORK changes from 16 October to 17 November 2026 (@tab-changes). More of them changed the way the agent works with the user than the method, and the largest group, 13 of the 28 workspace changes, concerned how the agent explains and asks. Every change after 10 November was of this kind. None was reversed; later changes narrowed or extended earlier ones. The method changes rest mostly on facts from the book turned into advice: six are tagged [B→I], three [I] and none [B]. Of the workspace changes, two cite a book page and 26 rest on our own reasoning. The method changes are recorded by what prompted them rather than by who made them: three by Sepsis, two by Student Dropout, and one each by Mobile Price, the two Heart Failure analyses together, David Sumpter's expected-goals analysis and an open item in the project's notes. Sixteen of David Sumpter's seventeen workspace changes were made during that expected-goals analysis, which is not one of the six, so the table counts changes to the workspace, not only changes that the six analyses prompted.
+While the six analyses were worked through, there were 37 FRAMEWORK changes (@tab-changes). More of them changed the way the agent works with the user than the method, and the largest group, 13 of the 28 workspace changes, concerned how the agent explains and asks. Every change made after Student Dropout was of this kind: three before Auto MPG began and four while it was worked through. None was reversed; later changes narrowed or extended earlier ones. The method changes rest mostly on facts from the book turned into advice: six are tagged [B→I], three [I] and none [B]. Of the workspace changes, two cite a book page and 26 rest on our own reasoning. The method changes are recorded by what prompted them rather than by who made them: three by Sepsis, two by Student Dropout, and one each by Mobile Price, the two Heart Failure analyses together, David Sumpter's expected-goals analysis and an open item in the project's notes. Sixteen of David Sumpter's seventeen workspace changes were made during that expected-goals analysis, which is not one of the six, so the table counts changes to the workspace, not only changes that the six analyses prompted.
 
 ::: table {#tab-changes}
-FRAMEWORK changes from 16 October to 17 November 2026, by kind and theme. Authors are given for the workspace changes only; the method changes are recorded by what prompted them. After 10 November counts the changes made from 11 November.
-| Kind | Theme | Changes | By David | By the author | After 10 November |
+FRAMEWORK changes made while the six analyses were worked through, by kind and theme. Authors are given for the workspace changes only; the method changes are recorded by what prompted them. The last column counts the changes made after Student Dropout was finished, before and during Auto MPG.
+| Kind | Theme | Changes | By David | By the author | After Student Dropout |
 | --- | --- | --- | --- | --- | --- |
 | Method | Outcome measured correctly | 5 | — | — | 0 |
 | Method | Validation protocol | 2 | — | — | 0 |
@@ -228,6 +228,19 @@ FRAMEWORK changes from 16 October to 17 November 2026, by kind and theme. Author
 | Workspace | The user's control over decisions | 2 | 1 | 1 | 0 |
 | Workspace | Record-keeping and layout | 2 | 2 | 0 | 0 |
 | All | | 37 | 17 | 11 | 7 |
+:::
+
+The way a decision is put to the user was built up over five of these changes (@tab-decision-format). The original Heart Failure analysis ran before all five; the first was made as Sepsis was finished, the second before Student Dropout and the third after it, and the last two while Auto MPG was worked through, so Auto MPG began under the first three.
+
+::: table {#tab-decision-format}
+The five FRAMEWORK changes that set how a single decision is put to the user: the message, the question and its options. The changes are given as recorded, in the order they were made.
+| Change | What changed, as recorded | Prompted by |
+| --- | --- | --- |
+| W2 | Agent writes all code; user decides between 2–4 numbered options | The author, during Sepsis |
+| W4 | Messages of about five lines | Feedback at the author's presentation |
+| W23 | Each decision opens with one plain sentence; no codes in options | The author, beginner use |
+| W26 | Options give name, meaning and why; Glossary rewritten for beginners | The author, during Auto MPG |
+| W28 | User approves each calculation program; one message per piece of work; no code words | The author, during Auto MPG |
 :::
 
 ### Evaluation of Workspace Effectiveness

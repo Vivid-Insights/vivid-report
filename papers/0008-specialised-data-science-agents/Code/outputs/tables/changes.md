@@ -1,4 +1,4 @@
-| Kind | Theme | Changes | By David | By the author | After 10 November |
+| Kind | Theme | Changes | By David | By the author | After Student Dropout |
 | --- | --- | --- | --- | --- | --- |
 | Method | Outcome measured correctly | 5 | — | — | 0 |
 | Method | Validation protocol | 2 | — | — | 0 |

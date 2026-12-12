@@ -289,6 +289,22 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 - **Model:** the session's replies are all Claude Haiku 5.5 (`Source Material` 6).
 - **The sentence on 13a, corrected by the author (12 December 2026).** Before: "neither option said what the method is". After: both options described the method in plain words; the first attempt missed the layout the rule asks for, since the first option led with "Average size of the miss" instead of the method's name, and neither was laid out as name, what it is, why choose it. In 13a the second option, "Root mean squared error (RMSE)", has its name with its short name, a description and "Why choose it"; what it lacks against 13b is the "What it is:" label, and its description uses "square root", a word the author then asked to avoid.
 
+- **Reworded again by the author (12 December 2026)**, with the more precise wording: the first option missed the layout, and the second lacked the "What it is" label.
+
+### Calendar dates out of the report body (author, 12 December 2026)
+
+- **Decision:** the body says the order of events and which analysis was running, not calendar dates. The dates stay here and in `framework_changes.md`. The only dates kept in the body are the two when the chat reports were made, in the models and software paragraph, because the models were not recorded.
+- **What changed:**
+  - B's `Methods`: "The same day" for M5. The notes file was assembled "at the end of Auto MPG", and the table "after the six analyses". The contract's building is "before and at the start of the first analysis", and the merge is "a merge of two branches". The method changes were made "while the analyses were worked through".
+  - Figure 2's caption: "in the Auto MPG analysis".
+  - Table 6: no date range in the text or caption, and the column "After 10 November" is renamed "After Student Dropout".
+- **The dates behind the wording:**
+  - Student Dropout's appendix records only 10 November 2026, and it was submitted that evening (commit "Submit Student Dropout to Demonstration", 22:02 +01:00).
+  - W22–W24 were made on 11 November, before Auto MPG; W25–W28 on 12–17 November, during it. Auto MPG's session began on 12 November, 15:42 UTC.
+  - The author's notes file was first committed on 17 November, the last day of Auto MPG.
+  - `framework_changes.md` was built on 28 November.
+  - `Code/tab_changes.py` reads Student Dropout's last recorded date from its appendix.
+
 ### Example 2, B's `Results`: the changes by kind and theme (Table 6)
 
 - **Agreed with the author (12 December 2026):** the table and its columns; "—" for the method changes' authors, with one sentence on what prompted them; the limit that 16 of David's 17 workspace changes came from his expected-goals analysis.
@@ -300,6 +316,19 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
   - method changes by prompt: Sepsis 3, Student Dropout 2, and 1 each for Mobile Price, the two Heart Failure analyses, the expected-goals analysis (M7) and the open item in `Note for Florentine.md` (M3);
   - David 16 of 17 on 9–10 November, during the expected-goals analysis;
   - none reversed.
+
+### Example 3, B's `Results`: how a decision is put to the user (Table 7)
+
+- **Agreed with the author (12 December 2026):** five rows only (W2, W4, W23, W26, W28), no Date column, and one sentence on which analysis ran under which change, without dates. One screenshot pair only (Figure 2).
+- **The rule for the rows:** the changes that alter how a single decision is put to the user, that is, the message, the question and its options. Left out:
+  - W22 (at most two numbers per message) and W24 (explain the user's own analysis);
+  - the glossary (W7, W27), the welcome (W25), page references (W6), and the report's layout.
+- **The table:** made by `Code/tab_decision_format.py`. The change is given as `framework_changes.md` gives it, without the commit, and "Florentine" in "Prompted by" is written "the author".
+- **The dates behind the sentence, from `framework_changes.md` and the analyses' appendices (each checked by the script):**
+  - W2, 27 October: the original Heart Failure analysis's last recorded date is 26 October, and Sepsis's last is 27 October.
+  - W4, 3 November: after Mobile Price and the rerun, which end on 28 October, and before Student Dropout, on 10 November.
+  - W23, 11 November: after Student Dropout.
+  - W26, 15 November, and W28, 17 November: within Auto MPG, 11 to 17 November in its appendix.
 
 
 ## Log
@@ -323,6 +352,7 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
 | 13 | 12 December 2026. Step 4 (point B) opened. B's `Methods` plan agreed with the author: M5 as the concrete case; the definition of FRAMEWORK change, with the author's addition; the two notes files copied with checksums; only the version of the method rules per analysis in the `Methods`, the decision-format history moved to B's `Results`. B's `Methods` written in four paragraphs, with the definition. | `Report.md` (`Methods`); `Attachments/Agentic-ML-Advisor/Notes/`; `Source Material`; `Method Facts`; `Framing` |
 | 14 | 12 December 2026. B's `Methods` closed by the author (definition reworded: "the contract asks for it to be recorded with its date and reason"). B's `Results`: the author's expectations checked ("the largest group", not "mostly"); the order of events behind screenshots 13, 13a and 13b read from the session. Example 1 written: Figure 2, three cropped panels, with the rule quoted as a `prompt` block and the lapse at 13a said plainly. | `Report.md` (`Results`); `Code/fig_option_rule.py`; `Code/outputs/figures/option_rule_*.png`; `Workings` |
 | 15 | 12 December 2026. The sentence on Figure 2b corrected by the author: the first attempt described the methods in plain words but missed the layout. B's `Results`, example 2: Table 6, the 37 FRAMEWORK changes by kind and theme, made and checked by `Code/tab_changes.py`, with the text on basis, what prompted the method changes, and the limit that 16 of David's 17 workspace changes came from his expected-goals analysis. | `Report.md` (`Results`); `Code/tab_changes.py`; `Code/outputs/tables/changes.md`; `Workings` |
+| 16 | 12 December 2026. Author: calendar dates taken out of the report body, except the dates of the chat reports. They are replaced by the order of events and the analysis that was running; Table 6's column becomes "After Student Dropout", checked against Student Dropout's records. The Figure 2b sentence reworded. B's `Results`, example 3: Table 7, five rows, no dates, with one sentence on which analysis ran under which change, checked against the analyses' recorded dates. | `Report.md` (`Methods`, `Results`); `Code/tab_changes.py`, `Code/tab_decision_format.py`; `Code/outputs/tables/`; `Workings` |
 
 ## Code Summary
 
@@ -357,6 +387,12 @@ Notes from the check at the close of step 3 (12 December 2026), with the author'
   - Reads `Attachments/Agentic-ML-Advisor/Code/outputs/project/framework_changes.md`.
   - Counts the 37 changes by kind, theme, author (workspace only) and date; checks every count against the file's `Counts` section.
   - Writes `Code/outputs/tables/changes.md` and checks the report's `tab-changes` row for row.
+- **`Code/tab_decision_format.py`**: Table 7, the five changes to how a decision is put to the user.
+  - Run: `cd Code && uv run python ../papers/0008-specialised-data-science-agents/Code/tab_decision_format.py`.
+  - Reads `framework_changes.md`, table B, and the six analyses' appendices, for their recorded dates.
+  - Checks the order the report states (which analysis ran under which change).
+  - Writes `Code/outputs/tables/decision_format.md` and checks the report's `tab-decision-format` row for row.
+- **`Code/tab_changes.py`** (changed): its last column is now "After Student Dropout", the changes dated after Student Dropout's last recorded date, still checked against the file's count of 7.
 - **`Code/paper_files.py`**: helpers for the table scripts. It finds the paper's `Report.md`, at the top while the paper is open and in the folder otherwise; reads Markdown tables; and writes and checks a table.
 
 ## References
