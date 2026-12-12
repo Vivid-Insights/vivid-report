@@ -1,0 +1,3 @@
+# Source material is stored and checked out byte for byte, so the checksums in
+# Attachments/*.sha256 and Attachments/media/*.sha256 hold on every platform.
+Attachments/** -text

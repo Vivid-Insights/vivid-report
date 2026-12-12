@@ -1,8 +1,8 @@
 ---
-title: "[TO WRITE: suggested in step 8, once the argument is settled]"
-slug: "xt-model-comparison"
-folder: "papers/0014-xt-model-comparison"
-report-number: "0014"
+title: "Creating specialised data science agents"
+slug: "specialised-data-science-agents"
+folder: "papers/0008-specialised-data-science-agents"
+report-number: "0008"
 authors:
   - name: "[TO WRITE: author]"
     affiliation: [1]
