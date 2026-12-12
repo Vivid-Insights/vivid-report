@@ -1,3 +1,7 @@
 # Source material is stored and checked out byte for byte, so the checksums in
 # Attachments/*.sha256 and Attachments/media/*.sha256 hold on every platform.
 Attachments/** -text
+
+# The text extracted from Gemini's PDF is checked by its SHA-256 (Code/outputs/evaluation/gemini_report.sha256),
+# so it is kept byte for byte too.
+Code/outputs/evaluation/** -text
