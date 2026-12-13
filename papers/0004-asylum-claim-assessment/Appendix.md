@@ -15,11 +15,14 @@
 - `policy-files/`: 10 files, the EU AI Act, the Refugee Convention, the UNHCR Handbook and Guidelines on international protection, the EU Qualification Regulation, the EU asylum process guides, the Swedish Aliens Act and a Swedish migration document (`MIG_2007-12.pdf`). The user has these as material to read and review.
 - `presentation/`: 1 file, the project presentation. It is the author's own work, not literature, so it is kept with the reading and is not committed.
 
-**The app: Becca, the Case Reflection Assistant (the newer build).** Recorded on 21 November 2026, as the version the report describes.
+**The app: the Case Reflection Assistant (CRA), the newer build.** Recorded on 21 November 2026 and updated on 13 December 2026. It is the version the report describes.
 
-- **Where it is:** `Asylum_Claim_Assessment_Project/Asylum_Case_Assistant/`. It is not copied, and it is not a git repository, so it has no commit. Its version is pinned by a SHA-256 manifest of its 80 files, `Attachments/app-manifest/Asylum_Case_Assistant.sha256.txt`. The virtual environment and `.env` are left out of the manifest, and `.env` was not opened.
-- **Model:** Azure OpenAI, deployment `gpt-5-nano`, as set in `core/ai.py` on 19 November 2026.
-- **Entry point:** `app.py`, which wraps `ui.py`. Start with `venv\Scripts\python -m streamlit run app.py`.
+- **Where it is:** `Asylum_Claim_Assessment_Project/Asylum_Case_Assistant/`. It is not copied. It is now a git repository, with the remote `https://github.com/Ernest-Ekiru/Asylum_Case_Assistant.git` (a private repository, per the decisions of 9 and 11 December 2026). The version used here is commit `7b1a077` ("General updates"), on `main`.
+- **Earlier version:** the SHA-256 manifest of 80 files, `Attachments/app-manifest/Asylum_Case_Assistant.sha256.txt`, records the app as it was on 19 November 2026. The virtual environment and `.env` are left out of it, and `.env` was not opened. The manifest is kept for that earlier version, and does not describe the current one.
+- **What changed after the manifest (11 and 12 December 2026):** 36 files. The Good and Bad assistants are built: the Bad assistant has no safeguards and is shown to an audience (`core/bad.py`), and the group chat "Both" has Green (Good) and Red (Bad) in one conversation (`core/group.py`). After each session, a separate AI call flags any sentence steering towards an outcome (`core/judge.py`). Tests are in `tests/run_tests.py`, with a `--live` option that calls the AI. Chat display, replies, sorting, checks, the report and the session page were also changed.
+- **Not on GitHub:** `sessions/`, `mockups/` and `presentation/` are ignored by the repository. The supervisor cannot see the session logs through GitHub, so any session used in the paper needs to be copied into the paper's `Attachments`.
+- **Model:** Azure OpenAI, deployment `gpt-5-nano`, as set in `core/ai.py` on 19 November 2026. The model is named in the `Methods` only.
+- **Entry point:** `app.py`, which wraps `ui.py`. Start with `venv\Scripts\python -m streamlit run app.py`. Do not run it casually, because it calls the model.
 - **Permission:** the cases in `case_file/` and `data/cases.json` are described in the project log as fictional. Permission to show them is not yet recorded.
 - **Earlier build:** `Asylum_Case_Assistant_project/` is a git repository, on `main`, with a trial version and a Gemini setting. It is not the version the report describes. Its branch `framework` has not been checked.
 
@@ -42,16 +45,21 @@
   - **C, decisions and experiment:** which decisions stay with the caseworker, which matches the human-in-the-loop priority; then the risks of over-reliance and of pushing the tool beyond its design, moved here from B; then a short proposal for an experiment that would test whether the decisions stay with the caseworker in practice. Labelled as design (built) and proposal (not run). The full experiment design goes in the Discussion's looking-ahead paragraph, not in the `Methods` or `Results`.
   - The current caseworker process is the shared opening sub-heading of the `Methods`, as a table with one row per step, with A, B and C each filling in one column.
 - **Decisions, 4 December 2026:**
-  - The Good and Bad assistant comparison is a new design, not yet in the tool. It is proposed in the abstract only and is not built.
+  - The Good and Bad assistant comparison is a new design, not yet in the tool. It is proposed in the abstract only and is not built. *(Superseded on 11 December 2026: the Good and Bad assistants are now built in the app.)*
   - Over-reliance is a C risk, not a B risk. B keeps what the tool simplifies and its errors.
   - Workload stays as an aim, stated as an aim, not a result.
   - The tool is called the Case Reflection Assistant (CRA) from now on. The name "Becca" is what the tool calls itself in its chat, which needs confirming.
+- **Decisions, 13 December 2026:**
+  - Results for point A: two worked sessions, chosen by a stated rule (one where the assessment leaves out the most areas, one where it covers the most), and one session where the tool goes wrong. Quoted from saved session records, run on the current commit of the app.
+  - Source for how caseworkers work: interviews with at least two caseworkers, one experienced and one new to the work, recorded in `Attachments` with their agreement. Until then, the table is labelled as the author's reconstruction. The table is not built from the tool's own steps.
+  - Definitions: CRA; topic area, where "covered" means the assessment states the required elements; and "taking over the decision", whose operational test is still to be chosen by the author.
+  - Abstract and "What We Have Built" corrected as listed in the last recommendations: over-reliance moved from B to C; the workload aim added; the model name removed from "What We Have Built"; the recap sentence corrected; "Summarisation" spelt as the Home Office does; "(Table 1)" removed until the table exists; "designed" and "on either side" corrected.
 - **Outcome.** The reader is people who pilot the tool and judge its risks. The kind of report is method. The points are A, the tool; B, simplification and risk; C, decisions and experiment, as recorded above. The report has a `What We Have Built` section, written by the author.
 - **Considered and set aside.** The earlier A, B and C sets, which are superseded. Four points, which broke the three-point shape. The product as a shared opening sub-heading, which was replaced by A. The Good and Bad assistant as its own point, which now sits in C as a proposal. "Becca" as the tool's name, which is replaced by CRA.
 - **Carried into step 3 and later, not settled here.**
-  - The abstract's text is the author's. Its open points are recorded above: over-reliance and workload are not yet applied to it; the model name, the recap sentence, the spelling of the Home Office tool's name, the "(Table 1)" reference and four typos in it and in `What We Have Built` have not been corrected.
-  - The name of the Bad assistant ("BeSumpter") is not decided.
-  - The Good and Bad assistant is not built, and the plan does not yet describe it.
+  - The abstract's text is the author's. The corrections listed under the decisions of 13 December 2026 have been applied. The table of topic areas and the Methods for point A are still to be written.
+  - The comparison uses the Good CRA and the Bad CRA, with no separate names, by the author's decision of 13 December 2026.
+  - The Good and Bad assistants are built in the app, as of 11 December 2026 (see the app entry in `Source Material`). The plan does not yet describe them. The comparison has not been run.
   - The source for how caseworkers work day to day is not yet found. The current-process table needs it.
   - The LIFOS link is awaited, and the Swedish side is unsearched.
   - Permission is not yet recorded for the embargoed report and the cases.
