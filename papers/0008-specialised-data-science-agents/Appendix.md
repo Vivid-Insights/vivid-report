@@ -157,7 +157,7 @@ Nothing else for now (author, 12 December 2026).
   - The book's advice on p. 332, in "Try Simple Things First", is about the order of work: start with a low-complexity model, so as not to end with a too-complicated one where a simpler one would have been as good.
   - Applying it to the final choice between models is the guide's reading. The `Methods` says so in one clause, and the tag is left as the guide has it.
 - **For step 8, the abstract (author, 12 December 2026).** The abstract's "Of the 329 rules applied in them" should become "329 applications of a rule". The tally counts rows of the records' tables of rules applied, so a rule used in six records is counted six times. The `Results` already uses "applications of a rule".
-- **For step 8, the abstract's numbers (David, 15 December 2026).** The working abstract has twelve numbers, which breaks the rule that the abstract says what was found in words, with at most one or two numbers a point needs (`Numbers` in `WRITING.md`, added the same day). They came in at step 2, from the provenance tally and the change log, before the `Results` existed. The author rewrites the findings sentences in words at step 8; the counts stay in Tables 4 and 6 and the C tables. `check.py` now flags it.
+- **The abstract's numbers taken out (David, 15 December 2026).** On David's instruction the working abstract was rewritten without tallies or summary numbers (`Numbers` in `WRITING.md`): the chapter numbers, the count of steps, analyses and datasets, the tag tally, the counts of changes, the eleven criteria and the 78 test cars are gone, and each finding is said in words. The rest of the author's wording is kept. This also settles the earlier step-8 note on "329 rules applied".
 
 ## Terms
 
