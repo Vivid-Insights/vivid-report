@@ -100,6 +100,11 @@ Within a paragraph, and in the `Results`, open on the real example and let the g
 > **Before:** With the detailed instructions the order reversed: Earpiece scored 3.50 to 3.78 on engagement against the agent's 3.15 to 3.34, and 3.09 to 3.35 on usefulness against 2.26 to 2.38.
 > **After:** With the detailed instructions the order reversed, and Earpiece's answers were rated more engaging and more useful whatever information the judge had.
 
+**The abstract says what was found in words.** It has no table to send the numbers to, so they stay in the `Results`. Keep at most one or two numbers in the abstract, and only where a point cannot be made without them, such as the size of a sample. `check.py` gives a style hint when the abstract has more.
+
+> **Before:** Of the 329 rules applied in them, 206 trace to the book and 95 are our own. While we did so, the method changed 9 times and the way the agent works with the user 28 times, and the largest group of those 28 changes, 13, concerned how the agent explains and asks.
+> **After:** Most of the rules applied in them trace to the book. Most of the changes we made along the way were to how the agent works with the user, and the largest group concerned how it explains and asks. *(Illustration of the rule only; the author writes the paper's abstract.)*
+
 ## Honesty and grounding
 
 **Every number, finding and quotation comes from a file in this workspace or a cited source.** `[CHECK: …]` or `[TO WRITE: …]` beats a plausible invention. The release build refuses to publish with either in place.
@@ -150,6 +155,8 @@ Use these consistently. If an author changes one, change it here in the same tur
 ## Corrections log
 
 New rules from the authors' corrections go here, newest first, each with the date, who made it, and the sentence before and after. Say whether it was seen once or recurs.
+
+- **15 December 2026, David: no counts in the abstract.** "FRAMEWORK The abstract here has a lot of numbers, which is against the rules. How did that happen?" Paper 0008's working abstract, written in step 2 from a provenance tally and a change log, carried eleven numbers ("Of the 329 rules applied in them, 206 trace to the book and 95 are our own …"), and nothing caught them: the `Numbers` rule spoke of tables, which an abstract has none of; the abstract's moves ask for "what was found"; step 2 was told not to hold an abstract to a shape; and `check.py` did not look. After: the abstract says what was found in words, with at most one or two numbers a point needs; a count from a tally is not put in at step 2; step 8 takes numbers out; `check.py` hints when the abstract has more than two. `Numbers` here; `The shape of each section`, `Step 2` and `Step 8` in `instructions.md`; `Code/tools/check.py`. *Recurs*: the 18 October entry on numbers in tables is the same rule.
 
 - **16 November 2026, David: Methods and Results point by point, then the Introduction.** "A good approach is to write methods and results as step 3, with introduction coming afterwards. We can write A methods and results, followed by B methods and results, and C methods and results. Only then do introduction as next step. We can be flexible about this but separate the steps in the figure and in the method through FRAMEWORK." Before: the revise phase was step 3 Introduction, step 4 Methods, step 5 Results, with the Discussion alone in phase 4 — ten steps. After: steps 3, 4 and 5 write the `Methods` and `Results` of A, then B, then C; step 6 is the `Introduction` and step 7 the `Discussion`, together in phase 4; abstract 8, read-through 9, review 10, publish 11 — eleven steps. The order is a default, and a departure is recorded in the `Log`. As in David's own sketch of the drafting order, where revise runs from the abstract to the A, B and C methods and results, and the start and end are the Introduction and Conclusion. `Phase 3` and `Phase 4` in `instructions.md`; the templates; `review.py`; `CLAUDE.md`. *Seen once.*
 

@@ -75,6 +75,10 @@ def style_issues(report: Path):
         if not s or section in ("references",):
             continue
         plain = re.sub(r"`[^`]*`", "", s)
+        if section == "abstract" and not s.startswith("*"):
+            nums = re.findall(r"(?<![\w@.-])\d+(?:[.,]\d+)*%?", re.sub(r"\[?@[\w:-]+\]?", "", plain))
+            if len(nums) > 2:
+                issues.append(Issue("style", f"the abstract has {len(nums)} numbers ({', '.join(nums[:6])}{'…' if len(nums) > 6 else ''}): say what was found in words and leave the numbers in the Results tables (at most one or two)", n))
         if re.search(r"\*\*[^*]+\*\*|__[^_]+__|<b>|<strong>", plain) and section not in ("disclaimer",):
             issues.append(Issue("style", "bold in the report body: emphasis should come from sentence order, not typography", n))
         low = plain.lower()
