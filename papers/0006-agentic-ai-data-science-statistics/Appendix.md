@@ -75,7 +75,14 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 1
 - **What We Have Built:** yes, showing both the agent and the course. Heading added to `Report.md` with a `[TO WRITE]` note.
 - **Authors:** David Sumpter, Robin Hollifeldt, Laura van Weesep, Jens Sjölund, all at the Department of Information Technology, Uppsala University. Order as first listed; the author to confirm.
 
-Still open: the reader, the kind of report.
+**Reader:** users of the agent, and people who might want to teach a course like this (the author, 17 December 2026).
+
+**Kind:** an application with an evaluation: the agent used in a course, and an evaluation of whether it helped keep the students in the loop (the author, 17 December 2026).
+
+**What will show each point:**
+- **A.** The agent's contract (`instructions.md` on `main`) and its eight steps; the course notes (part 1, and 2.1 on context and the step loop); the course recordings.
+- **B.** The build history of the agent: `full-history-backup` (happiness and GDP) and `forests` (deforestation), with the FRAMEWORK commits that slowed the agent down and made it ask; *How I Built This Folder*.
+- **C.** Laura van Weesep's and Robin Hollifeldt's analysis of the pre- and post-course diagnostic tests. Not yet available.
 
 ## Literature
 
