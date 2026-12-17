@@ -50,7 +50,7 @@
 
 ### Authors
 
-David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens (the user, 17 December 2026). Laura van Weesep took part in the earlier course, *Agentic AI for Research* (what agentic AI is), and analyses the surveys with Robin. Still to confirm: Jens's surname, every author's affiliation, and the spelling "van Weesep" (given in lower case). Set in the front matter in step 2.
+David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 17 December 2026). Jens Sjölund contributed to the original design of the agent. Laura van Weesep took part in the earlier course, *Agentic AI for Research* (what agentic AI is), and analyses the surveys with Robin. Still to confirm: every author's affiliation, where Jens's part in the design is recorded, and the spelling "van Weesep" (given in lower case). Set in the front matter in step 2.
 
 ## Framing
 
@@ -62,6 +62,11 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens (the user, 17 Decembe
 - **A.** The structure of the agent, and how it was built by working through two examples: happiness and GDP (the World Happiness sample on `full-history-backup`), and deforestation (`forests`). The idea of an agent that keeps the author in the loop, as Mitchell, Ghosh and Passi (2026) suggest; builds on that literature.
 - **B.** The content of the course: what was chosen to emphasise.
 - **C.** The evaluation of the agent through the pre- and post-course questionnaires: could we help keep the students in the loop?
+
+**Revised by the author (17 December 2026):**
+- **A.** A presentation of the course and the agent around the idea of keeping the human in the loop (Mitchell, Ghosh and Passi 2026), building on that literature. Replaces A as first stated, and takes in B as first stated (the course content).
+- **B.** How the agent was built: by going through two examples thoroughly (happiness and GDP; deforestation) and changing the design to slow things down and answer questions. Was the second half of A.
+- **C.** Unchanged.
 
 Still open: the reader, the kind of report, what will show each point, `What We Have Built`.
 
