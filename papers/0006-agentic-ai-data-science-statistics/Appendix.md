@@ -56,6 +56,8 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 1
 
 *Step 2. The reader, the kind of report (method, application, evaluation), the three points of the paper and what will show each, whether the report has a `What We Have Built` section, and what was considered and set aside.*
 
+**Step 2 closed by the author, 17 December 2026.** Two points (A, with how the agent was built as its `Methods`; C, the evaluation of the course as a whole), readers, kind, authors, title and What We Have Built agreed. The abstract is a working draft, which step 8 revises. Carried forward: what A's `Results` holds; the measure for C (Laura van Weesep and Robin Hollifeldt).
+
 **Step 1 closed by the author, 17 December 2026**, with a correction to the summary: the subject is the course and its outcome, and the agent is part of the course.
 
 **The author's three points (17 December 2026), as first stated:**
@@ -117,6 +119,7 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 | --- | --- | --- |
 | 1 | 17 December 2026. Paper created as 0006, the number planned for it in paper 0001. Step 1 begun: the agent repository and its branches, the course and the diagnostic tests recorded in `Source Material`. The Bayesian dynamical-systems example left out (the user). The two forms need a sign-in and were not read. `Report.md` untouched. | `Source Material` |
 | 2 | 17 December 2026. The two surveys found in Drive (Robin's forms) and their tasks recorded; their questions could not be read. Course recordings, report 0001 and the authors recorded. The user: permission is in the questionnaire; nothing else to gather beyond these. | `Source Material` |
+| 3 | 17 December 2026. Step 2: the author's points put into the abstract and revised after the team meeting (two points; B became A's Methods; C evaluates the course as a whole); background sentences on agentic AI and Mitchell et al. (2026) added; authors, title, readers and kind set; What We Have Built heading added. Step 2 closed by the author; the abstract's step note cut to its last two sentences. | `Report.md` (front matter, `Abstract`, `What We Have Built`); `references.yaml`; `Framing` |
 
 ## Code Summary
 
