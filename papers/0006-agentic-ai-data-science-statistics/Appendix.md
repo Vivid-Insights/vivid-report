@@ -50,7 +50,7 @@
 
 ### Authors
 
-David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 17 December 2026). Jens Sjölund contributed to the original design of the agent. Laura van Weesep took part in the earlier course, *Agentic AI for Research* (what agentic AI is), and analyses the surveys with Robin. Still to confirm: every author's affiliation, where Jens's part in the design is recorded, and the spelling "van Weesep" (given in lower case). Set in the front matter in step 2.
+David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 17 December 2026). Jens Sjölund contributed to the original design of the agent. Laura van Weesep took part in the earlier course, *Agentic AI for Research* (what agentic AI is), and analyses the surveys with Robin. Affiliation: all at the Department of Information Technology, Uppsala University. Still to confirm: the order of authors, and the spelling "van Weesep" (given in lower case). Set in the front matter in step 2.
 
 ## Framing
 
@@ -68,7 +68,14 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 1
 - **B.** How the agent was built: by going through two examples thoroughly (happiness and GDP; deforestation) and changing the design to slow things down and answer questions. Was the second half of A.
 - **C.** Unchanged.
 
-Still open: the reader, the kind of report, what will show each point, `What We Have Built`.
+**Further decisions (the author, 17 December 2026):**
+- **A** presents the course and the agent; it has no worked example of a student. Examples are what C tests.
+- **C** asks whether the students contributed more to the second analysis than to the first. What counts, and how it is measured, is for Laura van Weesep and Robin Hollifeldt to decide; the paper waits for their analysis before saying anything about it.
+- **B** is the author's own build; Jens Sjölund helped shape the approach. Who did what is not a focus for now.
+- **What We Have Built:** yes, showing both the agent and the course. Heading added to `Report.md` with a `[TO WRITE]` note.
+- **Authors:** David Sumpter, Robin Hollifeldt, Laura van Weesep, Jens Sjölund, all at the Department of Information Technology, Uppsala University. Order as first listed; the author to confirm.
+
+Still open: the reader, the kind of report.
 
 ## Literature
 
