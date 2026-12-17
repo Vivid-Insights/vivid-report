@@ -1,8 +1,8 @@
 ---
-title: "[TO WRITE: suggested in step 8, once the argument is settled]"
-slug: "xt-model-comparison"
-folder: "papers/0014-xt-model-comparison"
-report-number: "0014"
+title: "Agentic AI for data science and statistics"
+slug: "agentic-ai-data-science-statistics"
+folder: "papers/0006-agentic-ai-data-science-statistics"
+report-number: "0006"
 authors:
   - name: "[TO WRITE: author]"
     affiliation: [1]
