@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 0006: what we will write</title>
+<style>
+@font-face { font-family: Inter; src: url("../../../Code/fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Inter; src: url("../../../Code/fonts/Inter-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Inter; src: url("../../../Code/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Space Grotesk"; src: url("../../../Code/fonts/SpaceGrotesk-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Space Grotesk"; src: url("../../../Code/fonts/SpaceGrotesk-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../../Code/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+:root { --ink:#1E1B2E; --muted:#5E5F73; --line:#DDDBE6; --wash:#EEE8FE; --panel:#F3F2F7; --violet:#8B5CF6; --deep:#6D28D9; --amber:#D9821E; --teal:#138F80; --paper:#FDFDFB; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #E9E8EE; }
+body { display: flex; align-items: center; justify-content: center; font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+.slide { width: 1280px; height: 720px; background: var(--paper); padding: 52px 60px 40px; display: flex; flex-direction: column; box-shadow: 0 2px 24px rgba(30,27,46,.12); }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--deep); }
+h1 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; margin: 10px 0 8px; }
+.byline { font-size: 16px; color: var(--muted); }
+.byline b { font-weight: 500; color: var(--ink); }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; flex: 1; }
+.card { background: var(--panel); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; border-top: 5px solid var(--c); }
+.letter { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--c); }
+.card h2 { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2; margin: 10px 0 10px; }
+.card p { font-size: 15.5px; line-height: 1.45; }
+.shows { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.shows .eyebrow { font-size: 11px; color: var(--c); display: block; margin-bottom: 4px; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.foot b { color: var(--ink); font-weight: 500; }
+.status { background: var(--wash); color: var(--deep); border-radius: 999px; padding: 6px 14px; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="eyebrow">Vivid Report 0006 · An application with an evaluation</div>
+  <h1>Keeping data scientists in the loop when using agentic AI</h1>
+  <div class="byline"><b>David Sumpter, Robin Hollifeldt, Laura van Weesep, Jens Sjölund</b> · Department of Information Technology, Uppsala University</div>
+
+  <div class="points">
+    <div class="card" style="--c: var(--violet)">
+      <div class="letter">A</div>
+      <h2>The course and the agent</h2>
+      <p>A presentation of the course and the data-analysis agent, built around the idea of keeping the human in the loop (Mitchell, Ghosh and Passi, 2026), and building on that literature.</p>
+      <div class="shows"><span class="eyebrow">Shown by</span>The agent's instructions and its step-by-step working; the course notes and recordings.</div>
+    </div>
+    <div class="card" style="--c: var(--amber)">
+      <div class="letter">B</div>
+      <h2>How we built it</h2>
+      <p>By going through two examples thoroughly, happiness and GDP, and deforestation, and changing the design to slow things down and answer questions.</p>
+      <div class="shows"><span class="eyebrow">Shown by</span>The build history of the agent: each FRAMEWORK change and the example that prompted it.</div>
+    </div>
+    <div class="card" style="--c: var(--teal)">
+      <div class="letter">C</div>
+      <h2>Did it keep students in the loop?</h2>
+      <p>Did the students contribute more to their second analysis than to their first? An evaluation through the pre- and post-course diagnostic tests.</p>
+      <div class="shows"><span class="eyebrow">Shown by</span>Laura's and Robin's analysis of the two tests. What counts, and how it is measured, is theirs to decide.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>Mainly for</b> data scientists who use the agent · <b>also for</b> people who want to teach a course like this</div>
+    <div class="status">Points agreed · writing starts with A</div>
+  </div>
+</div>
+</body>
+</html>
