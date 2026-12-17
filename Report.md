@@ -1,5 +1,5 @@
 ---
-title: "Using agentic AI to do data science while keeping them in the loop"
+title: "Keeping data scientists in the loop when using agentic AI"
 slug: "agentic-ai-data-science-statistics"
 folder: "papers/0006-agentic-ai-data-science-statistics"
 report-number: "0006"
