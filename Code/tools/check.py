@@ -30,6 +30,7 @@ FILLER = [r"\bin today'?s\b", r"rapidly evolving", r"\bit is worth noting\b", r"
 NOT_X_BUT_Y = [r"\bnot (just|only|merely|simply)\b[^.]{0,80}\b(but|it'?s|—)", r"\bisn'?t\b[^.]{0,60}(—|–|;|,)\s*it'?s\b",
                r"\bnot\b[^.,;]{1,50},? but (rather )?\b", r"\bless\b[^.]{1,40}\bthan\b[^.]{1,40}\bmore\b",
                r"\bis only half the story\b", r"\band that is the easy part\b"]
+POINT_LABELS = [r"\bthe (first|second|third|fourth) (main )?point (is|of this|of the)\b", r"\bpoint [ABC]\b"]
 OPENERS = [r"^(This|The present) (report|paper|article|study|work) (examines|explores|investigates|presents|describes)\b",
            r"^In this (report|paper|article|section),? we\b"]
 US_SPELLINGS = {"wordalization": "wordalisation", "wordalizations": "wordalisations", "visualization": "visualisation",
@@ -92,6 +93,8 @@ def style_issues(report: Path):
             if re.search(p, low):
                 issues.append(Issue("style", "possible 'not X but Y' construction: say Y", n))
                 break
+        if not s.startswith("*") and any(re.search(p, plain if "point [" in p else low) for p in POINT_LABELS):
+            issues.append(Issue("style", "labels a point of the paper ('the first point is', 'point A'): write a natural sentence saying what was done or found", n))
         for p in OPENERS:
             if re.search(p, plain):
                 issues.append(Issue("style", "opens on the document rather than the problem", n))

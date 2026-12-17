@@ -65,6 +65,11 @@ Within a paragraph, and in the `Results`, open on the real example and let the g
 > **Before:** This is step one of the eight, and most of it is not about data at all.
 > **After:** Most of step one is setting up how you and the agent will work.
 
+**Do not label the paper's points.** "The first point is…", "the second point is…" and "point A" are scaffolding for planning. In the report, write natural sentences that say what was done or found.
+
+> **Before:** The first point is a presentation of the course and the agent around the idea of keeping the human in the loop.
+> **After:** We present a course, and the agent it is built on, designed to keep the human in the loop.
+
 **No throat-clearing.** Do not announce what a sentence will do and then do it. "The odds-ratio scale adds something the log-odds scale cannot" is a promise; the next sentence is the content. Keep the content.
 
 **No figures of speech.**
@@ -155,6 +160,8 @@ Use these consistently. If an author changes one, change it here in the same tur
 ## Corrections log
 
 New rules from the authors' corrections go here, newest first, each with the date, who made it, and the sentence before and after. Say whether it was seen once or recurs.
+
+- **17 December 2026, David: natural sentences, not labelled points.** "FRAMEWORK Don't write the first point and the second point like that. Write natural sentences about them." Before (paper 0006's working abstract): "The first point is a presentation of the course and the agent around the idea of keeping the human in the loop … The second point is the evaluation of the course as a whole through the questionnaire." After: each point is a natural sentence saying what was done or found; A, B and C and "the first point" stay in planning. `Do not label the paper's points` here; `Step 2` in `instructions.md`; `Code/tools/check.py` hints on "the first/second/third point" and "point A/B/C". *Seen once.*
 
 - **15 December 2026, David: "what was done and what was found" is not a request for numbers.** "FRAMEWORK Make sure you understand that \"what was done and what was found\" does not imply talking about numbers. Indeed, a summary should avoid specific tallies or summary numbers." Before: the rule made an hour earlier still allowed "at most one or two numbers" in the abstract. After: the abstract avoids specific tallies and summary numbers altogether, and says what was done and found in words; `check.py` hints on any number. Paper 0008's abstract rewritten the same day. `Numbers` here; `The shape of each section`, `Step 2` and `Step 8` in `instructions.md`; `Code/tools/check.py`. *Recurs*: the entry below.
 
