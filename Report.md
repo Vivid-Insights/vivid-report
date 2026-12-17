@@ -22,7 +22,7 @@ references: references.yaml
 
 ## Abstract
 
-This report is about a course in agentic AI for statistics and data science, and its outcome. The agent is part of that. The first point is a presentation of the course and the agent around the idea of keeping the human in the loop, as Mitchell, Ghosh and Passi (2026) suggest, building on that literature. We built the agent by going through two examples thoroughly, happiness and GDP, and deforestation, and changing the design to slow things down and answer questions. The second point is the evaluation of the agent through the questionnaire. Could we help keep the students in the loop?
+This report is about a course in agentic AI for statistics and data science, and its outcome. The agent is part of that. The first point is a presentation of the course and the agent around the idea of keeping the human in the loop, as Mitchell, Ghosh and Passi (2026) suggest, building on that literature. We built the agent by going through two examples thoroughly, happiness and GDP, and deforestation, and changing the design to slow things down and answer questions. The second point is the evaluation of the course as a whole through the questionnaire. Could we help keep the students in the loop?
 
 *Step 2 drafts this early, stating the three points of the paper in order. It is the template for every other section. Step 8 revises it against the finished report. Keep this note below the working abstract until then.*
 

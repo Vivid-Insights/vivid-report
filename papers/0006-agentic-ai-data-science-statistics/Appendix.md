@@ -71,7 +71,7 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 1
 **Two points, not three (the author, 17 December 2026, after the team meeting).** Jens Sjölund's point: B is the method for A. The paper has two main points:
 - **A.** The course and the agent, built around keeping the human in the loop. Its `Methods` is what B was: how the agent was built by working through the two examples (happiness and GDP; deforestation) and changing the design to slow things down and answer questions.
 - **C.** The evaluation through the pre- and post-course diagnostic tests (now the second point).
-The abstract keeps a sentence each on A and on how it was built. Superseded: B as a point of its own. Open for step 3: what A's `Results` holds, given that A has no student examples.
+C evaluates the course as a whole, not the agent alone (the author, 17 December 2026). The abstract keeps a sentence each on A and on how it was built. Superseded: B as a point of its own. Open for step 3: what A's `Results` holds, given that A has no student examples.
 
 **Further decisions (the author, 17 December 2026):**
 - **A** presents the course and the agent; it has no worked example of a student. Examples are what C tests.
