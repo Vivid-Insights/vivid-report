@@ -75,7 +75,9 @@ David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens Sjölund (the user, 1
 - **What We Have Built:** yes, showing both the agent and the course. Heading added to `Report.md` with a `[TO WRITE]` note.
 - **Authors:** David Sumpter, Robin Hollifeldt, Laura van Weesep, Jens Sjölund, all at the Department of Information Technology, Uppsala University. Order as first listed; the author to confirm.
 
-**Reader:** users of the agent, and people who might want to teach a course like this (the author, 17 December 2026).
+**Reader:** mainly users of the agent: data scientists who want to work with agentic AI and stay in the loop. A smaller part is for people who might want to teach a course like this (the author, 17 December 2026).
+
+**Title:** "Keeping data scientists in the loop when using agentic AI" (the author, 17 December 2026), after "Using agentic AI to do data science while keeping them in the loop".
 
 **Kind:** an application with an evaluation: the agent used in a course, and an evaluation of whether it helped keep the students in the loop (the author, 17 December 2026).
 
