@@ -50,7 +50,7 @@
 
 ### Authors
 
-David Sumpter, Robin Hollifeldt, Laura and Jens (the user, 17 December 2026). Laura's and Jens's full names and affiliations to be confirmed; set in the front matter in step 2.
+David Sumpter, Robin Hollifeldt, Laura van Weesep and Jens (the user, 17 December 2026). Laura van Weesep took part in the earlier course, *Agentic AI for Research* (what agentic AI is), and analyses the surveys with Robin. Still to confirm: Jens's surname, every author's affiliation, and the spelling "van Weesep" (given in lower case). Set in the front matter in step 2.
 
 ## Framing
 
