@@ -25,13 +25,32 @@
 - **What the user said to use.** Section 1 for how the agent was built, 2.1 (`Context`, especially `Our statistics agent`), and parts of what follows. Not 2.4 and 2.5 as worked examples: 2.4 is the Bayesian dynamical-systems build, which this paper leaves out, though its section `FRAMEWORK` describes the convention itself.
 - **Read so far.** `Overview`, the headings and opening of 1.1, `Our statistics agent` in 2.1, `How I Built This Folder` in full, `Uppsala Course/Diagnostic test.md` and the start of `Uppsala Course/README.md`.
 
-### 3. The diagnostic tests (before and after)
+### 3. The diagnostic tests (pre- and post-course surveys)
 
-- **What they are.** Two Google Forms, a diagnostic test before the course and one after it. `Uppsala Course/Diagnostic test.md` gives the before task: an analysis, done alone with Claude before the course, of SCB's property price index for one- and two-dwelling buildings by region and year, in five steps (import and scope; frame a research question; visualise; statistical tests; conclusions and limitations), written up as a short report and submitted before the drop-in on Friday 16 October.
-- **Where.** Before: https://docs.google.com/forms/d/e/1FAIpQLScHDjU0zZrzMSERMyMySmw_Dm_8ZZ-TSlV2fzbiER9yeJjqZA/viewform. After: https://docs.google.com/forms/d/e/1FAIpQLSdAIlS9q8OAo_zkqvViqt8VKsJNEnPhgpoU3OXTS0opnz2nUg/viewform. Neither could be opened from here: both ask for a Google sign-in. The questions are not yet recorded.
-- **Why.** The user's evaluation of the course and the agent: what students did before and after.
-- **Analysis.** Robin and Laura will analyse the responses (the user, 17 December 2026). The paper will take its results from their analysis.
-- **Permission.** Not yet recorded: whether the students' responses may be reported, and in what form.
+- **What they are.** Two Google Forms owned by Robin Hollifeldt and shared with David: "Agentic AI pre-course survey" (Drive id `1Be95QByL6mVum0e3TjEHeTcl8pvANusoV2_YopM31bI`, created 6 October 2026, last changed 16 October) and "Agentic AI POST-course survey" (`12Xs3135MOWeoK3_XiGc7CYo2pcL2I07q26sJJKIVorM`, created 9 October, last changed 30 November). Each asks the student to upload, as a PDF, the report from an analysis done with agentic AI in five steps: import and scope the data; frame a research question; visualise the data; perform statistical tests; give conclusions and limitations. The data differ:
+  - pre-course: SCB's property price index for one- and two-dwelling buildings by region and year (`BO0501B/FastprisSHRegionAr`), as in `Uppsala Course/Diagnostic test.md`, due before the drop-in on 16 October;
+  - post-course: SCB's monthly electricity trading prices (`EN0301A/SSDManadElhandelpris`).
+  The task wording is taken from the titles of the forms' upload folders in Drive. The rest of each form's questions has not been read: the public links ask for a sign-in, and Drive will not export a form.
+- **Responses.** The uploaded reports sit in the forms' "(File responses)" folders in Robin's Drive, for example student PDFs uploaded on 14–15 October. Not opened, and not to be copied into this repository: they are students' work, and Robin and Laura analyse them.
+- **Permission.** Obtained in the questionnaire itself (the user, 17 December 2026). The wording of the consent question is still to be recorded from the form.
+- **Analysis.** Robin and Laura (the user, 17 December 2026). The paper takes its results from their analysis.
+- **Links.** Before: https://docs.google.com/forms/d/e/1FAIpQLScHDjU0zZrzMSERMyMySmw_Dm_8ZZ-TSlV2fzbiER9yeJjqZA/viewform. After: https://docs.google.com/forms/d/e/1FAIpQLSdAIlS9q8OAo_zkqvViqt8VKsJNEnPhgpoU3OXTS0opnz2nUg/viewform.
+
+### 4. The course recordings and their transcripts
+
+- **What they are.** Recorded lessons of the course, published on David's YouTube channel (@davidsumpter5374). `course.yml` in the course repository gives each recorded lesson's video id, length and transcript; `Transcripts/` holds eleven transcripts (about 29,000 words), among them the course overview, *Keeping yourself in the loop when working with agentic AI* (1.1), the five *Agentic data science step* videos (1.2–1.7), and *What is in an agent's context* (2.1). The video masters are in a media folder outside git.
+- **Where.** `~/GitHub/agentic-ai-for-statistics-and-data-science` at `03dfdb4`: `course.yml`, `Transcripts/`, `Transcripts/Videos.md`.
+- **Why.** What David said while using the agent, for quotation and for the course as delivered. Not yet read.
+
+### 5. Report 0001, *What is a Vivid Report*
+
+- **What it is.** The editorial for the series, in this workspace. It names this report as "a course in which statisticians and data scientists stay in control of an agent doing their analysis", places it among the third type of report (agentic AI solutions with human decision-making at the centre), and cites the literature on keeping the human in the loop (Mitchell et al. 2026; Lee et al. 2025; Kosmyna et al. 2025) that frames this kind of study.
+- **Where.** `papers/0001-what-is-a-vivid-report/`, last changed in `43660a5`.
+- **Why.** The user: it helps frame this kind of study.
+
+### Authors
+
+David Sumpter, Robin Hollifeldt, Laura and Jens (the user, 17 December 2026). Laura's and Jens's full names and affiliations to be confirmed; set in the front matter in step 2.
 
 ## Framing
 
@@ -62,6 +81,7 @@
 | # | What was done | Output |
 | --- | --- | --- |
 | 1 | 17 December 2026. Paper created as 0006, the number planned for it in paper 0001. Step 1 begun: the agent repository and its branches, the course and the diagnostic tests recorded in `Source Material`. The Bayesian dynamical-systems example left out (the user). The two forms need a sign-in and were not read. `Report.md` untouched. | `Source Material` |
+| 2 | 17 December 2026. The two surveys found in Drive (Robin's forms) and their tasks recorded; their questions could not be read. Course recordings, report 0001 and the authors recorded. The user: permission is in the questionnaire; nothing else to gather beyond these. | `Source Material` |
 
 ## Code Summary
 
