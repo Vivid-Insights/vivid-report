@@ -56,6 +56,15 @@ David Sumpter, Robin Hollifeldt, Laura and Jens (the user, 17 December 2026). La
 
 *Step 2. The reader, the kind of report (method, application, evaluation), the three points of the paper and what will show each, whether the report has a `What We Have Built` section, and what was considered and set aside.*
 
+**Step 1 closed by the author, 17 December 2026**, with a correction to the summary: the subject is the course and its outcome, and the agent is part of the course.
+
+**The author's three points (17 December 2026), as first stated:**
+- **A.** The structure of the agent, and how it was built by working through two examples: happiness and GDP (the World Happiness sample on `full-history-backup`), and deforestation (`forests`). The idea of an agent that keeps the author in the loop, as Mitchell, Ghosh and Passi (2026) suggest; builds on that literature.
+- **B.** The content of the course: what was chosen to emphasise.
+- **C.** The evaluation of the agent through the pre- and post-course questionnaires: could we help keep the students in the loop?
+
+Still open: the reader, the kind of report, what will show each point, `What We Have Built`.
+
 ## Literature
 
 *Step 6, and step 7 for anything new. One row per work considered: which of the three points or which paragraph it belongs to, who found it (the user or the agent), whether it was opened in full or rests on an abstract, and whether it is cited.*

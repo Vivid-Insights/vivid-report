@@ -16,6 +16,8 @@ references: references.yaml
 
 ## Abstract
 
+This report is about a course in agentic AI for statistics and data science, and its outcome. The agent is part of that. The first point is the structure of the agent itself, and how it was built by working through two examples: happiness and GDP, and deforestation. It is the idea of building an agent that keeps the author in the loop, as Mitchell, Ghosh and Passi (2026) suggest, and it builds on that literature. The second point is the content of the course: what we chose to emphasise. The third point is the evaluation of the agent through the questionnaire. Could we help keep the students in the loop?
+
 *Step 2 drafts this early, stating the three points of the paper in order. It is the template for every other section. Step 8 revises it against the finished report. Keep this note below the working abstract until then.*
 
 ## Introduction
