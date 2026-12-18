@@ -72,9 +72,9 @@ The data is not looked at until the hypothesis has been stated. At step 2 the ag
 
 Before any test is run, the user has the agent write the test down and draw it. In the deforestation example the outcome became whether a country had permanently converted more than 2 percent of its tree cover, which made logistic regression the natural model, with the square of log income added to allow an inverted U. The agent drew the two conditions an inverted U requires: the peak of the curve lies inside the observed range of income, and the slope is clearly positive at the poor end and clearly negative at the rich end. Both curves in the drawing come from chosen coefficients rather than from the data, one meeting the conditions and one that bends without turning. Drawing it changed how the agent explained the method, and terms that did not help, such as Fieller intervals, were cut. The user also set the order of the models, from a straight line in the log odds through a rank correlation to the quadratic, which was not the order the agent had chosen. Only once the user can say which drawing their own fit would resemble is the test run.
 
-[TO WRITE: Plan, paragraph 4. Software, in one sentence: the agent was built and run in Claude Code with Claude Opus at high reasoning effort, inside an Obsidian vault through Claudian, with Python run through uv.]
-
 #### Building the agent with FRAMEWORK
+
+We built the agent by carrying out real analyses with it, one step at a time. The first used the World Happiness data, on life evaluations and their relation to income, and the second was the deforestation analysis that became the course's worked example. The first attempt was simply to ask for the analysis. The agent downloaded the data, ran the statistics, drew the charts and wrote a report in one pass, all of it plausible, with no record of which choices it had made on our behalf. From then on, each time the agent did something we did not want, we wrote a rule instead of a correction, and had the agent apply the rule to the work already done. The agent was built and run in Claude Code, using Claude Opus at high reasoning effort.
 
 [TO WRITE: Plan, paragraph 3. The FRAMEWORK convention: a message that changes the rules rather than the analysis; the agent writes the rule into the instructions, applies it to the work already done, and commits it on its own.]
 
