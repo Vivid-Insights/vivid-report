@@ -38,9 +38,41 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 
 *Steps 3, 4 and 5, one point each — A, then B, then C — each written together with its Results: from the code and repository, thoroughly, with one sub-heading per point in the order of the Introduction, and every normative choice named.*
 
+### An agent that keeps the data scientist in the loop
+
+#### Principles of the design
+
+[TO WRITE: Plan, paragraph 1. The principles behind the design, from Mitchell et al. (2026): the agent does one step per request and stops; the user decides, and goes first; methods are agreed before they are applied; the report is built up as the work proceeds; nothing is added that was not asked for. Each principle named with the problem it answers.]
+
+[TO WRITE: Plan, paragraph 2. The models and software, stated once: Claude Code (model and version to confirm), Obsidian and Claudian, Python through uv.]
+
+#### Building the agent with FRAMEWORK
+
+[TO WRITE: Plan, paragraph 3. The FRAMEWORK convention: a message that changes the rules rather than the analysis; the agent writes the rule into the instructions, applies it to the work already done, and commits it on its own.]
+
+[TO WRITE: Plan, paragraph 4. Working on two levels at once, the "dream within a dream": the analysis at street level, how the agent helps one level up, how the framework is organised above that, and how we see the field at the top (Figure: the nested levels, from the course).]
+
+#### The agent getting ahead of itself, and how we slowed it down
+
+[TO WRITE: Plan, paragraphs 5 onwards. A few examples from the happiness and GDP, and the deforestation analyses, each a case where the agent ran ahead and the rule that slowed it down. Candidates from the build history: the whole analysis done in one pass, which led to one step per request; several sub-questions answered at once, which led to one at a time and agreeing the method first; the introduction anticipating its conclusions; proposing the next step instead of asking whether this one was finished. Which examples, and how many, to be agreed.]
+
+### Evaluating the course
+
+[TO WRITE: Step 5.]
+
 ## Results
 
 *Steps 3, 4 and 5: the examples and evidence for each point, under the same sub-headings as the Methods, written in the same step as the point's Methods.*
+
+### An agent that keeps the data scientist in the loop
+
+[TO WRITE: Plan, paragraph 1. The principles echoed, shorter, in the agent as it now stands: the structure of the folder (instructions, `Report.md`, `Appendix.md`, `Code/`, `Attachments/`) and what each part is for.]
+
+[TO WRITE: Plan, paragraph 2. How someone works there: the eight steps, what the agent does at each and where it stops, and what the user decides. Possibly a figure of the step loop from the course.]
+
+### Evaluating the course
+
+[TO WRITE: Step 5.]
 
 ## Discussion
 
