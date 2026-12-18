@@ -28,7 +28,16 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 
 ## What We Have Built
 
-The agent is a folder, [human-agentic-data-analysis](https://github.com/Vivid-Insights/human-agentic-data-analysis) on GitHub, that anyone can download and open in Obsidian, the Claude Code Desktop App or VS Code. The file `instructions.md` tells the agent how to work with the user. `Report.md` is the report the user ends up writing, and `Appendix.md` is the running record of every decision, the reasoning behind it and what was tried and abandoned. The source data sit unchanged in `Attachments/`, the analysis scripts and Python environment in `Code/`, and a finished example in `Sample Report/`. The agent takes the user through an analysis in eight steps, from importing the data to exporting the report, one step per request.
+The agent is a folder, [human-agentic-data-analysis](https://github.com/Vivid-Insights/human-agentic-data-analysis) on GitHub, that anyone can download and open in Obsidian, the Claude Code Desktop App or VS Code. The agent takes the user through an analysis in eight steps, one step per request:
+
+1. Import and scope the data: record where the data came from, describe what is in it, and decide which part of it the analysis will use.
+2. Frame the research question, from what the variables mean rather than from what they show, before anything is tested.
+3. Visualise each sub-question with a chart or a table.
+4. Answer each sub-question with a statistical test, giving an estimate and an interval.
+5. Write the conclusions and the limitations.
+6. Add the background from the literature, and write the abstract.
+7. Read the whole report through and list what is still wrong.
+8. Export the report as a Word or PDF file.
 
 The course, Agentic AI for Statistics and Data Science, is built around the agent. Its first part works through one example, forest loss against national income, from a raw download to a finished report, step by step. Its second part shows how to adapt the approach to one's own field: what the agent has in its context, skills it loads only when needed, the levels at which one works with an agent, and building a framework of one's own. The notes are published, with recorded videos, at [wordalisation.com](https://wordalisation.com/courses/agentic-ai-for-statistics-and-data-science/). We taught the course at Uppsala University over eight weeks in October to December 2026, with a diagnostic test before it and another after.
 
