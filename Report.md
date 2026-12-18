@@ -93,9 +93,6 @@ To separate general commands about building the agent itself from requests about
 
 Working this way means working at more than one level at once, which the course calls a dream within a dream, after the film Inception. At street level is the problem itself: the data, the question, the countries and the years, written up in the report and the appendix. One level up is how the agent helps. Early on we were not happy with the questions the agent was asking, and while answering them we were already deciding how it should work with the user next time. Above that is how the instructions themselves are organised: which files exist, what each is for, and which rules no longer fire and can go. At the top is how we see the field, and the report that comes out of an analysis is an argument about what the work is for, which shapes the next piece of work. A FRAMEWORK message moves the conversation up from the problem to one of these levels.
 
-#### Slowing the agent down
-[TO WRITE: Plan, paragraphs 5 onwards. A few examples from the happiness and GDP, and the deforestation analyses, each a case where the agent ran ahead and the rule that slowed it down. Candidates from the build history: the whole analysis done in one pass, which led to one step per request; several sub-questions answered at once, which led to one at a time and agreeing the method first; the introduction anticipating its conclusions; proposing the next step instead of asking whether this one was finished. Which examples, and how many, to be agreed.]
-
 ### Evaluating the course
 
 [TO WRITE: Step 5.]
@@ -106,13 +103,23 @@ Working this way means working at more than one level at once, which the course 
 
 ### Experiences from designing and using the agent
 
-[TO WRITE: Plan for the Results, rethought (18 December 2026): the Results follow the deforestation analysis step by step, each `####` one specific thing that came up and what the user did about it. Proposed, to be agreed.]
+[TO WRITE: Plan for the Results (18 December 2026): experiences from designing the agent on the happiness analysis, then from using it on the deforestation analysis, each `####` one specific thing that came up and what the user did about it.]
 
-#### Getting the data
+#### Slowing the agent down
 
-[TO WRITE: Step 1, from course 1.2. The agent finished the import and proposed moving on to the research question, and had to be told to wait. Pushed on whether the data could answer the question, it proposed a restriction on which countries to keep and said what that cost; asked what to divide through by, it said that belonged to step 2.]
+[TO WRITE: From the build history of the happiness analysis and *How I Built This Folder*. The first attempt: asked for the analysis, the agent did all of it in one pass, plausibly and with no record of its choices, which led to one step per request and to adding nothing that was not asked for. Then a step would quietly become four: several sub-questions answered at once, which led to one sub-question at a time and agreeing the method first (`full-history-backup` commit `42e8adb`).]
+
+#### An introduction that anticipated its conclusions
+
+[TO WRITE: From *How I Built This Folder*. The agent added a forward pointer to a limitation in the introduction, reasoning that it would otherwise promise more than the report delivered; it was a finding stated before any evidence for it. The test that settled it: would the sentence have to change if the numbers came out differently? (`full-history-backup` commits `6c8bd17`, `b9f215e`.)]
+
+#### Checking the user's own writing
+
+[TO WRITE: The user's hand-written paragraph in the happiness analysis, with an equilibrium inverted and three values read off a chart, which the agent checked and found all of; the rule to report errors and leave the correction to the user. The example is now in the Methods, in the FRAMEWORK paragraph; to decide whether it moves here.]
 
 #### Questions that changed the hypothesis
+
+[TO WRITE: Step 1, from course 1.2, merged here. The agent finished the import and proposed moving on to the research question, and had to be told to wait. Pushed on whether the data could answer the question, it proposed which countries to keep and said what that cost; asked what to divide through by, it said that belonged to step 2.]
 
 In the deforestation analysis, at step 2, the agent proposed testing the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest. Asked to explain the curve, it wrote down the equation it would fit and found its own test too weak, because a negative squared term does not show that the curve turns inside the range of the data. Asked what forest loss measured, it split the question in two, since forest lost to fire grows back and forest cleared for farming does not.
 
@@ -133,7 +140,7 @@ The drawing of the inverted-U test made before the model was fitted. Both curves
 
 [TO WRITE: Step 4, continued, from course 1.6. The 2 percent threshold was the user's arbitrary choice, so the whole analysis was rerun at ten thresholds; the slope was negative at every one and the inverted-U condition met at none. A sweep that used to be slow enough to talk oneself out of now costs nothing.]
 
-#### Writing the report
+#### Choosing and cutting the report
 
 [TO WRITE: Steps 5 and 6, from course 1.7. The agent offered a list of candidate results and the user chose the two that answered what was asked. Most of the work was cutting: analogies, detail restated from the methods, caution about non-problems. The background was written last, so the Kuznets curve, not established here, got a mention rather than a long debate.]
 
