@@ -42,9 +42,13 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 
 #### Principles of the design
 
-[TO WRITE: Plan, paragraph 1. The principles behind the design, from Mitchell et al. (2026): the agent does one step per request and stops; the user decides, and goes first; methods are agreed before they are applied; the report is built up as the work proceeds; nothing is added that was not asked for. Each principle named with the problem it answers.]
+A statistics course usually starts from a data set already in the right form and teaches the theory of a method before anything else. For a logistic regression that means how the fitted curve maximises the log-likelihood, and then tests, diagnostics and their variants. Students can spend weeks on this before they open their own data, and when they do, they often find it needs a different test. We start instead from the question the user wants to answer. The agent proposes methods, and the user's task is to understand each one well enough to decide whether to use it, learning the method as the analysis needs it. This does not replace a grounding in traditional statistics, since without one the user cannot judge what the agent proposes.
 
-[TO WRITE: Plan, paragraph 2. The models and software, stated once: Claude Code (model and version to confirm), Obsidian and Claudian, Python through uv.]
+The agent does one step of the analysis per request and then stops. It says what changed and what it found, asks whether the step is finished, and waits. It adds no analysis, chart, finding or report prose that was not asked for, which is the opposite of what an agent left to itself does. The design follows @mitchell2026, who describe how a stream of plans, tool calls and outputs faster than anyone can follow leaves the user approving actions they no longer read. Their answer is strategic friction, cognitive work deliberately required of the user before or alongside the agent's. Fixing the research question before any result exists is what they call a pre-commitment; having the agent say what it proposes to plot or test, and what that assumes, before it does so is action gating; and surfacing a whole step at a time is batch review. [CHECK: the terms pre-commitment, action gating and batch review, and the account of approval fatigue, against the full text of Mitchell et al. (2026); so far only its abstract has been read.]
+
+[TO WRITE: Plan, paragraph 3. Drawing the test before it is run, built from course section 1.6 ("Write the test down before you run it") and the end of 1.5. Before any test, the user has the agent write the test down and draw it: the equation, the conditions that would support the hypothesis, and a figure of what meeting and failing them looks like, drawn from chosen coefficients rather than fitted to the data. In the deforestation analysis this was the inverted-U test (the two-panel figure from the course is a candidate, to be agreed). Drawing it changed the explanation, and terminology that did not help, such as Fieller intervals, was cut. The user goes on only once they can say which panel their own fit is in.]
+
+[TO WRITE: Plan, paragraph 4. Software, in one sentence: the agent was built and run in Claude Code with Claude Opus at high reasoning effort, inside an Obsidian vault through Claudian, with Python run through uv.]
 
 #### Building the agent with FRAMEWORK
 
@@ -69,6 +73,10 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 [TO WRITE: Plan, paragraph 1. The principles echoed, shorter, in the agent as it now stands: the structure of the folder (instructions, `Report.md`, `Appendix.md`, `Code/`, `Attachments/`) and what each part is for.]
 
 [TO WRITE: Plan, paragraph 2. How someone works there: the eight steps, what the agent does at each and where it stops, and what the user decides. Possibly a figure of the step loop from the course.]
+
+#### The course
+
+[TO WRITE: Plan. The course built around the agent: part 1 runs one worked example, forest loss against income, through the steps from a raw download to a report; part 2 adapts the approach to the user's own field (context, skills, the levels of work, building a framework, critical thinking, the limits of automation). What it chose to emphasise. Appears only in the Results.]
 
 ### Evaluating the course
 
