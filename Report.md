@@ -107,7 +107,7 @@ Working this way means working at more than one level at once, which the course 
 
 #### Slowing the agent down
 
-[TO WRITE: From the build history of the happiness analysis and *How I Built This Folder*. The first attempt: asked for the analysis, the agent did all of it in one pass, plausibly and with no record of its choices, which led to one step per request and to adding nothing that was not asked for. Then a step would quietly become four: several sub-questions answered at once, which led to one sub-question at a time and agreeing the method first (`full-history-backup` commit `42e8adb`).]
+The tension we met most often was between the agent's speed and our understanding. Asked for one step, the agent finished the thought: a single step quietly became four, and the work it added was always plausible. Each addition took a decision away from the user, often one the user did not know had been made. The rules that came out of this are about pace: one step per request and then stop, nothing added that was not asked for, and sub-questions answered one at a time, with the method agreed before it is applied. Even with these rules, in the deforestation analysis the agent finished importing the data and proposed going straight on to the research question, and had to be told to wait. Pushed instead on whether the data could answer the question at all, it proposed which countries to keep and said what that would cost.
 
 #### An introduction that anticipated its conclusions
 
