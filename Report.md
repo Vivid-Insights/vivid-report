@@ -28,7 +28,7 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 
 ## What We Have Built
 
-The agent is a folder, [human-agentic-data-analysis](https://github.com/Vivid-Insights/human-agentic-data-analysis) on GitHub, that anyone can download and open in Obsidian, the Claude Code Desktop App or VS Code. The agent takes the user through an analysis in eight steps, one step per request:
+The agent is a folder, [human-agentic-data-analysis](https://github.com/Vivid-Insights/human-agentic-data-analysis) on GitHub, that anyone can download and open in Obsidian, the Claude Code Desktop App or VS Code. The agent takes the user through a data analysis in eight steps:
 
 1. Import and scope the data: record where the data came from, describe what is in it, and decide which part of it the analysis will use.
 2. Frame the research question, from what the variables mean rather than from what they show, before anything is tested.
@@ -101,7 +101,7 @@ Working this way means working at more than one level at once, which the course 
 
 *Steps 3, 4 and 5: the examples and evidence for each point, under the same sub-headings as the Methods, written in the same step as the point's Methods.*
 
-### Experiences from designing and using the agent
+### Experiences from designing the agent
 
 #### Speed against understanding
 
@@ -126,7 +126,7 @@ The drawing of the inverted-U test made before the model was fitted. Both curves
 
 The agent writes much more than a report needs. At the end of the deforestation analysis it offered a list of candidate results, and the user chose the two that answered what had been asked. Most of the remaining work was cutting: analogies, detail given in the methods and restated in the discussion, and caution about things that were not problems. The user read every line and edited it, then had the agent check the text against the numbers. The background was written last, once the results were known, so the Kuznets curve, which the analysis did not establish, got a mention rather than a long debate.
 
-#### The course
+### The course
 
 [TO WRITE: Plan. The course built around the agent: part 1 runs one worked example, forest loss against income, through the steps from a raw download to a report; part 2 adapts the approach to the user's own field (context, skills, the levels of work, building a framework, critical thinking, the limits of automation). What it chose to emphasise. Appears only in the Results.]
 
