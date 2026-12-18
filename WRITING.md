@@ -2,13 +2,13 @@
 
 How the prose in `Report.md` is written, edited and checked. The rules are derived from David Sumpter's own writing and his corrections to drafts, and each comes with the sentence that produced it wherever that survives, because a rule without its before and after stops being usable a week later.
 
-They are adapted from three places: the article rules in `communicating-individual-health risk/article/WRITING.md`, the house style in `agentic-ai-for-statistics-and-data-science/.claude/skills/writing-style/SKILL.md`, and the `Writing` section of `human-agentic-data-analysis/instructions.md`. `Code/tools/check.py` checks the part of this file a machine can check; the rest needs a reader.
+They are adapted from four places: David's own style guide, `Davids-Vault/David Agent/Writing style.md`, and its `Corrections.md`; the article rules in `communicating-individual-health risk/article/WRITING.md`; the house style in `agentic-ai-for-statistics-and-data-science/.claude/skills/writing-style/SKILL.md`; and the `Writing` section of `human-agentic-data-analysis/instructions.md`. `Code/tools/check.py` checks the part of this file a machine can check; the rest needs a reader.
 
 ## Which rule wins
 
 1. **A correction an author has just made.** It outranks everything here. Write it into the corrections log at the end of this file in the same turn, with the sentence it came from, before and after.
 2. **This file.**
-3. **The three source files above**, for anything this file does not cover.
+3. **The source files above**, for anything this file does not cover. The vault's `Writing style.md` is the first of them to read.
 
 ## Editing the report
 
@@ -59,6 +59,15 @@ Within a paragraph, and in the `Results`, open on the real example and let the g
 
 > **Before:** Wordalisation isn't a replacement for the model — it's a way of communicating it.
 > **After:** Wordalisation communicates what the model says.
+
+**Say what it does.** Describe a method, an agent or a person by what they do. A list of what they leave out, used to lead up to what they do, makes the reader hold a negative and wait for the point. Keep a negation only when the reader would otherwise assume the opposite, and then say it once, plainly.
+
+> **Before:** At step 2 the agent works only from the column names. It draws no plots and computes no correlations, and it asks the user what the research question is.
+> **After:** At step 2 the agent works from the column names, what they are documented to mean and the summary written at step 1, and asks the user what the research question is.
+
+**No Claudisms.** The vault's style guide names them, from David's correction of 14 November 2026 ("It is slipping back into Claudisms"): the reveal after a colon (*"it does not crash: it gives you…"*), the aphorism as an opener (*"The most dangerous number in an app is the one that looks right"*), the tidy closing verdict (*"Once the numbers were right, the answer was clear"*), and lists of exactly three where the material has two or four. Also *the real question is…*, *what makes this interesting is…*, *it's worth noting that…*.
+
+**One idea at a time; do not layer.** A paragraph that moves from a quotation to an example to a second example to a third idea has lost its point. Say the thing, then the one case that shows it. What gets cut is the second story.
 
 **No reversal openers** that name the subject and announce it is not really the subject (*…is only half the story*, *…and that is the easy part*).
 
@@ -160,6 +169,8 @@ Use these consistently. If an author changes one, change it here in the same tur
 ## Corrections log
 
 New rules from the authors' corrections go here, newest first, each with the date, who made it, and the sentence before and after. Say whether it was seen once or recurs.
+
+- **18 December 2026, David: say what it does, not what it doesn't; and write like the vault's style guide.** "FRAMEWORK Avoid these 'It draws no plots and computes no correlations, and it asks the user what the research question is.' types of what it doesn't do to introduce what it does. I thought you had clear writing instructions. Maybe have a look in my writing instructions for Davids Vault and check you have a clear style like that." Before (paper 0006, Methods): "It draws no plots and computes no correlations, and it asks the user what the research question is." After: "At step 2 the agent works from the column names, what they are documented to mean and the summary written at step 1, and asks the user what the research question is." The vault's `Writing style.md` and `Corrections.md` were read against this file, and three of their rules were missing here: say what it does; no Claudisms (reveal after a colon, aphorism openers, tidy closing verdicts, lists of three); one idea, no layering. All three added, and the vault named as a source. `check.py` hints on "draws no", "adds no", "does not …, and it". *Recurs*: the "not X, it's Y" rule is the same habit.
 
 - **18 December 2026, David: `What We Have Built` links to the thing, and comes straight after step 2.** "FRAMEWORK What we have built should contain links to the github or site. And it should come after step 2 if the decision is made to have one." Before: the section was written at the start of step 3 and paper 0006's draft named the folder and the course without linking to either. After: it is written as soon as step 2 closes, before step 3, and links to the GitHub repository, the site, or both; `check.py` hints when it has no link. `The Structure of a Report` and `Writing What We Have Built` in `instructions.md`. *Recurs*: the entry below, the same day.
 
