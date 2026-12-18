@@ -39,6 +39,8 @@ The agent is a folder, [human-agentic-data-analysis](https://github.com/Vivid-In
 7. Read the whole report through and list what is still wrong.
 8. Export the report as a Word or PDF file.
 
+The principle is that the agent does one step and then stops. Before it plots or tests anything it says what it proposes and what that assumes, and it waits for the user to agree. It adds nothing that was not asked for, so the choices made along the way are the user's. The agent is built for exploratory data analysis: looking for patterns in existing data, rather than testing a hypothesis fixed before the data were seen. What it finds are candidate hypotheses, reported as exploratory findings, and confirming one would need data that was not used to find it.
+
 The course, Agentic AI for Statistics and Data Science, is built around the agent. Its first part works through one example, forest loss against national income, from a raw download to a finished report, step by step. Its second part shows how to adapt the approach to one's own field: what the agent has in its context, skills it loads only when needed, the levels at which one works with an agent, and building a framework of one's own. The notes are published, with recorded videos, at [wordalisation.com](https://wordalisation.com/courses/agentic-ai-for-statistics-and-data-science/). We taught the course at Uppsala University over eight weeks in October to December 2026, with a diagnostic test before it and another after.
 
 ## Introduction
