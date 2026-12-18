@@ -28,7 +28,9 @@ AI agents can now carry out a whole data analysis from a single request: they lo
 
 ## What We Have Built
 
-[TO WRITE: a short description of what we built, for a reader who wants to see it before the argument: the agent (the data-analysis workspace) and the course built around it. It does not replace any part of the Methods.]
+The agent is a folder that anyone can download and open in Obsidian, a note-taking application, where Claude Code works beside the documents it writes. The file `instructions.md` tells the agent how to work with the user. `Report.md` is the report the user ends up writing, and `Appendix.md` is the running record of every decision, the reasoning behind it and what was tried and abandoned. The source data sit unchanged in `Attachments/`, the analysis scripts and Python environment in `Code/`, and a finished example in `Sample Report/`. The agent takes the user through an analysis in eight steps, from importing the data to exporting the report, one step per request.
+
+The course, Agentic AI for Statistics and Data Science, is built around the agent. Its first part works through one example, forest loss against national income, from a raw download to a finished report, step by step. Its second part shows how to adapt the approach to one's own field: what the agent has in its context, skills it loads only when needed, the levels at which one works with an agent, and building a framework of one's own. The notes are published as web pages with recorded videos. We taught the course at Uppsala University over eight weeks in October to December 2026, with a diagnostic test before it and another after.
 
 ## Introduction
 
