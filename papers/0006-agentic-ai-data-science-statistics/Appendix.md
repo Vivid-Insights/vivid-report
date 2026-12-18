@@ -109,6 +109,11 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 | The agent does one step per request, says what changed and what it found, asks whether the step is finished, and stops | `instructions.md`, `Step-by-Step Working`, "Do one step per request" (line 21) | `human-agentic-data-analysis` `main` `c5fbb41` |
 | It adds no analysis, statistics, charts, findings, conclusions or report prose that were not asked for | `instructions.md`, "Do not run ahead" (line 22) | `c5fbb41` |
 | It agrees the method, and names its assumptions, before applying it | `instructions.md`, "Agree the method before applying it" (line 37) | `c5fbb41` |
+| At step 2 it asks the user what the research question is | `instructions.md`, step 2, "Ask the user what the research question is" (line 114) | `c5fbb41` |
+| At step 2 it tests nothing: no statistics, plots, correlations or comparisons | `instructions.md`, step 2, "Do not test anything" (line 117) | `c5fbb41` |
+| At step 2 it works from metadata only: column names, documented meanings and the Data Summary | `instructions.md`, step 2, "Work from metadata only" (line 118) | `c5fbb41` |
+| The research questions are written into the Introduction before any analysis starts | `instructions.md`, step 2 (line 125) | `c5fbb41` |
+| The deforestation example: Kuznets curve proposed and explained, loss split into permanent conversion and fire; logistic model with squared log income; the inverted-U conditions drawn; Fieller intervals cut; model order set by the user | course 1.3 and 1.6 (`agentic-ai-for-statistics-and-data-science` `03dfdb4`) | — |
 
 ## Workings
 
