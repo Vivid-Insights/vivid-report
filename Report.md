@@ -104,6 +104,8 @@ The course was made available online
 
 ### Experiences from designing the agent
 
+Here we document some of the experiences we had developing the agent. In particular, we describe the challenges, tensions and tradeoffs 
+
 #### Speed against understanding
 
 The tension we met most often was between the agent's speed and our understanding. Asked for one step, the agent finished the thought: a single step quietly became four, and the work it added was always plausible. Each addition took a decision away from the user, often one the user did not know had been made. The rules that came out of this are about pace: one step per request and then stop, nothing added that was not asked for, and sub-questions answered one at a time, with the method agreed before it is applied. Even with these rules, in the deforestation analysis the agent finished importing the data and proposed going straight on to the research question, and had to be told to wait. Pushed instead on whether the data could answer the question at all, it proposed which countries to keep and said what that would cost.
@@ -128,10 +130,9 @@ The data were already in view when the test was drawn. They had been plotted at 
 #### Verbosity against ownership
 
 The agent writes much more than a report needs. At the end of the deforestation analysis it offered a list of candidate results, and the user chose the two that answered what had been asked. Most of the remaining work was cutting: analogies, detail given in the methods and restated in the discussion, and caution about things that were not problems. The user read every line and edited it, then had the agent check the text against the numbers. The background was written last, once the results were known, so the Kuznets curve, which the analysis did not establish, got a mention rather than a long debate.
+### Changes resulting from students feedback
 
-### The course
 
-[TO WRITE: Plan. The course built around the agent: part 1 runs one worked example, forest loss against income, through the steps from a raw download to a report; part 2 adapts the approach to the user's own field (context, skills, the levels of work, building a framework, critical thinking, the limits of automation). What it chose to emphasise. Appears only in the Results.]
 
 ### Evaluating the course
 
