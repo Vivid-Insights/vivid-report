@@ -89,7 +89,7 @@ At step 7 the agent reads the whole report in one pass and lists what is wrong, 
 
 We built the agent by carrying out real analyses with it, one step at a time. The first used the World Happiness data, and asked whether life expectancy affects how people rate their lives once income is allowed for, and the second was the deforestation analysis that became the course's worked example. The first attempt was simply to ask for the analysis. The agent downloaded the data, ran the statistics, drew the charts and wrote a report in one pass, all of it plausible, with no record of which choices it had made on our behalf. From then on, each time the agent did something we did not want, we wrote a rule instead of a correction, and had the agent apply the rule to the work already done. The agent was built and run in Claude Code, using Claude Opus at high reasoning effort.
 
-Part way into the first analysis we started prefixing such messages with the word FRAMEWORK. A message that begins with it changes the rules for how the agent works, and the agent writes the new rule into its instructions, applies it to the work already done and commits it on its own, so the rule can be carried to the next analysis without the analysis coming with it. Applying a rule backwards often exposed work that had been wrong for days. In the happiness analysis, for example, the user wrote a paragraph of the discussion by hand, with the direction of an equilibrium inverted and three values read off a chart by eye, and asked the agent to check it. It found all of them, and the rule that came from it has the agent check what the user writes and report each error, leaving the correction to the user.
+To sep started prefixing such messages with the word FRAMEWORK. A message that begins with it changes the rules for how the agent works, and the agent writes the new rule into its instructions, applies it to the work already done and commits it on its own, so the rule can be carried to the next analysis without the analysis coming with it. Applying a rule backwards often exposed work that had been wrong for days. In the happiness analysis, for example, the user wrote a paragraph of the discussion by hand, with the direction of an equilibrium inverted and three values read off a chart by eye, and asked the agent to check it. It found all of them, and the rule that came from it has the agent check what the user writes and report each error, leaving the correction to the user.
 
 Working this way means working at more than one level at once, which the course calls a dream within a dream, after the film Inception. At street level is the problem itself: the data, the question, the countries and the years, written up in the report and the appendix. One level up is how the agent helps. Early on we were not happy with the questions the agent was asking, and while answering them we were already deciding how it should work with the user next time. Above that is how the instructions themselves are organised: which files exist, what each is for, and which rules no longer fire and can go. At the top is how we see the field, and the report that comes out of an analysis is an argument about what the work is for, which shapes the next piece of work. A FRAMEWORK message moves the conversation up from the problem to one of these levels.
 
@@ -106,13 +106,23 @@ Working this way means working at more than one level at once, which the course 
 
 ### An agent that keeps the data scientist in the loop
 
-[TO WRITE: Plan, paragraph 1. The principles echoed, shorter, in the agent as it now stands: the structure of the folder (instructions, `Report.md`, `Appendix.md`, `Code/`, `Attachments/`) and what each part is for.]
+[TO WRITE: Plan for the Results, rethought (18 December 2026): the Results follow the deforestation analysis step by step, each `####` one specific thing that came up and what the user did about it. Proposed, to be agreed.]
 
-[TO WRITE: Plan, paragraph 2. How someone works there: the eight steps, what the agent does at each and where it stops, and what the user decides. Possibly a figure of the step loop from the course.]
+#### Getting the data
 
-#### Illustrating a method before using it
+[TO WRITE: Step 1, from course 1.2. The agent finished the import and proposed moving on to the research question, and had to be told to wait. Pushed on whether the data could answer the question, it proposed a restriction on which countries to keep and said what that cost; asked what to divide through by, it said that belonged to step 2.]
+
+#### Questions that changed the hypothesis
 
 In the deforestation analysis, at step 2, the agent proposed testing the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest. Asked to explain the curve, it wrote down the equation it would fit and found its own test too weak, because a negative squared term does not show that the curve turns inside the range of the data. Asked what forest loss measured, it split the question in two, since forest lost to fire grows back and forest cleared for farming does not.
+
+[TO WRITE: Step 2, from course 1.3 and its list of seven questions. Country size: absolute loss measures how big a country is, so the outcome became loss as a share of forest, with a floor on forest area (one country with almost no tree cover showed a near-total "deforestation rate"). The Kuznets hypothesis as first written could not be estimated, and asked to explain it, the agent found its own test too weak. Loss to fire grows back and clearing for farming does not, so the question split in two. Seven questions found three errors: a false factual claim, a specification that could not be estimated, and a number carried over from step 1's console output.]
+
+#### The plots changed the test
+
+[TO WRITE: Step 3, from course 1.4 and 1.6. Plotted first, most countries had very little permanent loss, so a linear regression on the amount of loss was the wrong test, and the outcome became whether a country crossed a threshold. Charts proposed and agreed before they were drawn; data first, no fitted line.]
+
+#### Drawing the test before running it
 
 At step 4 the outcome was whether a country had permanently converted more than 2 percent of its tree cover, which made logistic regression the natural model, with the square of log income added to allow an inverted U. Before running it, the user had the agent draw the test (@fig-ushape). An inverted U needs the peak of the curve to lie inside the observed range of income, so that the slope is clearly positive at the poor end and clearly negative at the rich end. Drawing it changed how the agent explained the method, and terms that did not help, such as Fieller intervals, were cut. The user also set the order of the models, overruling the agent's: a straight line in the log odds first, then a rank correlation, then the quadratic.
 
@@ -120,6 +130,13 @@ At step 4 the outcome was whether a country had permanently converted more than 
 ![[papers/0006-agentic-ai-data-science-statistics/Code/outputs/figures/ushape_test.png]]
 The drawing of the inverted-U test made before the model was fitted. Both curves come from chosen coefficients, and nothing is fitted to data. Each panel shows the log odds of forest loss against log income, from the lowest to the highest income observed, with tangents at the two ends. Left: the curve turns inside the range, the slope is positive at the low end and negative at the high end, and an inverted U is supported. Right: the curve bends, but its peak lies below the lowest income, both end slopes are negative, and the result would be reported as a decline.
 :::
+
+[TO WRITE: Step 4, continued, from course 1.6. The 2 percent threshold was the user's arbitrary choice, so the whole analysis was rerun at ten thresholds; the slope was negative at every one and the inverted-U condition met at none. A sweep that used to be slow enough to talk oneself out of now costs nothing.]
+
+#### Writing the report
+
+[TO WRITE: Steps 5 and 6, from course 1.7. The agent offered a list of candidate results and the user chose the two that answered what was asked. Most of the work was cutting: analogies, detail restated from the methods, caution about non-problems. The background was written last, so the Kuznets curve, not established here, got a mention rather than a long debate.]
+
 
 #### The course
 
