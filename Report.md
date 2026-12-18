@@ -57,11 +57,11 @@ The agent does one step of the analysis per request and then stops. It says what
 
 ### An agent that keeps the data scientist in the loop
 
-#### Principles of the design
+#### Design principles
 
 A statistics course usually starts from a data set already in the right form and teaches the theory of a method before anything else. For a logistic regression that means how the fitted curve maximises the log-likelihood, and then tests, diagnostics and their variants. Students can spend weeks on this before they open their own data, and when they do, they often find it needs a different test! We start instead from the question the user wants to answer. The agent proposes methods, and the user's task is to understand each one well enough to decide whether to use it, learning the method as the analysis needs it. This should not not replace a grounding in traditional statistics, since without one the user cannot judge what the agent proposes. But it allows the user to work with the agent to use a wider variety of methods.
 
-The agent works through an analysis in eight steps (@fig-steps), from importing the data to exporting the report. The user asks for each step, and the agent begins a step only when asked. The order puts the decisions that shape the analysis first. The data to be used is chosen at step 1 and the question fixed at step 2, before any chart is drawn or test run, and the background and the abstract come last, once the findings are known.
+The agent works through an analysis in eight steps (@fig-steps), from importing the data to exporting the report. The order puts the decisions that shape the analysis first. The data to be used is chosen at step 1 and the question fixed at step 2, before any chart is drawn or test run, and the background and the abstract come last, once the findings are known.
 
 ::: figure {#fig-steps src="Code/outputs/figures/steps.png" width=wide alt="Eight numbered cards in two rows of four, joined by arrows. Step 1, import and scope the data: the user decides which part of the data to use. Step 2, frame the research question: the question is agreed before anything is tested. Step 3, visualisation: each chart is proposed and agreed, then made. Step 4, statistical tests: the method and its assumptions are agreed first. Step 5, conclusions and limitations: each limitation beside the conclusion it qualifies. Step 6, background and abstract: the literature goes in and the abstract is written last. Step 7, read through: the agent lists what is wrong and the user decides. Step 8, export: a Word or PDF file, while the Markdown stays the version that is true."}
 ![[papers/0006-agentic-ai-data-science-statistics/Code/outputs/figures/steps.png]]
@@ -72,7 +72,7 @@ Within a step, each request goes through the same loop (@fig-step-loop). The ins
 
 ::: figure {#fig-step-loop src="Code/outputs/figures/step_loop.png" width=wide alt="Two rows of cards joined by arrows. Top row: the user's request; which step the instructions put it in; read what that step needs; propose it and name what it assumes; then a violet card, the user agrees the method. A line runs down to the bottom row: run the smallest step; write only the section that step owns; record it in the Analysis Log; say what changed and what is still missing; then a violet card, the user closes the step."}
 ![[papers/0006-agentic-ai-data-science-statistics/Code/outputs/figures/step_loop.png]]
-How one request moves through a step. Grey cards are what the agent does, in order from left to right; violet cards are the two points at which the user decides, first agreeing the method and then closing the step. Redrawn from the course notes.
+How one request moves through a step. Grey cards are what the agent does, in order from left to right; violet cards are the two points at which the user decides, first agreeing the method and then closing the step. 
 :::
 
 The hypothesis is stated before the data is looked at. At step 2 the agent works from the column names, what they are documented to mean and the summary written at step 1, and asks the user what the research question is. The questions are then written into the Introduction of the report before any result exists, so what was asked is fixed before anything is known. The analysis stays exploratory, since others have usually studied the same data, and the question is the user's. In the deforestation example the agent proposed the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest. Asked to explain the curve, it wrote down the equation it would fit and found its own test too weak. Asked what forest loss measured, it split the question in two, because forest lost to fire grows back and forest cleared for farming does not.
@@ -85,7 +85,7 @@ The agent questions the data before using it. It asks whether a file is the best
 
 The report is written so that it has to persuade with numbers a reader can check. It gives each magnitude and leaves the reader to weigh it, carries its emphasis in the order of its sentences, and says each thing once. At step 7 the agent reads the whole report in one pass and lists what is wrong, and the user decides what to fix. The error that recurred most while we built the agent was a document going stale beside a change: a table corrected while the sentence quoting it was not, or a caption still describing an earlier version of its figure.
 
-#### Building the agent with FRAMEWORK
+#### Building the agent
 
 We built the agent by carrying out real analyses with it, one step at a time. The first used the World Happiness data, and asked whether life expectancy affects how people rate their lives once income is allowed for, and the second was the deforestation analysis that became the course's worked example. The first attempt was simply to ask for the analysis. The agent downloaded the data, ran the statistics, drew the charts and wrote a report in one pass, all of it plausible, with no record of which choices it had made on our behalf. From then on, each time the agent did something we did not want, we wrote a rule instead of a correction, and had the agent apply the rule to the work already done. The agent was built and run in Claude Code, using Claude Opus at high reasoning effort.
 
@@ -93,8 +93,7 @@ We built the agent by carrying out real analyses with it, one step at a time. Th
 
 [TO WRITE: Plan, paragraph 4. Working on two levels at once, the "dream within a dream": the analysis at street level, how the agent helps one level up, how the framework is organised above that, and how we see the field at the top (Figure: the nested levels, from the course).]
 
-#### The agent getting ahead of itself, and how we slowed it down
-
+#### Slowing the agent down
 [TO WRITE: Plan, paragraphs 5 onwards. A few examples from the happiness and GDP, and the deforestation analyses, each a case where the agent ran ahead and the rule that slowed it down. Candidates from the build history: the whole analysis done in one pass, which led to one step per request; several sub-questions answered at once, which led to one at a time and agreeing the method first; the introduction anticipating its conclusions; proposing the next step instead of asking whether this one was finished. Which examples, and how many, to be agreed.]
 
 ### Evaluating the course
