@@ -106,6 +106,9 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 
 | Fact | Where in the code | Commit |
 | --- | --- | --- |
+| The agent does one step per request, says what changed and what it found, asks whether the step is finished, and stops | `instructions.md`, `Step-by-Step Working`, "Do one step per request" (line 21) | `human-agentic-data-analysis` `main` `c5fbb41` |
+| It adds no analysis, statistics, charts, findings, conclusions or report prose that were not asked for | `instructions.md`, "Do not run ahead" (line 22) | `c5fbb41` |
+| It agrees the method, and names its assumptions, before applying it | `instructions.md`, "Agree the method before applying it" (line 37) | `c5fbb41` |
 
 ## Workings
 
@@ -120,6 +123,7 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 | 1 | 17 December 2026. Paper created as 0006, the number planned for it in paper 0001. Step 1 begun: the agent repository and its branches, the course and the diagnostic tests recorded in `Source Material`. The Bayesian dynamical-systems example left out (the user). The two forms need a sign-in and were not read. `Report.md` untouched. | `Source Material` |
 | 2 | 17 December 2026. The two surveys found in Drive (Robin's forms) and their tasks recorded; their questions could not be read. Course recordings, report 0001 and the authors recorded. The user: permission is in the questionnaire; nothing else to gather beyond these. | `Source Material` |
 | 3 | 17 December 2026. Step 2: the author's points put into the abstract and revised after the team meeting (two points; B became A's Methods; C evaluates the course as a whole); background sentences on agentic AI and Mitchell et al. (2026) added; authors, title, readers and kind set; What We Have Built heading added. Step 2 closed by the author; the abstract's step note cut to its last two sentences. | `Report.md` (front matter, `Abstract`, `What We Have Built`); `references.yaml`; `Framing` |
+| 4 | 18 December 2026. Step 3 opened. The author: the first point's `Methods` is a summary of the FRAMEWORK approach and the "dream within a dream", with examples of the agent getting ahead of itself and how it was slowed down, opened by the principles of the design; the `Results` echo the principles, shorter, through the folder and how someone works there. Departure from the usual shape: the course gets its own `####` in the `Results` only. Drawing the statistical test before running it (course 1.6) is a key part. Paragraph 1 drafted from course 1.5, paragraph 2 from course 1.1, with a `[CHECK]` on terms attributed to Mitchell et al. (2026). The agent was built with Claude Opus at high reasoning effort (the author). | `Report.md` (`Methods`, `Results`); `Method Facts` |
 
 ## Code Summary
 
