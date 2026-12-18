@@ -118,6 +118,8 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 | Best available form of the data; missing-value codes; describe before judging; outcome must be a measurement | `instructions.md`, lines 89–91 and 169 | `c5fbb41` |
 | Happiness analysis: withdrawn file recovered from the Internet Archive; model fitted to the change in an interpolated health series | *How I Built This Folder* (course repository, `03dfdb4`), "What the analysis taught the contract" | — |
 | Writing rules: no grading, no bold; read-through at step 7; stale documents the most recurrent failure | `instructions.md` lines 183, 354, `Step 7` (line 236); *How I Built This Folder*, "What went wrong repeatedly" | `c5fbb41` |
+| FRAMEWORK: prefix started part way in; rule written into the instructions, applied backwards, committed on its own; applying backwards exposed old errors; the user's hand-written paragraph (equilibrium inverted, three values read off a chart) checked by the agent, giving the rule to check the user's writing | *How I Built This Folder*, "The convention that made it work" and "What the writing taught the contract"; `full-history-backup` commit `3587119` ("FRAMEWORK: check the user's own writing and report errors in it") | — |
+| The levels of work (problem; how the agent helps; how the framework is organised; how we see the field), and "a dream within a dream" | course 2.3 (`03dfdb4`) | — |
 | The deforestation example: Kuznets curve proposed and explained, loss split into permanent conversion and fire; logistic model with squared log income; the inverted-U conditions drawn; Fieller intervals cut; model order set by the user | course 1.3 and 1.6 (`agentic-ai-for-statistics-and-data-science` `03dfdb4`) | — |
 
 ## Workings
