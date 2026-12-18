@@ -113,6 +113,11 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 | At step 2 it tests nothing: no statistics, plots, correlations or comparisons | `instructions.md`, step 2, "Do not test anything" (line 117) | `c5fbb41` |
 | At step 2 it works from metadata only: column names, documented meanings and the Data Summary | `instructions.md`, step 2, "Work from metadata only" (line 118) | `c5fbb41` |
 | The research questions are written into the Introduction before any analysis starts | `instructions.md`, step 2 (line 125) | `c5fbb41` |
+| Report built up step by step, each step adding only its own part; Appendix as the running record (Data Summary, Research Question, Analysis, Analysis Log) | `instructions.md`, Workspace Contract table and line 38 | `c5fbb41` |
+| Every number from generated output; one script per figure, reading only cleaned data or exported coefficients, never refitting | `instructions.md`, lines 174 and 145 | `c5fbb41` |
+| Best available form of the data; missing-value codes; describe before judging; outcome must be a measurement | `instructions.md`, lines 89–91 and 169 | `c5fbb41` |
+| Happiness analysis: withdrawn file recovered from the Internet Archive; model fitted to the change in an interpolated health series | *How I Built This Folder* (course repository, `03dfdb4`), "What the analysis taught the contract" | — |
+| Writing rules: no grading, no bold; read-through at step 7; stale documents the most recurrent failure | `instructions.md` lines 183, 354, `Step 7` (line 236); *How I Built This Folder*, "What went wrong repeatedly" | `c5fbb41` |
 | The deforestation example: Kuznets curve proposed and explained, loss split into permanent conversion and fire; logistic model with squared log income; the inverted-U conditions drawn; Fieller intervals cut; model order set by the user | course 1.3 and 1.6 (`agentic-ai-for-statistics-and-data-science` `03dfdb4`) | — |
 
 ## Workings
