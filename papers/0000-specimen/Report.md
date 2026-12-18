@@ -24,7 +24,7 @@ Here we state the field in one sentence and the specific problem in the next. We
 
 ## What We Have Built
 
-Here, optionally, we describe the app, converser or tool the report is about, in a short paragraph for a reader who wants to see the thing before the argument: what it does, who uses it and where to find it. This section is unnumbered. It does not replace any part of the Methods, and a report without something built leaves it out.
+Here, optionally, we describe the app, converser or tool the report is about, in a short paragraph for a reader who wants to see the thing before the argument: what it does, who uses it and where to find it. This section is unnumbered. It does not replace any part of the Methods, and a report without something built leaves it out. It links to where the thing can be found, its repository or its site, such as [the repository for these reports](https://github.com/Vivid-Insights/vivid-report).
 
 ## Introduction
 

@@ -59,7 +59,7 @@ Every report has the same structure, in this order. The section names are fixed.
 | Section | What it holds |
 | --- | --- |
 | `Abstract` | States the three points of the paper. Drafted in step 2 and used as the template for everything else; revised in step 8. |
-| `What We Have Built` | Optional. A short, unnumbered description of the app, converser or tool the report is about, for a reader who wants to see the thing before the argument. It does not replace any part of the `Methods`. |
+| `What We Have Built` | Optional. A short, unnumbered description of the app, converser or tool the report is about, for a reader who wants to see the thing before the argument, with links to where it can be found: its GitHub repository, its site or both. Written straight after step 2, once the decision to have one is made. It does not replace any part of the `Methods`. |
 | `Introduction` | A review of the area in four to six paragraphs, citing at least 20 papers. It builds from the general to the specific and gives the background for the three points, one paragraph each, in order. |
 | `Methods` | What was built and how, thoroughly, written from the code and repository where there is one. It covers the three points in the order of the `Introduction`. |
 | `Results` | The examples and the evidence, under the same sub-headings as the `Methods`, in the same order. |
@@ -182,8 +182,17 @@ Agree what the paper says before writing any of it. This is the pre-commitment t
 - **Put the user's own statement of what the paper says into the `Abstract` as soon as they have written it**, in their words, and edit it there with them. When it goes in, write each point as a natural sentence that says what was done or found, never as a label ("The first point is…", "The second point is…"). A, B and C are names for planning and never appear in the report. Do this before the three points are settled and while the text is still rough: a working abstract in the report is what this step is for. Revisions and alternatives belong in the `Abstract` too, not in `Appendix.md` — a sentence proposed in the appendix is one the user cannot see in place. Each time something changes, say what changed and why, and ask them to work on it with you. `Framing` keeps the decisions and what was set aside, not the drafting.
 - **The abstract is a suggestion, not a form to fill.** The seven moves and the single paragraph are a guide. The test is whether it reads well and gets the points of the paper across; a list inside it, two paragraphs, or a short mention of a point are fine if the author is happy with them. Do not hold an abstract open, or raise it as unfinished, because it departs from the shape. The one rule that does hold is `Numbers` in `WRITING.md`: "what was done and what was found" is said in words, and the abstract avoids specific tallies and summary numbers. At step 2 the results are not written yet, so a count taken from a tally or a log is not yet a result either.
 - **Keep the italic step note under the `Abstract`.** The template's note saying step 8 revises the abstract stays below the working text until step 8, so the page shows the abstract will be revised later. Do not delete it when the abstract is first written. When step 2 is closed, cut the note to its last two sentences: *"Step 8 revises it against the finished report. Keep this note below the working abstract until then."*
-- **Ask whether the report needs a `What We Have Built` section**, and leave it out unless the user wants one. If it does, put the heading in `Report.md` now with a `[TO WRITE]` note; it is written at the start of step 3.
+- **Ask whether the report needs a `What We Have Built` section**, and leave it out unless the user wants one. If it does, it is written straight after step 2 closes, before step 3 opens (`Writing What We Have Built` below).
 - Record the outcome in `Framing` in `Appendix.md`: the reader, the kind of report, the three points and what will show each, the decision on `What We Have Built`, and what was considered and set aside.
+
+### Writing What We Have Built
+
+If the report has a `What We Have Built` section, it is written as soon as step 2 closes, and before step 3 opens. Say that this is what is being done, and that it belongs to no numbered step.
+
+- **A short, plain description of what was built**, and anything built around it, for a reader who wants to see the thing before the argument: what it is, what its parts are, and how someone uses it. Two or three paragraphs at most.
+- **Link to where it lives**: its GitHub repository, its site, or both, as Markdown links, each checked to resolve before it is written. `check.py` hints when the section has no link.
+- **Written from the material recorded in step 1**, not from memory, and in the user's terms; the user edits it in place.
+- Writing it first fixes what the `Methods` will describe. Step 8 reads it against the `Methods`.
 
 ## Phase 3 — Revise
 
@@ -201,7 +210,7 @@ An editorial has no `Results`: each of these steps writes the point's sub-sectio
 
 At the start of step 3, before anything is written for point A:
 
-- **Write `What We Have Built` first, if the report has one.** It sits on the page after the `Abstract` and before the `Introduction`, and it is the first section written after the abstract: a short, plain description of the app, tool or agent, and anything built around it, for a reader who wants to see the thing before the argument. Writing it first fixes what the `Methods` will describe. Step 8 reads it against the `Methods`.
+- **Check that `What We Have Built` is written**, if the report has one (`Writing What We Have Built`). If it is not, write it before anything else.
 - **Propose the sub-headings first**, named after the three points, with an opening sub-heading for what they share if it is needed. These sub-headings will be reused in the `Results`, so agree them carefully. The `Discussion` does not use them: it is continuous prose.
 - **Write the shared opening sub-heading, if there is one, in step 3**: the data, the system as a whole or a model all three points use.
 - **"Models" means modelling methods.** When this contract, or the agent talking to the user, asks about the models in a report, it means the statistical, mathematical or machine-learning models the work uses and explains, not which LLM ran it. Ask about those first. The LLM, its provider and the main software are stated once, briefly, in the `Methods`, in the step that first needs them, and the `Results` do not repeat them.

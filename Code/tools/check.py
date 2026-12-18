@@ -101,6 +101,10 @@ def style_issues(report: Path):
         for us, uk in US_SPELLINGS.items():
             if re.search(rf"\b{us}\b", low):
                 issues.append(Issue("style", f"American spelling '{us}': house style is '{uk}' (leave it if it is inside a quotation or a name)", n))
+    wwhb = re.search(r"^## What We Have Built\s*\n(.*?)(?=^## )", body, re.S | re.M)
+    if wwhb and wwhb.group(1).strip() and "[TO WRITE" not in wwhb.group(1) and not re.search(r"\]\(https?://|<https?://", wwhb.group(1)):
+        n = f"line {body[: wwhb.start()].count(chr(10)) + 1 + offset}"
+        issues.append(Issue("style", "What We Have Built has no link: link to the GitHub repository or the site where the thing can be found", n))
     return issues
 
 
