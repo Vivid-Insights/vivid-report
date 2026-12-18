@@ -103,47 +103,28 @@ Working this way means working at more than one level at once, which the course 
 
 ### Experiences from designing and using the agent
 
-[TO WRITE: Plan for the Results (18 December 2026): experiences from designing the agent on the happiness analysis, then from using it on the deforestation analysis, each `####` one specific thing that came up and what the user did about it.]
-
-#### Slowing the agent down
+#### Speed against understanding
 
 The tension we met most often was between the agent's speed and our understanding. Asked for one step, the agent finished the thought: a single step quietly became four, and the work it added was always plausible. Each addition took a decision away from the user, often one the user did not know had been made. The rules that came out of this are about pace: one step per request and then stop, nothing added that was not asked for, and sub-questions answered one at a time, with the method agreed before it is applied. Even with these rules, in the deforestation analysis the agent finished importing the data and proposed going straight on to the research question, and had to be told to wait. Pushed instead on whether the data could answer the question at all, it proposed which countries to keep and said what that would cost.
 
-#### An introduction that anticipated its conclusions
+#### Fluency against correctness
 
-[TO WRITE: From *How I Built This Folder*. The agent added a forward pointer to a limitation in the introduction, reasoning that it would otherwise promise more than the report delivered; it was a finding stated before any evidence for it. The test that settled it: would the sentence have to change if the numbers came out differently? (`full-history-backup` commits `6c8bd17`, `b9f215e`.)]
+The agent's explanations were fluent whether or not they were right. At step 2 of the deforestation analysis it proposed testing the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest, by fitting a quadratic in log income, and it did not say why. Asked whether that was standard practice, it wrote down the equation it would fit and found its own test too weak, because a negative squared term does not show that the curve turns inside the range of the data. The hypothesis it had first written had variables, an outcome and a named test, and still could not be estimated. The questions the user asked at that step found three errors: a false factual claim, a specification that could not be estimated, and a number carried over from the console output of step 1 instead of being recomputed.
 
-#### Checking the user's own writing
+The same fluency showed in the writing. The agent added a pointer to a limitation in the introduction of the happiness report, reasoning that the introduction would otherwise promise more than the report delivered. It read as candour, and it was a finding stated before any evidence for it. The test that settled it was whether the sentence would have to change if the numbers came out differently. Errors also ran the other way. When the user wrote a paragraph of the same report by hand, the agent found an equilibrium with its direction inverted and three values read off a chart by eye.
 
-[TO WRITE: The user's hand-written paragraph in the happiness analysis, with an equilibrium inverted and three values read off a chart, which the agent checked and found all of; the rule to report errors and leave the correction to the user. The example is now in the Methods, in the FRAMEWORK paragraph; to decide whether it moves here.]
+#### The agent's method against the user's understanding of it
 
-#### Questions that changed the hypothesis
-
-[TO WRITE: Step 1, from course 1.2, merged here. The agent finished the import and proposed moving on to the research question, and had to be told to wait. Pushed on whether the data could answer the question, it proposed which countries to keep and said what that cost; asked what to divide through by, it said that belonged to step 2.]
-
-In the deforestation analysis, at step 2, the agent proposed testing the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest. Asked to explain the curve, it wrote down the equation it would fit and found its own test too weak, because a negative squared term does not show that the curve turns inside the range of the data. Asked what forest loss measured, it split the question in two, since forest lost to fire grows back and forest cleared for farming does not.
-
-[TO WRITE: Step 2, from course 1.3 and its list of seven questions. Country size: absolute loss measures how big a country is, so the outcome became loss as a share of forest, with a floor on forest area (one country with almost no tree cover showed a near-total "deforestation rate"). The Kuznets hypothesis as first written could not be estimated, and asked to explain it, the agent found its own test too weak. Loss to fire grows back and clearing for farming does not, so the question split in two. Seven questions found three errors: a false factual claim, a specification that could not be estimated, and a number carried over from step 1's console output.]
-
-#### The plots changed the test
-
-[TO WRITE: Step 3, from course 1.4 and 1.6. Plotted first, most countries had very little permanent loss, so a linear regression on the amount of loss was the wrong test, and the outcome became whether a country crossed a threshold. Charts proposed and agreed before they were drawn; data first, no fitted line.]
-
-#### Drawing the test before running it
-
-At step 4 the outcome was whether a country had permanently converted more than 2 percent of its tree cover, which made logistic regression the natural model, with the square of log income added to allow an inverted U. Before running it, the user had the agent draw the test (@fig-ushape). An inverted U needs the peak of the curve to lie inside the observed range of income, so that the slope is clearly positive at the poor end and clearly negative at the rich end. Drawing it changed how the agent explained the method, and terms that did not help, such as Fieller intervals, were cut. The user also set the order of the models, overruling the agent's: a straight line in the log odds first, then a rank correlation, then the quadratic.
+At step 4 of the deforestation analysis the outcome was whether a country had permanently converted more than 2 percent of its tree cover, which made logistic regression the natural model, with the square of log income added to allow an inverted U. Before running it, the user had the agent draw the test (@fig-ushape). An inverted U needs the peak of the curve to lie inside the observed range of income, so that the slope is clearly positive at the poor end and clearly negative at the rich end. Drawing it changed how the agent explained the method, and terms that did not help, such as Fieller intervals, were cut. The user also set the order of the models, overruling the agent's: a straight line in the log odds first, then a rank correlation, then the quadratic. The 2 percent threshold was the user's own choice, so the user had the whole analysis rerun at ten thresholds, and the conclusion held at every one.
 
 ::: figure {#fig-ushape src="Code/outputs/figures/ushape_test.png" width=wide alt="Two panels, each showing a downward-bending curve of the log odds of forest loss against log income across the observed range, with short tangent lines at the lowest and highest income. Left: the curve rises then falls inside the range; the slope is positive at the lowest income and negative at the highest. Right: the curve falls across the whole range; the slope is negative at both ends."}
 ![[papers/0006-agentic-ai-data-science-statistics/Code/outputs/figures/ushape_test.png]]
 The drawing of the inverted-U test made before the model was fitted. Both curves come from chosen coefficients, and nothing is fitted to data. Each panel shows the log odds of forest loss against log income, from the lowest to the highest income observed, with tangents at the two ends. Left: the curve turns inside the range, the slope is positive at the low end and negative at the high end, and an inverted U is supported. Right: the curve bends, but its peak lies below the lowest income, both end slopes are negative, and the result would be reported as a decline.
 :::
 
-[TO WRITE: Step 4, continued, from course 1.6. The 2 percent threshold was the user's arbitrary choice, so the whole analysis was rerun at ten thresholds; the slope was negative at every one and the inverted-U condition met at none. A sweep that used to be slow enough to talk oneself out of now costs nothing.]
+#### Verbosity against ownership
 
-#### Choosing and cutting the report
-
-[TO WRITE: Steps 5 and 6, from course 1.7. The agent offered a list of candidate results and the user chose the two that answered what was asked. Most of the work was cutting: analogies, detail restated from the methods, caution about non-problems. The background was written last, so the Kuznets curve, not established here, got a mention rather than a long debate.]
-
+The agent writes much more than a report needs. At the end of the deforestation analysis it offered a list of candidate results, and the user chose the two that answered what had been asked. Most of the remaining work was cutting: analogies, detail given in the methods and restated in the discussion, and caution about things that were not problems. The user read every line and edited it, then had the agent check the text against the numbers. The background was written last, once the results were known, so the Kuznets curve, which the analysis did not establish, got a mention rather than a long debate.
 
 #### The course
 
