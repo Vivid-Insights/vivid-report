@@ -203,7 +203,7 @@ At the start of step 3, before anything is written for point A:
 
 - **Propose the sub-headings first**, named after the three points, with an opening sub-heading for what they share if it is needed. These sub-headings will be reused in the `Results`, so agree them carefully. The `Discussion` does not use them: it is continuous prose.
 - **Write the shared opening sub-heading, if there is one, in step 3**: the data, the system as a whole or a model all three points use.
-- **State the models and software used, here and only here.** Which LLM and version each part ran on, the provider, and the main software, once in the `Methods`, in the step that first needs them. The `Results` do not repeat them.
+- **"Models" means modelling methods.** When this contract, or the agent talking to the user, asks about the models in a report, it means the statistical, mathematical or machine-learning models the work uses and explains, not which LLM ran it. Ask about those first. The LLM, its provider and the main software are stated once, briefly, in the `Methods`, in the step that first needs them, and the `Results` do not repeat them.
 - **Use `definition` blocks for the two or three terms the report depends on**, and keep the same term for the same thing throughout. Add each to the `Terms` table in `WRITING.md`.
 
 #### The point's Methods
