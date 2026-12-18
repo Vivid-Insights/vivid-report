@@ -95,10 +95,10 @@ Working this way means working at more than one level at once, which the course 
 
 The course is published online as notes and recorded videos at [wordalisation.com](https://wordalisation.com/courses/agentic-ai-for-statistics-and-data-science/), and follows on from an earlier course, Agentic AI for Research, which covers what agentic AI is and how to set it up. Its first part works through one analysis, of deforestation and income, step by step with the agent. It covers working one step at a time and keeping oneself in the loop, importing data and checking where it came from, settling a hypothesis before looking at the data, visualising each question, how agentic statistics differs from statistics as usually taught, carrying out and illustrating the tests, and turning the analysis into a report. Its second part is about adapting the approach to one's own work: what an agent has in its context and how to keep it relevant, skills that the agent loads only when needed, the levels at which one works with an agent, building a framework for one's own field, and thinking critically about the approach and about how far research can be automated.
 
-We taught the course at Uppsala University to PhD students and academic staff in the Faculty of Science and Technology, over eight weeks in the autumn of 2026. Participants watched the videos in their own time and carried out an analysis of their own data, step by step, bringing their questions to a weekly drop-in on Zoom. They completed a diagnostic analysis with Claude before the course and another after it, and handed in their reports in December.
+We taught the course at Uppsala University to around fifty PhD students and academic staff in the Faculty of Science and Technology, over eight weeks in the autumn of 2026. Participants watched the videos in their own time and carried out an analysis of their own data, step by step, bringing their questions to a weekly drop-in on Zoom. They completed a diagnostic analysis with Claude before the course and another after it, and handed in their reports in December.
 ### Evaluating the course
 
-[TO WRITE: Step 5.]
+[TO WRITE: Step 5. Here formulate a hypothesis and decide how you will analyse the data] 
 
 ## Results
 
@@ -106,7 +106,7 @@ We taught the course at Uppsala University to PhD students and academic staff in
 
 ### Experiences from designing the agent
 
-Here we document some of the experiences we had developing the agent. In particular, we describe the challenges, tensions and tradeoffs 
+Here we document some of the experiences we had developing the agent. In particular, we describe the challenges, tensions and tradeoffs.
 
 #### Speed against understanding
 
@@ -132,9 +132,9 @@ The data were already in view when the test was drawn. They had been plotted at 
 #### Verbosity against ownership
 
 The agent writes much more than a report needs. At the end of the deforestation analysis it offered a list of candidate results, and the user chose the two that answered what had been asked. Most of the remaining work was cutting: analogies, detail given in the methods and restated in the discussion, and caution about things that were not problems. The user read every line and edited it, then had the agent check the text against the numbers. The background was written last, once the results were known, so the Kuznets curve, which the analysis did not establish, got a mention rather than a long debate.
-### Changes resulting from students feedback
+### Changes resulting from course participation 
 
-
+Stage 7 in the agent was changed as a result of 
 
 ### Evaluating the course
 
