@@ -111,28 +111,26 @@ We taught the course at Uppsala University to around fifty PhD students and acad
 
 *Steps 3, 4 and 5: the examples and evidence for each point, under the same sub-headings as the Methods, written in the same step as the point's Methods.*
 
-### Experiences from designing the agent
+### Experiences during agent design
 
 During the development of the agent there were several the challenges, tensions and tradeoffs between how the out-of-the-box Claude answered questions and how we wanted it to answer in the final agent. Claude repeatedly tried to move faster than we did. In the deforestation analysis it finished importing the data and proposed going straight on to the research question, and we had to tell it to wait. Developing instructions to hold it back paid off: when we pushed instead on whether the data could answer the question at all, it proposed which countries to keep and said what that would cost.
 
 Throughout the process, the agent's explanations were fluent whether or not they were right. At step 2 of the deforestation analysis it proposed testing the environmental Kuznets curve, in which forest loss rises with income among poorer countries and falls among the richest, by fitting a quadratic in log income. When we asked whether that was standard practice, it wrote down the equation it would fit, but then when questioned found its own test too weak, because a negative squared term does not show that the curve turns inside the range of the data.  Similarly, it at one point reported that results had been written into the appendix when the edit had never been made, and a claim it recorded about how the data classify burnt land proved false when checked against the publisher. Checking was our job, and the agent was good at it when asked: in a paragraph we had written by hand, it found an equilibrium described the wrong way round and three values read off a chart.
 
-Before we ran the test for an inverted U, suggested by the agent to measure deforestation, we had it draw it (@fig-ushape). The peak of the curve has to lie inside the observed range of income, so that the slope is positive at the poor end and negative at the rich end. Drawing it changed how the agent explained the method, and we cut ideas it had that did not help understanding, such as Fieller intervals, and reordered the models so that a straight line came before the quadratic. 
+Before we ran the test for an inverted U, suggested by the agent to measure deforestation, we had it draw it (@fig-ushape). The peak of the curve has to lie inside the observed range of income, so that the slope is positive at the poor end and negative at the rich end. Drawing it changed how the agent explained the method. We also cut ideas it had that did not help understanding, such as Fieller intervals, and reordered the models so that a straight line came before the quadratic. 
 
-
-One decision we made here was to allow the test itself to be decided on after the data had been plotted. The plots at step 3 showed a large cluster of countries that had permanently converted almost none of their forest, so a linear regression of the amount lost on income was the wrong test. We asked instead whether a country had permanently converted more than 2% of its year-2000 tree cover, and whether the chance of that depends on income. A yes-or-no outcome made logistic regression the natural model, and we preferred it to other classifiers because its parameters can be interpreted, which matters when a parameter is the result.
+One decision we made here was to allow the test itself to be decided on after the data had been plotted. The plots at step 3 showed a large cluster of countries that had permanently converted almost none of their forest, so a linear regression of the amount lost on income was the wrong test. We asked instead whether a country had permanently converted more than 2% of its year-2000 tree cover, and whether the chance of that depends on income. A yes-or-no outcome made logistic regression the natural model, and we preferred it to other classifiers because its parameters can be interpreted, which matters when a parameter is the result. This experience became the basis of a change in the agent design, so that the user is provided with a visual illustration of the test and asked to explain back to the agent how it works.
 
 ::: figure {#fig-ushape src="Code/outputs/figures/ushape_test.png" width=wide alt="Two panels, each showing a downward-bending curve of the log odds of forest loss against log income across the observed range, with short tangent lines at the lowest and highest income. Left: the curve rises then falls inside the range; the slope is positive at the lowest income and negative at the highest. Right: the curve falls across the whole range; the slope is negative at both ends."}
 ![[papers/0006-agentic-ai-data-science-statistics/Code/outputs/figures/ushape_test.png]]
 The drawing of the inverted-U test made before the model was fitted. Both curves come from chosen coefficients, and nothing is fitted to data. Each panel shows the log odds of forest loss against log income, from the lowest to the highest income observed, with tangents at the two ends. Left: the curve turns inside the range, the slope is positive at the low end and negative at the high end, and an inverted U is supported. Right: the curve bends, but its peak lies below the lowest income, both end slopes are negative, and the result would be reported as a decline.
 :::
 
-
-Most of our work on the report was cutting. The agent offered a list of candidate results and we chose the two that answered the question. We cut the figure captions to about half their length, and cut an unsourced claim in the introduction back to what its source supports. We read every line and then had the agent check the text against the numbers.
+When it came to writing, most of our work on the report was cutting. The agent offered a list of candidate results and we chose the two that answered the question. We cut the figure captions to about half their length, and cut an unsourced claim in the introduction back to what its source supports. We read every line and then had the agent check the text against the numbers. 
 
 ### Changes resulting from course participation 
 
-Stage 7 in the agent was changed as a result of 
+During the course students were encouraged to post drafts of their work. Feedback from the teacher on that work resulted in improvements to stage 7, where ...
 
 ### Evaluating the course
 
