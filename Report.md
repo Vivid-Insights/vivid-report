@@ -106,9 +106,7 @@ We taught the course at Uppsala University to around fifty PhD students and acad
 
 ### Experiences from designing the agent
 
-Here we document some of the experiences we had developing the agent. In particular, we describe the challenges, tensions and tradeoffs.
-
-#### Speed against understanding
+Here we document some of the experiences we had developing the agent. In particular, we describe the challenges, tensions and tradeoffs between how Claude answered questions without 
 
 The agent repeatedly tried to move faster than we did. In the deforestation analysis it finished importing the data and proposed going straight on to the research question, and we had to tell it to wait. Each addition it made was plausible, and each took a decision away from us. Holding it back paid off: when we pushed instead on whether the data could answer the question at all, it proposed which countries to keep and said what that would cost.
 
