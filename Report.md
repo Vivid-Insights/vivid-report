@@ -130,7 +130,7 @@ When it came to writing, most of our work on the report was cutting. The agent o
 
 ### Changes resulting from course participation 
 
-During the course students were encouraged to post drafts of their work. Feedback from the teacher on that work resulted in improvements to stage 7, where the agent now asks the user to reflect on the report against six questions, set out in the Methods: about repetition, what could be cut, too many numbers, the structure of the abstract, whether the discussion returns to the introduction, and points of tension.
+During the course students were encouraged to post drafts of their work. Feedback from the teacher on that work resulted in improvements to stage 7, where the agent now asks the user to reflect on the report against six questions, set out in the Methods: about repetition, what could be cut, too many numbers, the structure of the abstract, whether the discussion returns to the introduction, and the points of tension in a balance between looking at the data before performing the analysis.
 
 The course 
 
