@@ -4,6 +4,7 @@
 
 # Literature: licensed PDFs, cited but not redistributed
 Attachments/literature/
+Literature/
 Attachments/**/*.pdf
 
 # Test files from the Ask Ashbourne build (the log and the build report describe the tests)
@@ -47,6 +48,7 @@ Attachments/media/**/*.mkv
 # Slides and Word files kept alongside the paper
 *.pptx
 *.docx
+Slides/
 
 # Logs and local environments, if code is added
 *.log

@@ -3,6 +3,16 @@
 # checked to resolve, and is cited only after it has been opened and read.
 # Looked up on 3 November 2026. Opened so far: the abstract and metadata of each entry (see Literature in Appendix.md).
 
+- id: caut2025
+  type: preprint
+  author: ["Caut, Amandine M.", "Rouillard, Amy", "Zenebe, Beimnet", "Green, Matthias", "Morthens, Ágúst Pálmason", "Sumpter, David J. T."]
+  title: "Representing data in words: A context engineering approach"
+  year: 2025
+  container: arXiv
+  number: "2503.15509"
+  url: https://arxiv.org/abs/2503.15509
+  note: Preprint, not peer reviewed. Version 2, 13 March 2026.
+
 - id: silva2022
   type: article
   author: ["Silva, Geovana", "Canedo, Edna"]

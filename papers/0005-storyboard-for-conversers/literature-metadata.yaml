@@ -1,0 +1,1692 @@
+# Literature metadata for paper 0005 (storyboard for conversers).
+# Collected 20 November 2026 by four search agents from the author's tag list, plus the sources gathered earlier.
+# NOTHING HERE IS CITED YET except the three marked status: cited. This is not references.yaml: a source moves
+# there only after it has been opened and its details checked against the source.
+#
+# Fields: id, category, title, authors (long lists shortened with "others"), year, venue, link, type,
+# peer_reviewed (yes/no/unknown, as far as the page showed), also (other sections it serves), opened
+# (full-text / abstract-only / landing-page-only / not-opened), access, summary (from what was read), note
+# (what limits it), status (cited / read-earlier / candidate / not-opened).
+# Checked against Crossref by the main session on 20 November 2026: Truong 2006, Adamopoulou 2020, Ayers 2023,
+# Goddard 2012, Peres 2026 (Always On). Everything else rests on the agent's reading of the page named in `link`.
+#
+# PDFs: on 21 December 2026, 77 of the 108 were saved to Attachments/literature/<id>.pdf (not committed), each with
+# the first page checked against its title; Attachments/literature/MANIFEST.tsv says which, with checksums. Saving a
+# PDF is not reading it: `opened` below is unchanged. The `to_download` list at the end is partly out of date (the
+# Always On, Weizenbaum, Silva and Canedo, Gonçalves and Ahire papers are now saved); the manifest is current.
+#
+# Categories (by main content):
+#   D1 chatbots-and-dialogue-systems      D2 wordalisation-and-data-to-text   D3 function-calling-and-tool-use
+#   D4 routing                            D5 function-meaning (intents, slots, skills, dialogue acts)
+#   P1a agents-building-software          P1b specification-and-requirements  P1c underspecification-and-clarifying-questions
+#   P1d context-engineering               P1e requirements-for-chatbots
+#   A1 conversation-design-and-user-studies  A2 dialogue-flow-and-management  A3 scope-and-out-of-scope
+#   A4 storyboards-scenarios-and-service-design  A5 prototyping-and-personas  A6 intents-and-taxonomies
+#   A7 routing-and-handover               A8 domain-specific-chatbots
+#   B1 prompt-structure-and-patterns      B2 few-shot-and-in-context-learning  B3 prompt-engineering-practice
+#   B4 long-context
+#   C1 grounding-and-retrieval            C2 data-documentation-and-provenance  C3 data-to-text-and-risk-communication
+#   X1 cardiovascular-risk                X2 health-chatbots-and-safety
+#   Z1 evaluation                         Z2 oversight-and-transparency       O other
+
+sources:
+
+# ---------- Gathered in the earlier session, and the three works already cited ----------
+- id: silva2022
+  category: P1e
+  title: "Requirements engineering challenges and techniques in building chatbots"
+  authors: ["Geovana Silva", "Edna Canedo"]
+  year: 2022
+  venue: "ICAART 2022, vol. 1, pp. 180-187"
+  link: https://doi.org/10.5220/0010801800003116
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A1]
+  opened: abstract-only
+  access: open (page loaded)
+  summary: "Survey of chatbot practitioners: elicitation techniques are close to those in other fields, documentation techniques such as conversation flows are new, and the biggest challenges are meeting stakeholders' requirements and managing information exchange."
+  note: "Earlier session also read pp. 1-2. Practitioner survey; sample size and method not yet read."
+  status: cited
+- id: goncalves2024
+  category: P1e
+  title: "Documentation artifacts for conversation-related requirements specification in chatbots"
+  authors: ["Larissa Pereira Gonçalves", "Geovana Ramos Sousa Silva", "Edna Dias Canedo"]
+  year: 2024
+  venue: "27th Workshop on Requirements Engineering (WER 2024)"
+  link: https://doi.org/10.29327/1407529.27-19
+  type: workshop-paper
+  peer_reviewed: yes
+  also: [A2]
+  opened: abstract-only
+  access: open (page loaded)
+  summary: "Systematic review of 42 papers: UML, prototypes, requirement tables, conversational flows and scenarios are the common documentation artifacts; most-covered conversational requirements are context-dependent behaviour, assertiveness, error handling and human-like attitude. Proposes a 'conversational integrated map'."
+  note: "Pages not listed. Abstract does not mention conversation states."
+  status: cited
+- id: yang2025
+  category: P1c
+  title: "What prompts don't say: Understanding and managing underspecification in LLM prompts"
+  authors: ["Chenyang Yang", "Yike Shi", "Qianou Ma", "Michael Xieyang Liu", "Christian Kästner", "Tongshuang Wu"]
+  year: 2025
+  venue: "arXiv:2505.13360, v3 24 April 2026"
+  link: https://arxiv.org/abs/2505.13360
+  type: preprint
+  peer_reviewed: no
+  also: [B3]
+  opened: abstract-only
+  access: open
+  summary: "LLMs often infer unspecified requirements by default (41.1%) but this is fragile; underspecified prompts are about twice as likely to regress; specifying everything does not reliably help."
+  note: "Preprint. The 4.8% prompt-optimisation figure is from the abstract only."
+  status: cited
+- id: janssen2022
+  category: P1e
+  title: "How to make chatbots productive: a user-oriented implementation framework"
+  authors: ["Andreas Janssen", "Davinia Rodríguez Cardona", "Jens Passlick", "Michael H. Breitner"]
+  year: 2022
+  venue: "International Journal of Human-Computer Studies 168, 102921"
+  link: https://doi.org/10.1016/j.ijhcs.2022.102921
+  type: journal-article
+  peer_reviewed: yes
+  also: [A1]
+  opened: abstract-only
+  access: open (CC BY 4.0; PDF in Report/References)
+  summary: "Eight-step implementation framework with 101 guiding questions for chatbots, structured by PACT (people, activity, context, technology), from literature review, interviews and a case study."
+  note: "Read from the abstract only; pages 3 onwards still to read."
+  status: read-earlier
+- id: janssen2021
+  category: P1e
+  title: "Why do chatbots fail? A critical success factors analysis"
+  authors: ["Andreas Janssen", "Lukas Grützner", "Michael H. Breitner"]
+  year: 2021
+  venue: "ICIS 2021 Proceedings, article 6"
+  link: https://aisel.aisnet.org/icis2021/hci_robot/hci_robot/6
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: landing-page-only
+  access: open (PDF in Report/References)
+  summary: "Title and authors only read so far; about critical success factors for chatbots."
+  note: "Abstract not yet read."
+  status: read-earlier
+- id: melodasilva2025
+  category: P1e
+  title: "Template-driven specification of requirements for LLM-based chatbots"
+  authors: ["Melo da Silva", "others"]
+  year: 2025
+  venue: "Anais do WBOTS 2025, pp. 11-20"
+  link: https://doi.org/10.5753/wbots.2025.14151
+  type: workshop-paper
+  peer_reviewed: yes
+  also: [A2]
+  opened: abstract-only
+  access: open (landing page)
+  summary: "Proposes a requirements card for LLM-based chatbots (roles, input-output behaviour, contextual reasoning dependencies, compliance constraints); proof of concept with a financial chatbot."
+  note: "First names not recorded. The '46 requirements' figure came from a search excerpt and is unconfirmed. Method and evaluation not read."
+  status: read-earlier
+- id: shakeri2018
+  category: A5
+  title: "Loud and interactive paper prototyping in requirements elicitation: what is it good for?"
+  authors: ["Shakeri Hossein Abad", "Moazzam", "Lo", "Lan", "Frroku", "Kim"]
+  year: 2018
+  venue: "arXiv:1807.07662"
+  link: https://arxiv.org/abs/1807.07662
+  type: preprint
+  peer_reviewed: no
+  also: [P1b, A4]
+  opened: full-text
+  access: open
+  summary: "Case study with 50 student teams on paper prototyping, storyboards and Wizard of Oz sessions for mobile apps; loud prototyping produced more clarifications and changes."
+  note: "Storyboards were one technique among several. Text and table disagree on one comparison (p = 0.7 for functional requirements). Mostly students."
+  status: read-earlier
+- id: paludan2025
+  category: P1b
+  title: "\"If we misunderstand the client, we misspend 100 hours\": exploring conversational AI and response types for information elicitation"
+  authors: ["Paludan", "Fredsgård", "Bährentz", "Aslan"]
+  year: 2025
+  venue: "arXiv:2506.11610"
+  link: https://arxiv.org/abs/2506.11610
+  type: preprint
+  peer_reviewed: no
+  also: [P1e]
+  opened: full-text
+  access: open
+  summary: "Design of a client-brief questionnaire with an AI follow-up agent; 2x2 test with 50 responses found the AI lowered efficiency and dependability and choice-based answers were rated lower than free text on dependability."
+  note: "Hypothetical clients; arbitrary 60-character threshold; counter-evidence to AI-led elicitation."
+  status: read-earlier
+- id: sankar2026
+  category: P1c
+  title: "Asking questions the right way: a multi-agent conversational system for prompt formulation in complex task resolution (PAWNI)"
+  authors: ["Sankar", "Yadav", "Girish", "A. S."]
+  year: 2026
+  venue: "arXiv:2608.01366, v2"
+  link: https://arxiv.org/abs/2608.01366
+  type: preprint
+  peer_reviewed: no
+  also: [P1d]
+  opened: full-text
+  access: open
+  summary: "Eight-agent pipeline that asks multiple-choice questions to build a structured prompt from an 18-element framework; four participants, naive chat versus pipeline."
+  note: "Read the first 100,000 of about 225,000 characters. Four participants, authors built the system, overall NASA-TLX figure in the abstract not found in the table."
+  status: read-earlier
+- id: ahire2025
+  category: Z2
+  title: "Conversational health interfaces in the era of LLMs: designing for engagement, privacy, and wellbeing"
+  authors: ["Shashank Ahire", "Melissa Guyre", "Bradley Rey", "Minha Lee", "Heloisa Candello"]
+  year: 2025
+  venue: "Proceedings of the 7th ACM Conference on Conversational User Interfaces (CUI '25), workshop, 6 pages"
+  link: https://doi.org/10.1145/3719160.3728628
+  type: workshop-paper
+  peer_reviewed: unknown
+  also: [X2]
+  opened: full-text
+  access: "open copy at https://reyb.github.io/files/CUI_Health.pdf; ACM page returned 403"
+  summary: "Workshop proposal naming privacy, user agency and psychological effects as open design concerns for LLM health and wellbeing interfaces."
+  note: "Workshop proposal, no study. It does NOT contain the sentence the author quoted ('designers are therefore encouraged to consider transparency, clear role definition...'); that sentence is from another paper."
+  status: read-earlier
+
+# ---------- D: definitions ----------
+- id: caut2025
+  category: D2
+  title: "Representing data in words: A context engineering approach"
+  authors: ["Amandine M. Caut", "Amy Rouillard", "Beimnet Zenebe", "Matthias Green", "Ágúst Pálmason Morthens", "David J. T. Sumpter"]
+  year: 2025
+  venue: "arXiv:2503.15509 (v1 27 Jan 2025, v2 13 Mar 2026)"
+  link: https://doi.org/10.48550/arXiv.2503.15509
+  type: preprint
+  peer_reviewed: no
+  also: [B1, C3]
+  opened: full-text
+  access: open
+  summary: "Introduces wordalisations: LLM-generated narratives from data, built from a prompt constructed in task-agnostic steps; applied to football scouting, personality tests and survey data and assessed by LLM-as-a-judge and human judges."
+  note: "Body (the prompt steps) not read by the agent. Cite the version used. The Methods must attribute the wordalisation steps to these authors."
+  status: candidate
+- id: rahimian2025
+  category: D2
+  title: "Automated explanation of machine learning models of footballing actions in words"
+  authors: ["Pegah Rahimian", "Jernej Flisar", "David Sumpter"]
+  year: 2025
+  venue: "arXiv:2504.00767, submitted 1 April 2025"
+  link: https://doi.org/10.48550/arXiv.2504.00767
+  type: preprint
+  peer_reviewed: no
+  also: [C3]
+  opened: abstract-only
+  access: open
+  summary: "Turns the coefficients of a logistic-regression expected-goals model into sentences and has an LLM describe each shot; releases a model card and an app."
+  note: "Spelled 'wordalization'. A link to the Journal of Sports Analytics was seen in a snippet and not confirmed."
+  status: candidate
+- id: jurafsky2026a
+  category: D5
+  title: "Frame-based dialogue systems (Appendix K), in Speech and Language Processing, 3rd ed. draft"
+  authors: ["Daniel Jurafsky", "James H. Martin"]
+  year: 2026
+  venue: "Online draft of 19 August 2026"
+  link: https://web.stanford.edu/~jurafsky/slp3/K.pdf
+  type: book-chapter
+  peer_reviewed: no
+  also: [D1, A2, C1]
+  opened: full-text
+  access: open (draft PDF)
+  summary: "Defines a task-based dialogue system built around frames of slots and values, with domain classification, intent determination and slot filling in a dialogue-state architecture."
+  note: "Draft: cite with the draft date. First pages read."
+  status: candidate
+- id: jurafsky2026b
+  category: D5
+  title: "Conversation and its structure (Chapter 26), in Speech and Language Processing, 3rd ed. draft"
+  authors: ["Daniel Jurafsky", "James H. Martin"]
+  year: 2026
+  venue: "Online draft of 19 August 2026"
+  link: https://web.stanford.edu/~jurafsky/slp3/26.pdf
+  type: book-chapter
+  peer_reviewed: no
+  also: [A2]
+  opened: full-text
+  access: open (draft PDF)
+  summary: "Stub chapter on turns, dialogue acts, grounding, subdialogues and initiative (system-, user- and mixed-initiative)."
+  note: "Calls itself the initial stub; first four pages read; not a definition of chatbot."
+  status: candidate
+- id: chen2017
+  category: D1
+  title: "A survey on dialogue systems: recent advances and new frontiers"
+  authors: ["Hongshen Chen", "Xiaorui Liu", "Dawei Yin", "Jiliang Tang"]
+  year: 2017
+  venue: "arXiv:1711.01731 (v3 Jan 2018); a related DOI 10.1145/3166054.3166058 is listed"
+  link: https://arxiv.org/abs/1711.01731
+  type: preprint
+  peer_reviewed: unknown
+  also: [A2]
+  opened: abstract-only
+  access: open
+  summary: "Survey that divides dialogue systems into task-oriented and non-task-oriented and reviews deep-learning methods for each."
+  note: "Pre-LLM. Peer-review status unconfirmed."
+  status: candidate
+- id: adamopoulou2020
+  category: D1
+  title: "An overview of chatbot technology"
+  authors: ["Eleni Adamopoulou", "Lefteris Moussiades"]
+  year: 2020
+  venue: "Artificial Intelligence Applications and Innovations (AIAI 2020), IFIP AICT 584, pp. 373-383"
+  link: https://doi.org/10.1007/978-3-030-49186-4_31
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A8]
+  opened: full-text
+  access: "open copy https://pmc.ncbi.nlm.nih.gov/articles/PMC7256567 (Springer page paywalled)"
+  summary: "Defines a chatbot via a dictionary definition and classifies chatbots by knowledge domain, goal, input processing and build platform."
+  note: "Checked against Crossref (title, authors, pages). A longer paper by the same authors, 'Chatbots: history, technology, and applications' (Machine Learning with Applications, 2020, DOI 10.1016/j.mlwa.2020.100006), was seen and not opened."
+  status: candidate
+- id: weizenbaum1966
+  category: D1
+  title: "ELIZA: a computer program for the study of natural language communication between man and machine"
+  authors: ["Joseph Weizenbaum"]
+  year: 1966
+  venue: "Communications of the ACM 9(1), 36-45"
+  link: https://doi.org/10.1145/365153.365168
+  type: journal-article
+  peer_reviewed: yes
+  also: [Z2]
+  opened: full-text
+  access: "ACM page returned 403; read from the open copy https://cse.buffalo.edu/~rapaport/572/S02/weizenbaum.eliza.1966.pdf (first page)"
+  summary: "Describes ELIZA, a rule-based program using keyword decomposition and reassembly rules to hold natural-language conversation; the origin of the rule-based chatbot."
+  note: "DOI not shown on the open copy and not verified from a page. He does not use the word chatbot."
+  status: candidate
+- id: rastogi2020
+  category: D5
+  title: "Towards scalable multi-domain conversational agents: the Schema-Guided Dialogue dataset"
+  authors: ["Abhinav Rastogi", "Xiaoxue Zang", "Srinivas Sunkara", "Raghav Gupta", "Pranav Khaitan"]
+  year: 2020
+  venue: "AAAI 2020 (arXiv:1909.05855)"
+  link: https://arxiv.org/abs/1909.05855
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A2, B1, C1]
+  opened: abstract-only
+  access: open
+  summary: "Over 16,000 multi-domain task-oriented conversations in which each service is described by a schema of intents and slots with natural-language descriptions; the closest research precedent for a per-function schema handed to a system."
+  note: "Peer-review status from the arXiv comment."
+  status: candidate
+- id: gatt2018
+  category: D2
+  title: "Survey of the state of the art in natural language generation: core tasks, applications and evaluation"
+  authors: ["Albert Gatt", "Emiel Krahmer"]
+  year: 2018
+  venue: "Journal of Artificial Intelligence Research (arXiv:1703.09902)"
+  link: https://arxiv.org/abs/1703.09902
+  type: journal-article
+  peer_reviewed: yes
+  also: [C3]
+  opened: abstract-only
+  access: open
+  summary: "Survey of text generation from non-linguistic input: core tasks, architectures, applications and evaluation; background for data-to-text."
+  note: "The arXiv page gives inconsistent volume details (60 versus 61, pp. 75-170): check JAIR before citing."
+  status: candidate
+- id: openai-fc
+  category: D3
+  title: "Function calling (OpenAI API guide)"
+  authors: ["OpenAI"]
+  year: 2026
+  venue: "OpenAI developer documentation"
+  link: https://developers.openai.com/api/docs/guides/function-calling
+  type: documentation
+  peer_reviewed: no
+  also: [B1, C1]
+  opened: landing-page-only
+  access: open
+  summary: "Defines function calling (tool calling) as letting a model interface with external systems: a tool is functionality the model is told it can use, a tool call is its request to run one, a function is a tool defined by a JSON schema."
+  note: "Vendor documentation, not research. No date or version on the page: record access date 20 November 2026."
+  status: candidate
+- id: anthropic-tool-use
+  category: D3
+  title: "Tool use with Claude"
+  authors: ["Anthropic"]
+  year: 2026
+  venue: "Claude API documentation"
+  link: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  type: documentation
+  peer_reviewed: no
+  also: [B1, C1, P1a]
+  opened: full-text
+  access: open
+  summary: "Tool use (also called function calling) lets Claude call functions you define; Claude decides when to call a tool from the request and the tool description."
+  note: "Vendor documentation, changes often; record access date 20 November 2026."
+  status: candidate
+- id: anthropic2024agents
+  category: D4
+  title: "Building effective agents"
+  authors: ["Erik S.", "Barry Zhang"]
+  year: 2024
+  venue: "Anthropic engineering blog, 19 December 2024"
+  link: https://www.anthropic.com/engineering/building-effective-agents
+  type: website
+  peer_reviewed: no
+  also: [D3, P1a, B1]
+  opened: landing-page-only
+  access: open
+  summary: "Distinguishes workflows (predefined code paths) from agents; describes the routing workflow that classifies an input and directs it to a specialised follow-up task."
+  note: "Blog post, not research. First author's full name to confirm. Routing sense: choosing a follow-up process for a message."
+  status: candidate
+- id: schick2023
+  category: D3
+  title: "Toolformer: language models can teach themselves to use tools"
+  authors: ["Timo Schick", "Jane Dwivedi-Yu", "Roberto Dessì", "Roberta Raileanu", "Maria Lomeli", "others"]
+  year: 2023
+  venue: "arXiv:2302.04761, 9 Feb 2023"
+  link: https://arxiv.org/abs/2302.04761
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a]
+  opened: abstract-only
+  access: open
+  summary: "A model learns, self-supervised, which APIs to call, when, with which arguments and how to use the results (calculator, search, question answering, translation, calendar)."
+  note: "Publication venue not verified."
+  status: candidate
+- id: yao2023
+  category: D3
+  title: "ReAct: synergizing reasoning and acting in language models"
+  authors: ["Shunyu Yao", "Jeffrey Zhao", "Dian Yu", "Nan Du", "Izhak Shafran", "Karthik Narasimhan", "Yuan Cao"]
+  year: 2023
+  venue: "ICLR 2023 (per arXiv comment; arXiv:2210.03629)"
+  link: https://arxiv.org/abs/2210.03629
+  type: conference-paper
+  peer_reviewed: yes
+  also: [P1a]
+  opened: abstract-only
+  access: open
+  summary: "Interleaves reasoning traces with task-specific actions so a model can plan, call external sources and revise."
+  note: "Uses 'action', not 'function'. Venue from the arXiv comment."
+  status: candidate
+- id: qu2024
+  category: D3
+  title: "Tool learning with large language models: a survey"
+  authors: ["Changle Qu", "Sunhao Dai", "Xiaochi Wei", "Hengyi Cai", "Shuaiqiang Wang", "others"]
+  year: 2024
+  venue: "arXiv:2405.17935 (v3 Nov 2024); page says accepted by Frontiers of Computer Science"
+  link: https://arxiv.org/abs/2405.17935
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a, B1]
+  opened: abstract-only
+  access: open
+  summary: "Survey organising tool learning into task planning, tool selection, tool calling and response generation; 'tool selection' is the nearest thing to routing between functions."
+  note: "Acceptance from the arXiv page only."
+  status: candidate
+- id: patil2025
+  category: D3
+  title: "The Berkeley Function Calling Leaderboard (BFCL): from tool use to agentic evaluation of large language models"
+  authors: ["Shishir G. Patil", "Huanzhi Mao", "Fanjia Yan", "Charlie Cheng-Jie Ji", "Vishnu Suresh", "others"]
+  year: 2025
+  venue: "ICML 2025, PMLR 267:48371-48392"
+  link: https://proceedings.mlr.press/v267/patil25a.html
+  type: conference-paper
+  peer_reviewed: yes
+  also: [P1a, Z1]
+  opened: abstract-only
+  access: "open; PDF at https://raw.githubusercontent.com/mlresearch/v267/main/assets/patil25a/patil25a.pdf"
+  summary: "Benchmark of how well LLMs invoke functions and APIs (serial and parallel calls, abstention, multi-step); finds memory, dynamic decision-making and long-horizon reasoning still open."
+  note: "Landing page and abstract read, not the PDF."
+  status: candidate
+- id: ong2024
+  category: D4
+  title: "RouteLLM: learning to route LLMs with preference data"
+  authors: ["Isaac Ong", "Amjad Almahairi", "Vincent Wu", "Wei-Lin Chiang", "Tianhao Wu", "others"]
+  year: 2024
+  venue: "arXiv:2406.18665 (v1 26 Jun 2024, v4 23 Feb 2025)"
+  link: https://arxiv.org/abs/2406.18665
+  type: preprint
+  peer_reviewed: unknown
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "Trained routers choose between a stronger and a weaker LLM per query to balance cost and quality; reports cost cuts of more than 2x in some cases without quality loss."
+  note: "Routing sense 2 (which model answers), not choosing a function."
+  status: candidate
+- id: varangot2025
+  category: D4
+  title: "Doing more with less: a survey on routing strategies for resource optimisation in large language model-based systems"
+  authors: ["Clovis Varangot-Reille", "Christophe Bouvard", "Antoine Gourru", "Mathieu Ciancone", "Marion Schaeffer", "François Jacquenet"]
+  year: 2025
+  venue: "arXiv:2502.00409 (v3 21 Jul 2025); related DOI 10.1613/jair.1.19801 listed, unconfirmed"
+  link: https://arxiv.org/abs/2502.00409
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a, A7]
+  opened: abstract-only
+  access: open
+  summary: "Survey of routing in LLM-based systems such as conversational agents: sending each query to the most suitable component, framed as a cost-performance trade-off."
+  note: "Mainly routing sense 2."
+  status: candidate
+- id: alexa-intents
+  category: D5
+  title: "Create intents, utterances, and slots (Alexa Skills Kit documentation)"
+  authors: ["Amazon"]
+  year: 2026
+  venue: "Alexa developer documentation"
+  link: https://developer.amazon.com/en-US/docs/alexa/custom-skills/create-intents-utterances-and-slots.html
+  type: documentation
+  peer_reviewed: no
+  also: [A6]
+  opened: landing-page-only
+  access: open
+  summary: "An intent represents an action that fulfils a user's request; sample utterances map phrases to intents; slots are the typed variable parts; a skill is the custom voice app holding them."
+  note: "Vendor documentation. The only definition of 'skill' found. Record access date 20 November 2026."
+  status: candidate
+- id: gao2018
+  category: D1
+  title: "Neural approaches to conversational AI"
+  authors: ["Jianfeng Gao", "Michel Galley", "Lihong Li"]
+  year: 2018
+  venue: "arXiv:1809.08267; Foundations and Trends in Information Retrieval (per the page)"
+  link: https://arxiv.org/abs/1809.08267
+  type: preprint
+  peer_reviewed: unknown
+  also: [A2]
+  opened: abstract-only
+  access: open
+  summary: "Sorts conversational systems into question-answering agents, task-oriented dialogue agents and chatbots."
+  note: "Opened by the definitions agent but not in its returned list."
+  status: candidate
+- id: patil2023gorilla
+  category: D3
+  title: "Gorilla: large language model connected with massive APIs"
+  authors: ["Shishir G. Patil", "Tianjun Zhang", "Xin Wang", "Joseph E. Gonzalez"]
+  year: 2023
+  venue: "arXiv:2305.15334"
+  link: https://arxiv.org/abs/2305.15334
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a]
+  opened: abstract-only
+  access: open
+  summary: "A fine-tuned LLM that writes API calls, with the APIBench dataset."
+  note: "Opened by the definitions agent but not in its returned list."
+  status: candidate
+- id: weld2021
+  category: D5
+  title: "A survey of joint intent detection and slot-filling models in natural language understanding"
+  authors: ["Henry Weld", "Xiaoqi Huang", "Siqu Long", "Josiah Poon", "Soyeon Caren Han"]
+  year: 2021
+  venue: "arXiv:2101.08091"
+  link: https://arxiv.org/abs/2101.08091
+  type: preprint
+  peer_reviewed: unknown
+  also: [A6]
+  opened: abstract-only
+  access: open
+  summary: "Survey of models that detect a user's intent and fill its slots together."
+  note: "Author list from the agent: five names shown on the page. No venue shown."
+  status: candidate
+- id: stolcke2000
+  category: D5
+  title: "Dialogue act modeling for automatic tagging and recognition of conversational speech"
+  authors: ["Andreas Stolcke", "others"]
+  year: 2000
+  venue: "Computational Linguistics 26(3), 339-373 (per the arXiv page)"
+  link: https://arxiv.org/abs/cs/0006023
+  type: journal-article
+  peer_reviewed: yes
+  also: [A2]
+  opened: abstract-only
+  access: open
+  summary: "A source for the term 'dialogue act' and automatic dialogue-act tagging."
+  note: "Opened by the definitions agent but not in its returned list; full author list not recorded."
+  status: candidate
+- id: zhou2018xiaoice
+  category: D1
+  title: "The design and implementation of XiaoIce, an empathetic social chatbot"
+  authors: ["Li Zhou", "Jianfeng Gao", "Di Li", "Heung-Yeung Shum"]
+  year: 2018
+  venue: "arXiv:1812.08989"
+  link: https://arxiv.org/abs/1812.08989
+  type: preprint
+  peer_reviewed: unknown
+  also: [A1]
+  opened: abstract-only
+  access: open
+  summary: "Describes a social chatbot with skills as a component; skills are listed but not defined, so it does not serve to define 'skill'."
+  note: "Opened by the definitions agent but not in its returned list. Title as commonly given; check on the page."
+  status: candidate
+
+# ---------- P1: agents building software, requirements, context ----------
+- id: peres2026
+  category: O
+  title: "Always On: a qualitative study of AI agents as a 24/7 tool for relief within fragmented caregiving routines"
+  authors: ["Beatriz Jardim Peres", "Lilian Motti", "Teresa Alvadia", "Elvio Rúbio Gouveia"]
+  year: 2026
+  venue: "2026 IEEE Conference on Serious Games and Applications for Health (SeGAH), Niterói, 29-31 July 2026, pp. 1-7"
+  link: https://doi.org/10.1109/SEGAH69272.2026.11653305
+  type: conference-paper
+  peer_reviewed: yes
+  also: [X2, Z2]
+  opened: abstract-only
+  access: "paywalled (IEEE Xplore page returned empty); no open copy found"
+  summary: "Qualitative study with 10 participants (per Semantic Scholar) of an AI agent as an on-demand emotional-support tool for informal caregivers; value was availability, a non-judgemental tone and lower cognitive load."
+  note: "AUTHOR LIST DIFFERS from the one the author supplied: Crossref lists the four above and not Pedro F. Campos. Checked by the main session. Crossref has no abstract; the summary is from Semantic Scholar. Interview and analysis method not seen. About a caregiving agent's use, not about building chatbots."
+  status: candidate
+- id: gloaguen2026
+  category: P1d
+  title: "Evaluating AGENTS.md: are repository-level context files helpful for coding agents?"
+  authors: ["Thibaud Gloaguen", "Niels Mündler-Sasahara", "Mark Niklas Müller", "Veselin Raychev", "Martin Vechev"]
+  year: 2026
+  venue: "arXiv:2602.11988 (v1 12 Feb 2026, v3 29 Sep 2026); ICLR 2026 listing seen in a search result only"
+  link: https://arxiv.org/abs/2602.11988
+  type: preprint
+  peer_reviewed: unknown
+  also: [B1, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Context files such as AGENTS.md generally did not improve coding-agent task success and raised inference cost by over 20% on average; agents follow the instructions but repository overviews did not help; useful for non-standard practices."
+  note: "DISAGREES with the report's position. Task counts and percentage-point figures in a search summary were not checked on the page."
+  status: candidate
+- id: mei2025
+  category: P1d
+  title: "A survey of context engineering for large language models"
+  authors: ["Lingrui Mei", "Jiayu Yao", "Yuyao Ge", "Yiwei Wang", "Baolong Bi", "others"]
+  year: 2025
+  venue: "arXiv:2507.13334 (v2 21 Jul 2025)"
+  link: https://arxiv.org/abs/2507.13334
+  type: preprint
+  peer_reviewed: no
+  also: [D3, B1]
+  opened: abstract-only
+  access: open
+  summary: "Defines context engineering as a discipline beyond prompt design and organises it into retrieval and generation, processing, management and system-level integration, from over 1,400 papers."
+  note: "Marked ongoing work, 166 pages."
+  status: candidate
+- id: rajasekaran2025
+  category: P1d
+  title: "Effective context engineering for AI agents"
+  authors: ["Prithvi Rajasekaran", "Ethan Dixon", "Carly Ryan", "Jeremy Hadfield"]
+  year: 2025
+  venue: "Anthropic engineering blog, 29 September 2025"
+  link: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  type: website
+  peer_reviewed: no
+  also: [B1, C1]
+  opened: full-text
+  access: open
+  summary: "Defines context engineering as curating the best set of tokens available to an LLM at inference; context is a limited resource, system prompts at the right altitude, a few canonical examples, just-in-time retrieval."
+  note: "Vendor blog, not research: no data or evaluation. Cite only as a statement of practice and a definition."
+  status: candidate
+- id: agarwal2026
+  category: P1b
+  title: "Spec-driven development as prescribed and as practiced"
+  authors: ["Shyam Agarwal", "Anmol Singhal", "Andrew Macvean", "Bogdan Vasilescu", "Travis Breaux"]
+  year: 2026
+  venue: "arXiv:2608.25202 (v1 25 Aug 2026, v5 16 Nov 2026)"
+  link: https://arxiv.org/abs/2608.25202
+  type: preprint
+  peer_reviewed: unknown
+  also: [A2, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Studies spec-driven development with AI coding agents: practitioners agree specs should capture intent, many include implementation detail that goes stale; teams use it selectively and report more reliable agent behaviour at higher planning and review cost."
+  note: "Five versions: cite the version read. Reddit analysis, 21 interviews, 266 repositories from a corpus of 73,030."
+  status: candidate
+- id: chen2026specfirst
+  category: P1b
+  title: "SpecFirst: behavioral specification elicitation as a first-class step in agent-based program synthesis from scratch"
+  authors: ["Yihao Chen", "Shi Chang", "Feng Lin", "Khaled Chawa", "Boyuan Chen", "Shaowei Wang", "Ahmed E. Hassan"]
+  year: 2026
+  venue: "arXiv:2607.27167 (v1 29 Jul 2026)"
+  link: https://arxiv.org/abs/2607.27167
+  type: preprint
+  peer_reviewed: unknown
+  also: [A2]
+  opened: abstract-only
+  access: open
+  summary: "A spec agent builds a structured specification from a target binary and documentation, and a second agent implements from it; raised test pass rates by 6.9% to 21.3% over a single-loop baseline on 200 ProgramBench instances."
+  note: "Unclear whether the gains are percentage points or relative. Task is reimplementing a program, with an agent-written specification."
+  status: candidate
+- id: monperrus2026
+  category: P1b
+  title: "Bootstrapping coding agents: the specification is the program"
+  authors: ["Martin Monperrus"]
+  year: 2026
+  venue: "arXiv:2603.17399 (18 Mar 2026); 'to appear in IEEE Software'"
+  link: https://arxiv.org/abs/2603.17399
+  type: preprint
+  peer_reviewed: unknown
+  also: [D3, Z1]
+  opened: abstract-only
+  access: open
+  summary: "A coding agent was regenerated from a 926-word specification; argues the specification, not the implementation, is the stable artifact."
+  note: "Position paper with a single case. Related journal DOI 10.1109/ms.2026.3687051 not checked."
+  status: candidate
+- id: ullrich2025
+  category: P1b
+  title: "From requirements to code: understanding developer practices in LLM-assisted software engineering"
+  authors: ["Jonathan Ullrich", "Matthias Koch", "Andreas Vogelsang"]
+  year: 2025
+  venue: "IEEE RE 2025 (per the arXiv page; arXiv:2507.07548)"
+  link: https://arxiv.org/abs/2507.07548
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A2, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Interviews with 18 practitioners at 14 companies: documented requirements are too abstract to give an LLM directly, so developers decompose them and add design decisions and architectural constraints first."
+  note: "Interview study; peer-review status from the arXiv comment."
+  status: candidate
+- id: cheng2025
+  category: P1b
+  title: "Generative AI for requirements engineering: a systematic literature review"
+  authors: ["Haowei Cheng", "Jati H. Husen", "Yijun Lu", "Teeradaj Racharak", "Nobukazu Yoshioka", "others"]
+  year: 2025
+  venue: "arXiv:2409.06741 (v3 14 Oct 2025); related DOI 10.1002/spe.70029 listed, unconfirmed"
+  link: https://arxiv.org/abs/2409.06741
+  type: journal-article
+  peer_reviewed: unknown
+  also: [Z1]
+  opened: abstract-only
+  access: open (arXiv)
+  summary: "Reviews 238 articles from 2019 to 2025 on generative AI used for requirements engineering: GPT models in 67.3% of applications, analysis (30.0%) and elicitation (22.1%) most studied; recurring challenges are reproducibility, hallucination and interpretability."
+  note: "About using generative AI to do requirements engineering, not requirements for building LLM systems. Check which version to cite."
+  status: candidate
+- id: chen2026promptware
+  category: P1b
+  title: "Promptware engineering: software engineering for prompt-enabled systems"
+  authors: ["Zhenpeng Chen", "Chong Wang", "Weisong Sun", "Xuanzhe Liu", "Jie M. Zhang", "Yang Liu"]
+  year: 2026
+  venue: "arXiv:2503.02400 (v2 27 Jan 2026); page says accepted by ACM TOSEM"
+  link: https://arxiv.org/abs/2503.02400
+  type: journal-article
+  peer_reviewed: yes
+  also: [B3, D1]
+  opened: abstract-only
+  access: open
+  summary: "Applies software-engineering principles to prompt development, arguing ad hoc prompting is a 'promptware crisis'; lifecycle from requirements to monitoring, with research directions."
+  note: "Roadmap with no empirical test. Title changed between v1 and v2. Peer review from the arXiv comment."
+  status: candidate
+- id: vijayvargiya2026
+  category: P1c
+  title: "Ambig-SWE: interactive agents to overcome underspecificity in software engineering"
+  authors: ["Sanidhya Vijayvargiya", "Xuhui Zhou", "Akhila Yerukola", "Maarten Sap", "Graham Neubig"]
+  year: 2026
+  venue: "ICLR 2026 (per arXiv comment; arXiv:2502.13069, v3 21 Feb 2026)"
+  link: https://arxiv.org/abs/2502.13069
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "Underspecified variant of SWE-Bench Verified: models struggle to tell well-specified from underspecified instructions, but interacting with the user raised performance by up to 74% over non-interactive settings."
+  note: "Unclear whether 74% is relative or percentage points. v1 had a different title."
+  status: candidate
+- id: edwards2026
+  category: P1c
+  title: "Ask or assume? Uncertainty-aware clarification-seeking in coding agents"
+  authors: ["Nicholas Edwards", "Sebastian Schuster"]
+  year: 2026
+  venue: "EMNLP 2026 (per arXiv comment; arXiv:2603.26233, v3 7 Sep 2026)"
+  link: https://arxiv.org/abs/2603.26233
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "A multi-agent scaffold that separates detecting underspecification from executing code reaches a 69.40% resolve rate on an underspecified SWE-bench Verified, ahead of a single-agent setup; it asks fewer questions on simple tasks and more on complex ones."
+  note: "Underspecification is simulated by modifying a benchmark."
+  status: candidate
+- id: akli2026
+  category: P1c
+  title: "When prompt under-specification improves code correctness: an exploratory study of prompt wording and structure effects on LLM-based code generation"
+  authors: ["Amal Akli", "Mike Papadakis", "Maxime Cordy", "Yves Le Traon"]
+  year: 2026
+  venue: "arXiv:2604.24712 (27 Apr 2026)"
+  link: https://arxiv.org/abs/2604.24712
+  type: preprint
+  peer_reviewed: unknown
+  also: [B3, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Ten models on HumanEval and LiveCodeBench: mutations that hurt on minimal specifications had no net effect on richer ones, and some removed misleading cues and improved correctness."
+  note: "DISAGREES with the report's position (more detail is not uniformly better). Exploratory; function-level tasks."
+  status: candidate
+- id: dhuri2026
+  category: P1c
+  title: "Specification before generation: a pre-registered, five-model paired evaluation of a specification frame for LLM-generated code in money, time, idempotency, and access tasks"
+  authors: ["Sandeep Dhuri"]
+  year: 2026
+  venue: "arXiv:2609.23270 (v1 20 Sep 2026, v2 30 Sep 2026)"
+  link: https://arxiv.org/abs/2609.23270
+  type: preprint
+  peer_reviewed: no
+  also: [X2, Z1]
+  opened: abstract-only
+  access: open
+  summary: "A fixed 267-word specification frame prepended to prompts for 50 backend tasks on five models reduced defects for all five (mean reductions 0.16 to 0.70 findings per task); the frame arm did better in 95 of 100 differing cases."
+  note: "Single-author preprint. The frame is a generic safety checklist, not a per-application specification. Pre-registration not checked."
+  status: candidate
+- id: yang2024sweagent
+  category: P1a
+  title: "SWE-agent: agent-computer interfaces enable automated software engineering"
+  authors: ["John Yang", "Carlos E. Jimenez", "Alexander Wettig", "Kilian Lieret", "Shunyu Yao", "others"]
+  year: 2024
+  venue: "arXiv:2405.15793 (v3 11 Nov 2024)"
+  link: https://arxiv.org/abs/2405.15793
+  type: preprint
+  peer_reviewed: unknown
+  also: [D3]
+  opened: abstract-only
+  access: open
+  summary: "LM agents solve software tasks through a custom agent-computer interface; pass@1 of 12.5% on SWE-bench at the time."
+  note: "2024 numbers, now far behind; useful for the existence of such agents. Venue not verified."
+  status: candidate
+- id: hamblin2026
+  category: P1c
+  title: "SpecBench: evaluating specification-level reasoning for software engineering LLM agents"
+  authors: ["Grant Hamblin", "Kevin Song", "Zhanda Zhu", "Anand Jayarajan", "Sihang Liu", "others"]
+  year: 2026
+  venue: "arXiv:2605.30314 (28 May 2026)"
+  link: https://arxiv.org/abs/2605.30314
+  type: preprint
+  peer_reviewed: unknown
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "Benchmark of whether SWE agents can review and improve specifications, built from RFC processes in five repositories; the best agent reached 44.4% accuracy."
+  note: "Measures agents critiquing a design, not building from it; infrastructure software."
+  status: candidate
+
+# ---------- A: conversations, areas, functions, flows ----------
+- id: truong2006
+  category: A4
+  title: "Storyboarding: an empirical determination of best practices and effective guidelines"
+  authors: ["Khai N. Truong", "Gillian R. Hayes", "Gregory D. Abowd"]
+  year: 2006
+  venue: "Proceedings of the 6th Conference on Designing Interactive Systems (DIS 2006), pp. 12-21"
+  link: https://doi.org/10.1145/1142405.1142410
+  type: conference-paper
+  peer_reviewed: yes
+  also: [D1, P1a]
+  opened: abstract-only
+  access: "paywalled (ACM 403)"
+  summary: "Two formative studies identify the elements of a storyboard (text, people, level of detail, number of panels, passage of time); an empirical study measures their effect on understanding and enjoyment; guidelines are used in an HCI course."
+  note: "Checked against Crossref (authors, pages, DOI). A DBLP listing wrongly names Sol Greenspan first. Abstract only: no sample sizes or results seen, so cite no numbers."
+  status: candidate
+- id: carroll2000
+  category: A4
+  title: "Five reasons for scenario-based design"
+  authors: ["John M. Carroll"]
+  year: 2000
+  venue: "Interacting with Computers 13(1), 43-60"
+  link: https://doi.org/10.1016/S0953-5438(00)00023-0
+  type: journal-article
+  peer_reviewed: yes
+  also: [D1]
+  opened: abstract-only
+  access: paywalled
+  summary: "Argues scenarios help designers reflect while acting, stay concrete yet flexible, view an interaction at several levels, abstract and reuse design knowledge, and communicate with stakeholders."
+  note: "Read on a repository record."
+  status: candidate
+- id: schloegl2015
+  category: A5
+  title: "Wizard of Oz experimentation for language technology applications: challenges and tools"
+  authors: ["Stephan Schlögl", "Gavin Doherty", "Saturnino Luz"]
+  year: 2015
+  venue: "Interacting with Computers 27(6), 592-615 (arXiv version 2024)"
+  link: https://doi.org/10.1093/iwc/iwu016
+  type: journal-article
+  peer_reviewed: yes
+  also: [P1a]
+  opened: abstract-only
+  access: "open copy https://arxiv.org/abs/2402.14563"
+  summary: "Reviews Wizard of Oz experimentation for speech and language technology, analyses its design space and presents WebWOZ; notes the method itself has had little formal study."
+  note: "Journal volume, pages and DOI came from a Crossref search result. General review, not chatbot-specific."
+  status: candidate
+- id: setlur2022
+  category: A1
+  title: "How do you converse with an analytical chatbot? Revisiting Gricean maxims for designing analytical conversational behavior"
+  authors: ["Vidya Setlur", "Melanie Tory"]
+  year: 2022
+  venue: "arXiv:2203.08420"
+  link: https://arxiv.org/abs/2203.08420
+  type: preprint
+  peer_reviewed: unknown
+  also: [A5]
+  opened: abstract-only
+  access: open
+  summary: "Uses Gricean maxims to design chatbots for talking to data; two Wizard-of-Oz-type studies with 30 participants each inform guidance on interpreting intent and building trust."
+  note: "Preprint; no peer-reviewed version checked."
+  status: candidate
+- id: jain2018
+  category: A1
+  title: "Evaluating and informing the design of chatbots"
+  authors: ["Mohit Jain", "Pratyush Kumar", "Ramachandra Kota", "Shwetak N. Patel"]
+  year: 2018
+  venue: "DIS '18, pp. 895-906"
+  link: https://doi.org/10.1145/3196709.3196735
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A3]
+  opened: abstract-only
+  access: paywalled
+  summary: "Sixteen first-time users used eight Facebook Messenger chatbots; recommendations include making capabilities clear, keeping conversation context, handling dialogue failures and ending conversations well."
+  note: "One platform, 16 users, 8 chatbots."
+  status: candidate
+- id: ashktorab2019
+  category: A3
+  title: "Resilient chatbots: repair strategy preferences for conversational breakdowns"
+  authors: ["Zahra Ashktorab", "Mohit Jain", "Q. Vera Liao", "Justin D. Weisz"]
+  year: 2019
+  venue: "CHI 2019"
+  link: https://doi.org/10.1145/3290605.3300484
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A1]
+  opened: abstract-only
+  access: "paywalled; author copy https://mohitjaindr.github.io/pdfs/c25-chi-2019.pdf was unreadable"
+  summary: "Compares eight breakdown-repair strategies in scenarios shown to 203 Mechanical Turk workers; offering options and explanations were generally preferred."
+  note: "Written scenarios, not live chatbots. Read through Semantic Scholar."
+  status: candidate
+- id: luger2016
+  category: A3
+  title: "\"Like having a really bad PA\": the gulf between user expectation and experience of conversational agents"
+  authors: ["Ewa Luger", "Abigail Sellen"]
+  year: 2016
+  venue: "CHI 2016"
+  link: https://doi.org/10.1145/2858036.2858288
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A1]
+  opened: abstract-only
+  access: unknown
+  summary: "Interviews with 14 regular users show a gap between what users expect conversational agents to do and what they do."
+  note: "14 interviewees; pre-LLM assistants."
+  status: candidate
+- id: larson2019
+  category: A3
+  title: "An evaluation dataset for intent classification and out-of-scope prediction"
+  authors: ["Stefan Larson", "Anish Mahendran", "Joseph J. Peper", "Christopher Clarke", "Andrew Lee", "others"]
+  year: 2019
+  venue: "EMNLP-IJCNLP 2019 (arXiv:1909.02027)"
+  link: https://arxiv.org/abs/1909.02027
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A6]
+  opened: abstract-only
+  access: open
+  summary: "A dataset of 150 intent classes across 10 domains that also contains out-of-scope queries; classifiers do well in scope but struggle to spot out-of-scope queries."
+  note: "ACL Anthology DOI 10.18653/v1/D19-1131 came from a search result and was not opened."
+  status: candidate
+- id: wester2024
+  category: A3
+  title: "\"As an AI language model, I cannot\": investigating LLM denials of user requests"
+  authors: ["Joel Wester", "Tim Schrills", "Henning Pohl", "Niels van Berkel"]
+  year: 2024
+  venue: "CHI '24, article 979, pp. 1-14"
+  link: https://doi.org/10.1145/3613904.3642135
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z2]
+  opened: abstract-only
+  access: "paywalled; open copy at https://vbn.aau.dk/en/publications/as-an-ai-language-model-i-cannot-investigating-llm-denials-of-use/"
+  summary: "Two studies of four denial styles: a bare refusal with no explanation was rated more frustrating and less useful; a diverting style was generally appreciated."
+  note: "Participant numbers not on the page read."
+  status: candidate
+- id: zheng2025guardrails
+  category: A3
+  title: "Let them down easy! Contextual effects of LLM guardrails on user perceptions and preferences"
+  authors: ["Mingqian Zheng", "Wenjia Hu", "Patrick Zhao", "Motahhare Eslami", "Jena D. Hwang", "others"]
+  year: 2025
+  venue: "Findings of EMNLP 2025 (arXiv:2506.00195)"
+  link: https://arxiv.org/abs/2506.00195
+  type: preprint
+  peer_reviewed: yes
+  also: [Z2]
+  opened: abstract-only
+  access: open
+  summary: "480 participants rated 3,840 query-response pairs: framing shaped perceptions more than the user's motivation, and partial compliance cut negative perceptions by over 50% against flat refusals."
+  note: "First author is Zheng, not Zhao as one search summary said. Acceptance from the arXiv page."
+  status: candidate
+- id: zhang2020
+  category: A2
+  title: "Recent advances and challenges in task-oriented dialog systems"
+  authors: ["Zheng Zhang", "Ryuichi Takanobu", "Qi Zhu", "Minlie Huang", "Xiaoyan Zhu"]
+  year: 2020
+  venue: "Science China Technological Sciences 63, 2011-2027"
+  link: https://doi.org/10.1007/s11431-020-1692-3
+  type: journal-article
+  peer_reviewed: yes
+  also: [D1]
+  opened: abstract-only
+  access: "open copy https://arxiv.org/abs/2003.07490"
+  summary: "Survey of task-oriented dialogue systems: low-resource data efficiency, dialogue policy learning, domain ontology knowledge, evaluation and corpora."
+  note: "Pre-LLM; focuses on learned policies, not authored flows. Journal details from a Crossref search result."
+  status: candidate
+- id: laranjo2018
+  category: A8
+  title: "Conversational agents in healthcare: a systematic review"
+  authors: ["Liliana Laranjo", "Adam G. Dunn", "Huong Ly Tong", "Ahmet Baki Kocaballi", "Jessica Chen", "others"]
+  year: 2018
+  venue: "Journal of the American Medical Informatics Association 25(9), 1248-1258"
+  link: https://doi.org/10.1093/jamia/ocy072
+  type: journal-article
+  peer_reviewed: yes
+  also: [X2, A2]
+  opened: full-text
+  access: "open (PMC) https://pmc.ncbi.nlm.nih.gov/articles/PMC6118869"
+  summary: "Review of 17 articles on 14 health conversational agents: dialogue management was finite-state in 6, frame-based in 7 and agent-based in 1; only two studies were randomised trials and patient safety was rarely evaluated."
+  note: "Searches ran to early 2018: no LLM agents. All but the last 2,694 characters read. Crossref lookup rate-limited, not re-checked."
+  status: candidate
+- id: robino2025
+  category: A2
+  title: "Conversation routines: a prompt engineering framework for task-oriented dialog systems"
+  authors: ["Giorgio Robino"]
+  year: 2025
+  venue: "arXiv:2501.11613 (v7 24 Feb 2025)"
+  link: https://arxiv.org/abs/2501.11613
+  type: preprint
+  peer_reviewed: no
+  also: [B1, C1, P1a]
+  opened: abstract-only
+  access: open
+  summary: "Puts a task's workflow logic in natural-language prompts so domain experts can design it while engineers supply the tool functions; two proof-of-concept systems; reports overhead, non-determinism and difficulty optimising domain logic."
+  note: "Single author, proof of concept; very close to the storyboard idea, so a comparison point."
+  status: candidate
+- id: wu2024stateflow
+  category: A2
+  title: "StateFlow: enhancing LLM task-solving through state-driven workflows"
+  authors: ["Yiran Wu", "Tianwei Yue", "Shaokun Zhang", "Chi Wang", "Qingyun Wu"]
+  year: 2024
+  venue: "arXiv:2403.11322 (v5 14 Sep 2024)"
+  link: https://arxiv.org/abs/2403.11322
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a, B1]
+  opened: abstract-only
+  access: open
+  summary: "Models LLM task-solving as a state machine with states, transitions and per-state actions; higher success than ReAct on InterCode SQL and ALFWorld at lower cost."
+  note: "Evaluated on SQL and household-task benchmarks, not on chatbot conversations."
+  status: candidate
+- id: wu2023autogen
+  category: A7
+  title: "AutoGen: enabling next-gen LLM applications via multi-agent conversation"
+  authors: ["Qingyun Wu", "Gagan Bansal", "Jieyu Zhang", "Yiran Wu", "Beibin Li", "others"]
+  year: 2023
+  venue: "arXiv:2308.08155 (v2 3 Oct 2023)"
+  link: https://arxiv.org/abs/2308.08155
+  type: preprint
+  peer_reviewed: unknown
+  also: [P1a]
+  opened: abstract-only
+  access: open
+  summary: "Open-source framework in which customisable agents converse with each other, humans and tools; interaction patterns are set in natural language and code."
+  note: "About agent-to-agent patterns, not hand-over in a user-facing chatbot. Weak for point A: first to drop."
+  status: candidate
+- id: wu2025rirs
+  category: A7
+  title: "Talk to right specialists: iterative routing in multi-agent systems for question answering"
+  authors: ["Feijie Wu", "Zitao Li", "Fei Wei", "Yaliang Li", "Bolin Ding", "Jing Gao"]
+  year: 2025
+  venue: "arXiv:2501.07813 (v2 6 Apr 2026)"
+  link: https://arxiv.org/abs/2501.07813
+  type: preprint
+  peer_reviewed: no
+  also: [C1]
+  opened: abstract-only
+  access: open
+  summary: "Training-free orchestration that summarises each agent's local knowledge base and routes a query to the most relevant agents, combining answers iteratively."
+  note: "Routes questions between retrieval agents. v1 was titled RopMura. Weak for point A."
+  status: candidate
+- id: wan2024tntllm
+  category: A6
+  title: "TnT-LLM: text mining at scale with large language models"
+  authors: ["Mengting Wan", "Tara Safavi", "Sujay Kumar Jauhar", "Yujin Kim", "Scott Counts", "others"]
+  year: 2024
+  venue: "arXiv:2403.12173 (18 Mar 2024)"
+  link: https://arxiv.org/abs/2403.12173
+  type: preprint
+  peer_reviewed: unknown
+  also: [A3]
+  opened: abstract-only
+  access: open
+  summary: "A two-phase method where an LLM builds a label taxonomy and labels data for lightweight classifiers; applied to user intent and conversation domains in Bing Copilot logs."
+  note: "Builds taxonomies from logs after the fact, not before building a chatbot. KDD venue seen in a search result, not verified."
+  status: candidate
+- id: rasa-docs
+  category: A2
+  title: "Designing the logic behind conversations (Rasa documentation, CALM)"
+  authors: ["Rasa Technologies"]
+  year: 2026
+  venue: "Rasa product documentation"
+  link: https://rasa.com/docs/learn/concepts/dialogue-management/
+  type: documentation
+  peer_reviewed: no
+  also: [P1a, B1]
+  opened: full-text
+  access: open
+  summary: "Flows are a high-level outline of key steps and business logic rather than a map of every turn; off-script input such as out-of-scope questions, topic changes and corrections is handled by built-in system flows."
+  note: "Vendor documentation. No date on the page: year is an assumption, record the access date 20 November 2026."
+  status: candidate
+- id: ha2024clochat
+  category: A5
+  title: "CloChat: understanding how people customize, interact, and experience personas in large language models"
+  authors: ["Juhye Ha", "Hyeon Jeon", "DaEun Han", "Jinwook Seo", "Changhoon Oh"]
+  year: 2024
+  venue: "CHI '24 (arXiv:2402.15265)"
+  link: https://arxiv.org/abs/2402.15265
+  type: conference-paper
+  peer_reviewed: yes
+  also: [B1]
+  opened: abstract-only
+  access: open
+  summary: "An interface for customising LLM agent personas; participants formed emotional bonds with customised agents and held more dynamic conversations."
+  note: "Thin for points A and B. Sample size not read; ACM DOI not opened."
+  status: candidate
+- id: feng2025canvil
+  category: A1
+  title: "Canvil: designerly adaptation for LLM-powered user experiences"
+  authors: ["K. J. Kevin Feng", "Q. Vera Liao", "Ziang Xiao", "Jennifer Wortman Vaughan", "Amy X. Zhang", "David W. McDonald"]
+  year: 2025
+  venue: "CHI 2025 (arXiv:2401.09051, v3 Mar 2025)"
+  link: https://arxiv.org/abs/2401.09051
+  type: conference-paper
+  peer_reviewed: yes
+  also: [B1, P1a, Z1]
+  opened: abstract-only
+  access: open
+  summary: "A formative study with 12 designers found they want requirements to shape LLM behaviour and the reverse; a Figma widget was used as a probe in a design study with 6 groups (17 participants)."
+  note: "About product and UX designers, not conversation designers. Thin for points A and B."
+  status: candidate
+- id: ostrom2008
+  category: A4
+  title: "Service blueprinting: a practical technique for service innovation"
+  authors: ["Amy L. Ostrom", "Mary Jo Bitner", "Felicia N. Morgan"]
+  year: 2008
+  venue: "California Management Review 50(3)"
+  link: https://cmr.berkeley.edu/2008/05/50-3-service-blueprinting-a-practical-technique-for-service-innovation/
+  type: journal-article
+  peer_reviewed: yes
+  also: [D1]
+  opened: abstract-only
+  access: "paywalled or unknown"
+  summary: "Describes service blueprinting, a technique that visualises a service process from the customer's experience; a close relative of drawing a conversation flow."
+  note: "Author order to confirm (catalogues elsewhere put Bitner first). No DOI seen; pages 66-94 from a search result only."
+  status: candidate
+- id: baile2000
+  category: A1
+  title: "SPIKES: a six-step protocol for delivering bad news: application to the patient with cancer"
+  authors: ["Walter F. Baile", "Robert Buckman", "Renato Lenzi", "Gary Glober", "Estela A. Beale", "Andrzej P. Kudelka"]
+  year: 2000
+  venue: "The Oncologist 5(4), 302-311"
+  link: https://doi.org/10.1634/theoncologist.5-4-302
+  type: journal-article
+  peer_reviewed: yes
+  also: [X2, D1]
+  opened: abstract-only
+  access: unknown
+  summary: "A six-step protocol for delivering unfavourable news that helps clinicians gather information, convey medical information, give emotional support and involve the patient; an example of a stepwise conversation structure from clinical communication."
+  note: "Evidence is clinician self-reported confidence: cite as an example of structure, not as proof that structure works. First names from a search result."
+  status: candidate
+- id: suchman1987
+  category: O
+  title: "Plans and situated actions: the problem of human-machine communication"
+  authors: ["Lucy A. Suchman"]
+  year: 1987
+  venue: "Cambridge University Press"
+  link: "https://uni-koeln.de/hf/konstrukt/didaktik/situierteslernen/PD%20of%20HCI%20-%20Suchman.htm (secondary summary only)"
+  type: book
+  peer_reviewed: unknown
+  also: [A2, Z2]
+  opened: landing-page-only
+  access: unknown
+  summary: "Argues plans are resources for action and not controllers of it; human action is situated and cannot be fully modelled in advance; the standard argument against specifying a conversation in advance."
+  note: "The book was NOT opened: read through a course summary and search descriptions. Check a library record and open the book before citing. A 1987 argument about plan-based AI."
+  status: not-opened
+- id: nakano2025
+  category: A1
+  title: "Dialogue systems engineering: a survey and future directions"
+  authors: ["Mikio Nakano", "Hironori Takeuchi", "Sadahiro Yoshikawa", "Yoichi Matsuyama", "Kazunori Komatani"]
+  year: 2025
+  venue: "arXiv:2508.02279 (4 Aug 2025), 18 pages"
+  link: https://arxiv.org/abs/2508.02279
+  type: preprint
+  peer_reviewed: no
+  also: [D1, P1a]
+  opened: abstract-only
+  access: open
+  summary: "Proposes dialogue systems engineering as the software-engineering area covering the life cycle of dialogue systems, organised after SWEBOK 4.0."
+  note: "Abstract only: unknown whether it covers conversation specification or storyboards. Earlier search summary described a six-phase cycle (requirements to monitoring): confirm in the text."
+  status: candidate
+- id: motger2022
+  category: A2
+  title: "Software-based dialogue systems: survey, taxonomy, and challenges"
+  authors: ["Quim Motger", "Xavier Franch", "Jordi Marco"]
+  year: 2022
+  venue: "ACM Computing Surveys 55(5)"
+  link: https://doi.org/10.1145/3527450
+  type: journal-article
+  peer_reviewed: yes
+  also: [D1]
+  opened: abstract-only
+  access: "open copy https://arxiv.org/abs/2106.10901"
+  summary: "Systematic review of secondary studies on conversational agents that produces a taxonomy of the dimensions involved in building them."
+  note: "arXiv v2 abstract read; journal details confirmed on a Crossref record; the arXiv version may differ from the published one."
+  status: candidate
+
+# ---------- B: structure of the prompt ----------
+- id: liu2023lost
+  category: B4
+  title: "Lost in the middle: how language models use long contexts"
+  authors: ["Nelson F. Liu", "Kevin Lin", "John Hewitt", "Ashwin Paranjape", "Michele Bevilacqua", "Fabio Petroni", "Percy Liang"]
+  year: 2023
+  venue: "arXiv:2307.03172 (v3 20 Nov 2023); accepted at TACL per the arXiv page"
+  link: https://doi.org/10.48550/arXiv.2307.03172
+  type: preprint
+  peer_reviewed: yes
+  also: [A1, Z1]
+  opened: abstract-only
+  access: open
+  summary: "On multi-document question answering and key-value retrieval, performance is highest when relevant information is at the start or end of the input and falls when it is in the middle, including in long-context models."
+  note: "Cite the arXiv version, or look up the TACL volume and pages."
+  status: candidate
+- id: white2023
+  category: B1
+  title: "A prompt pattern catalog to enhance prompt engineering with ChatGPT"
+  authors: ["Jules White", "Quchen Fu", "Sam Hays", "Michael Sandborn", "Carlos Olea", "others"]
+  year: 2023
+  venue: "arXiv:2302.11382 (v1 21 Feb 2023)"
+  link: https://doi.org/10.48550/arXiv.2302.11382
+  type: preprint
+  peer_reviewed: no
+  also: [D1]
+  opened: abstract-only
+  access: open
+  summary: "A catalogue of reusable prompt patterns written like software design patterns, with a template for documenting them."
+  note: "Preprint; no journal reference on the page."
+  status: candidate
+- id: wallace2024
+  category: B1
+  title: "The instruction hierarchy: training LLMs to prioritize privileged instructions"
+  authors: ["Eric Wallace", "Kai Xiao", "Reimar Leike", "Lilian Weng", "Johannes Heidecke", "Alex Beutel"]
+  year: 2024
+  venue: "arXiv:2404.13208"
+  link: https://doi.org/10.48550/arXiv.2404.13208
+  type: preprint
+  peer_reviewed: no
+  also: [Z2, X2]
+  opened: abstract-only
+  access: open
+  summary: "Models give developer system prompts the same priority as untrusted text, which eases prompt injection; the authors define an instruction hierarchy and train GPT-3.5 to follow it."
+  note: "OpenAI authors, tested on GPT-3.5: about model training, not prompt-writing practice. Cut candidate."
+  status: candidate
+- id: min2022
+  category: B2
+  title: "Rethinking the role of demonstrations: what makes in-context learning work?"
+  authors: ["Sewon Min", "Xinxi Lyu", "Ari Holtzman", "Mikel Artetxe", "Mike Lewis", "Hannaneh Hajishirzi", "Luke Zettlemoyer"]
+  year: 2022
+  venue: "EMNLP 2022 (arXiv:2202.12837)"
+  link: https://doi.org/10.48550/arXiv.2202.12837
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "Across 12 models, randomly replacing the labels in few-shot demonstrations barely changes accuracy; demonstrations mainly supply the label space, input distribution and format."
+  note: "DISAGREES with the idea that example content carries the effect. Classification and multiple-choice tasks, not free-text health explanation."
+  status: candidate
+- id: liu2021examples
+  category: B2
+  title: "What makes good in-context examples for GPT-3?"
+  authors: ["Jiachang Liu", "Dinghan Shen", "Yizhe Zhang", "Bill Dolan", "Lawrence Carin", "Weizhu Chen"]
+  year: 2021
+  venue: "arXiv:2101.06804"
+  link: https://doi.org/10.48550/arXiv.2101.06804
+  type: preprint
+  peer_reviewed: no
+  also: [A1]
+  opened: abstract-only
+  access: open
+  summary: "Retrieving examples semantically similar to each test input beats random selection for GPT-3 few-shot prompts, with the largest gains on table-to-text generation and open-domain QA."
+  note: "The 41.9% and 45.5% figures are the abstract's own; what they are relative to was not checked."
+  status: candidate
+- id: zhao2021
+  category: B2
+  title: "Calibrate before use: improving few-shot performance of language models"
+  authors: ["Tony Z. Zhao", "Eric Wallace", "Shi Feng", "Dan Klein", "Sameer Singh"]
+  year: 2021
+  venue: "ICML 2021 (arXiv:2102.09690)"
+  link: https://doi.org/10.48550/arXiv.2102.09690
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "GPT-3 few-shot accuracy swings widely with prompt format, choice of examples and their order; a calibration step improves accuracy by up to 30 percentage points."
+  note: "GPT-2 and GPT-3 classification; may differ on newer models. Proceedings not confirmed. Cut candidate."
+  status: candidate
+- id: sclar2024
+  category: B3
+  title: "Quantifying language models' sensitivity to spurious features in prompt design, or: how I learned to start worrying about prompt formatting"
+  authors: ["Melanie Sclar", "Yejin Choi", "Yulia Tsvetkov", "Alane Suhr"]
+  year: 2024
+  venue: "ICLR 2024 (arXiv:2310.11324)"
+  link: https://doi.org/10.48550/arXiv.2310.11324
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: open
+  summary: "Meaning-preserving formatting changes alone can shift few-shot accuracy by up to 76 points in open-source models; the sensitivity persists with larger models, more examples and instruction tuning."
+  note: "Open-source models only."
+  status: candidate
+- id: zheng2024persona
+  category: B3
+  title: "When “a helpful assistant” is not really helpful: personas in system prompts do not improve performances of large language models"
+  authors: ["Mingqian Zheng", "Jiaxin Pei", "Lajanugen Logeswaran", "Moontae Lee", "David Jurgens"]
+  year: 2024
+  venue: "Findings of EMNLP 2024 (arXiv:2311.10054 v3)"
+  link: https://doi.org/10.48550/arXiv.2311.10054
+  type: conference-paper
+  peer_reviewed: yes
+  also: [Z1, X2]
+  opened: abstract-only
+  access: open
+  summary: "162 personas on 2,410 factual questions across four model families: no overall accuracy gain over a no-persona control; effects on individual questions mostly unpredictable."
+  note: "DISAGREES with role prompting as an accuracy aid. Measures factual accuracy, not tone or scope-setting, which is how a chatbot persona is usually used."
+  status: candidate
+- id: villamizar2025
+  category: B3
+  title: "Prompts as software engineering artifacts: a research agenda and preliminary findings"
+  authors: ["Hugo Villamizar", "Jannik Fischbach", "Alexander Korn", "Andreas Vogelsang", "Daniel Mendez"]
+  year: 2025
+  venue: "PROFES 2025 (arXiv:2509.17548, v1 22 Sep 2025)"
+  link: https://doi.org/10.48550/arXiv.2509.17548
+  type: conference-paper
+  peer_reviewed: unknown
+  also: [P1a, D1]
+  opened: abstract-only
+  access: open
+  summary: "Argues prompts need the development, documentation and maintenance given to other software artefacts; a survey of 74 software professionals in six countries found prompt use largely ad hoc and rarely reused."
+  note: "Proceedings entry and paper length not confirmed. Software engineers, not chatbot builders."
+  status: candidate
+- id: tafreshipour2025
+  category: B3
+  title: "Prompting in the wild: an empirical study of prompt evolution in software repositories"
+  authors: ["Mahan Tafreshipour", "Aaron Imani", "Eric Huang", "Eduardo Almeida", "Thomas Zimmermann", "Iftekhar Ahmed"]
+  year: 2025
+  venue: "MSR 2025 (arXiv:2412.17298 v2)"
+  link: https://doi.org/10.48550/arXiv.2412.17298
+  type: conference-paper
+  peer_reviewed: yes
+  also: [P1a, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Analyses 1,262 prompt changes across 243 GitHub repositories: only 21.9% are documented in commit messages and changes can cause inconsistencies between prompts and model responses."
+  note: "Proceedings entry not confirmed."
+  status: candidate
+
+# ---------- C: data for functions ----------
+- id: lewis2020
+  category: C1
+  title: "Retrieval-augmented generation for knowledge-intensive NLP tasks"
+  authors: ["Patrick Lewis", "Ethan Perez", "Aleksandra Piktus", "Fabio Petroni", "Vladimir Karpukhin", "others"]
+  year: 2020
+  venue: "NeurIPS 2020 (arXiv:2005.11401 v4)"
+  link: https://doi.org/10.48550/arXiv.2005.11401
+  type: conference-paper
+  peer_reviewed: yes
+  also: [D1]
+  opened: abstract-only
+  access: open
+  summary: "Introduces RAG: a seq2seq model with a dense retriever over Wikipedia; state of the art on three open-domain QA tasks and more specific, diverse and factual text than a parametric-only baseline."
+  note: "The storyboard's per-function data (reference spreadsheets, a router) is not this kind of retrieval: a contrast case as well as a source."
+  status: candidate
+- id: wu2024clasheval
+  category: C1
+  title: "ClashEval: quantifying the tug-of-war between an LLM's internal prior and external evidence"
+  authors: ["Kevin Wu", "Eric Wu", "James Zou"]
+  year: 2024
+  venue: "arXiv:2404.10198 (v3 Feb 2025)"
+  link: https://doi.org/10.48550/arXiv.2404.10198
+  type: preprint
+  peer_reviewed: no
+  also: [Z1, X2]
+  opened: abstract-only
+  access: open
+  summary: "Six LLMs given retrieved content containing errors, on over 1,200 questions in six domains, adopt the incorrect content, overriding their own correct answer, more than 60% of the time."
+  note: "Evidence that supplied data can hurt. The pooled figure is from the abstract; what it pools was not checked."
+  status: candidate
+- id: shi2023
+  category: C1
+  title: "Large language models can be easily distracted by irrelevant context"
+  authors: ["Freda Shi", "Xinyun Chen", "Kanishka Misra", "Nathan Scales", "David Dohan", "others"]
+  year: 2023
+  venue: "ICML 2023 (arXiv:2302.00093 v3)"
+  link: https://doi.org/10.48550/arXiv.2302.00093
+  type: conference-paper
+  peer_reviewed: yes
+  also: [B1]
+  opened: abstract-only
+  access: open
+  summary: "Adding irrelevant sentences to grade-school maths problems (GSM-IC) sharply lowers accuracy; an instruction to ignore irrelevant information helps somewhat."
+  note: "Maths problems, not health data. Bears on giving a function only the data it needs. Cut candidate."
+  status: candidate
+- id: xiong2024
+  category: C1
+  title: "Benchmarking retrieval-augmented generation for medicine"
+  authors: ["Guangzhi Xiong", "Qiao Jin", "Zhiyong Lu", "Aidong Zhang"]
+  year: 2024
+  venue: "arXiv:2402.13178"
+  link: https://doi.org/10.48550/arXiv.2402.13178
+  type: preprint
+  peer_reviewed: no
+  also: [X2, B4]
+  opened: abstract-only
+  access: open
+  summary: "MIRAGE benchmark (7,663 questions) and MedRAG toolkit, tested across 41 combinations of corpora, retrievers and LLMs; MedRAG raises accuracy of six LLMs by up to 18% over chain-of-thought prompting; lost-in-the-middle effects reported in medical RAG."
+  note: "Medical exam-style questions, not risk explanation."
+  status: candidate
+- id: gebru2021
+  category: C2
+  title: "Datasheets for datasets"
+  authors: ["Timnit Gebru", "Jamie Morgenstern", "Briana Vecchione", "Jennifer Wortman Vaughan", "Hanna Wallach", "Hal Daumé III", "Kate Crawford"]
+  year: 2021
+  venue: "Communications of the ACM, December 2021 (arXiv:1803.09010 v8; first version 2018)"
+  link: https://doi.org/10.48550/arXiv.1803.09010
+  type: journal-article
+  peer_reviewed: yes
+  also: [Z2]
+  opened: abstract-only
+  access: open
+  summary: "Proposes documenting each dataset with a datasheet covering motivation, composition, collection process and recommended uses."
+  note: "CACM volume, pages and DOI not on the arXiv page: look them up before citing the journal version."
+  status: candidate
+- id: mitchell2019
+  category: C2
+  title: "Model cards for model reporting"
+  authors: ["Margaret Mitchell", "Simone Wu", "Andrew Zaldivar", "Parker Barnes", "Lucy Vasserman", "others"]
+  year: 2019
+  venue: "FAT* '19, Atlanta, 29-31 January 2019 (arXiv:1810.03993)"
+  link: https://doi.org/10.1145/3287560.3287596
+  type: conference-paper
+  peer_reviewed: yes
+  also: [D2, Z2]
+  opened: abstract-only
+  access: open (arXiv)
+  summary: "Short documents that accompany trained models and report performance across groups, intended use context and evaluation procedures."
+  note: "ACM DOI is the 'related DOI' on the arXiv page; the ACM page was not opened."
+  status: candidate
+- id: ji2023
+  category: C1
+  title: "Survey of hallucination in natural language generation"
+  authors: ["Ziwei Ji", "Nayeon Lee", "Rita Frieske", "Tiezheng Yu", "Dan Su", "others"]
+  year: 2023
+  venue: "ACM Computing Surveys (arXiv:2202.03629 v7)"
+  link: https://doi.org/10.1145/3571730
+  type: journal-article
+  peer_reviewed: yes
+  also: [X2, C3]
+  opened: abstract-only
+  access: open (arXiv)
+  summary: "Surveys how hallucination is measured and mitigated across summarisation, dialogue, question answering, data-to-text, translation and vision-language generation, and in large language models."
+  note: "Volume, issue and year to check on the ACM page (the arXiv page says 2022 for the journal)."
+  status: candidate
+- id: kasner2024
+  category: C3
+  title: "Beyond traditional benchmarks: analyzing behaviors of open LLMs on data-to-text generation"
+  authors: ["Zdeněk Kasner", "Ondřej Dušek"]
+  year: 2024
+  venue: "ACL 2024 Main Conference (arXiv:2401.10186 v3)"
+  link: https://doi.org/10.48550/arXiv.2401.10186
+  type: conference-paper
+  peer_reviewed: yes
+  also: [X2, Z1]
+  opened: abstract-only
+  access: open
+  summary: "Open LLMs write fluent zero-shot text from structured records, but human annotators and a GPT-4-based metric found over 80% of outputs contain at least one semantic error."
+  note: "Open models only; non-health records. The 80% figure is the abstract's own."
+  status: candidate
+- id: spiegelhalter2017
+  category: C3
+  title: "Risk and uncertainty communication"
+  authors: ["David Spiegelhalter"]
+  year: 2017
+  venue: "Annual Review of Statistics and Its Application, vol. 4"
+  link: https://doi.org/10.1146/annurev-statistics-010814-020148
+  type: journal-article
+  peer_reviewed: yes
+  also: [X1, Z2]
+  opened: abstract-only
+  access: "open copy https://www.repository.cam.ac.uk/handle/1810/260626"
+  summary: "Reviews how statistical risk assessments are communicated (numbers, verbal expressions, graphics, deeper uncertainty), with a focus on individual health risks."
+  note: "Pages not on the page read (a snippet said 31-60). Year inferred from the copyright line. Crossref lookup rate-limited, not checked."
+  status: candidate
+- id: trevena2013
+  category: C3
+  title: "Presenting quantitative information about decision outcomes: a risk communication primer for patient decision aid developers"
+  authors: ["Lyndal J. Trevena", "Brian J. Zikmund-Fisher", "Adrian Edwards", "Wolfgang Gaissmaier", "Mirta Galesic", "others"]
+  year: 2013
+  venue: "BMC Medical Informatics and Decision Making 13(Suppl 2):S7"
+  link: https://doi.org/10.1186/1472-6947-13-S2-S7
+  type: journal-article
+  peer_reviewed: yes
+  also: [X1]
+  opened: abstract-only
+  access: open
+  summary: "An expert consensus group of 14 identifies eleven risk-communication issues and derives principles for presenting numbers: a relevant reference class, consistent formats, avoiding '1 in x'."
+  note: "First names of authors were written from memory by the agent: check against the article."
+  status: candidate
+
+# ---------- Domain: cardiovascular risk, health chatbots ----------
+- id: lloydjones2022
+  category: X1
+  title: "Life's Essential 8: updating and enhancing the American Heart Association's construct of cardiovascular health: a presidential advisory from the American Heart Association"
+  authors: ["Donald M. Lloyd-Jones", "Norrina B. Allen", "Cheryl A. M. Anderson", "Terrie Black", "LaPrincess C. Brewer", "others"]
+  year: 2022
+  venue: "Circulation 146(5):e18-e43"
+  link: https://doi.org/10.1161/CIR.0000000000001078
+  type: journal-article
+  peer_reviewed: yes
+  also: [C3, X2]
+  opened: abstract-only
+  access: "paywalled at the publisher (403); free full text in PubMed Central per Europe PMC"
+  summary: "Updates the AHA cardiovascular-health construct to eight components (diet, activity, nicotine, sleep, BMI, lipids, glucose, blood pressure), each scored 0-100, with the composite as their unweighted average."
+  note: "Read from a Europe PMC record. Check whether the thresholds Ask-Afya uses come from this document or from the AHA's separate blood-pressure and cholesterol guidelines."
+  status: candidate
+- id: khan2024
+  category: X1
+  title: "Development and validation of the American Heart Association's PREVENT equations"
+  authors: ["Sadiya S. Khan", "Kunihiro Matsushita", "Yingying Sang", "Shoshana H. Ballew", "Morgan E. Grams", "others"]
+  year: 2024
+  venue: "Circulation 149(6):430-449"
+  link: https://doi.org/10.1161/CIRCULATIONAHA.123.067626
+  type: journal-article
+  peer_reviewed: yes
+  also: [X2]
+  opened: abstract-only
+  access: "paywalled; free author manuscript PMC10910659"
+  summary: "Sex-specific 10-year cardiovascular risk equations for US adults aged 30-79 without known cardiovascular disease, developed and validated in about 3.3 million people each; median C-statistics 0.794 in women and 0.757 in men."
+  note: "Example of an AHA risk model with a stated population outside which it does not apply. Not the logistic-regression risk age used in Ask-Afya. Cut candidate."
+  status: candidate
+- id: singhal2023
+  category: X2
+  title: "Large language models encode clinical knowledge"
+  authors: ["Karan Singhal", "Shekoofeh Azizi", "Tao Tu", "S. Sara Mahdavi", "Jason Wei", "others"]
+  year: 2023
+  venue: "Nature 620(7972):172-180"
+  link: https://doi.org/10.1038/s41586-023-06291-2
+  type: journal-article
+  peer_reviewed: yes
+  also: [Z1]
+  opened: abstract-only
+  access: "open (CC BY per Europe PMC); publisher page redirected to a login"
+  summary: "Introduces the MultiMedQA benchmark and a human evaluation framework; Flan-PaLM reaches 67.6% on MedQA, and Med-PaLM narrows the gaps but stays below clinicians."
+  note: "Read from Europe PMC only; check the 67.6% figure's units against the article. Cut candidate."
+  status: candidate
+- id: ayers2023
+  category: X2
+  title: "Comparing physician and artificial intelligence chatbot responses to patient questions posted to a public social media forum"
+  authors: ["John W. Ayers", "Adam Poliak", "Mark Dredze", "Eric C. Leas", "Zechariah Zhu", "others"]
+  year: 2023
+  venue: "JAMA Internal Medicine 183(6):589-596"
+  link: https://doi.org/10.1001/jamainternmed.2023.1838
+  type: journal-article
+  peer_reviewed: yes
+  also: [Z1]
+  opened: full-text
+  access: open (journal page loaded)
+  summary: "Licensed professionals rated ChatGPT's answers to 195 Reddit r/AskDocs questions above physician answers for quality and empathy in about 79% of comparisons; the chatbot answers were much longer."
+  note: "Checked against Crossref (authors, volume, issue). Raters were also coauthors and accuracy was not independently checked. GPT-3.5 with no data or prompt structure. Cut candidate."
+  status: candidate
+- id: bickmore2018
+  category: X2
+  title: "Patient and consumer safety risks when using conversational assistants for medical information: an observational study of Siri, Alexa, and Google Assistant"
+  authors: ["Timothy W. Bickmore", "Ha Trinh", "Stefan Olafsson", "Teresa K. O'Leary", "Reza Asadi", "Nathaniel M. Rickles", "Ricardo Cruz"]
+  year: 2018
+  venue: "Journal of Medical Internet Research 20(9):e11510"
+  link: https://doi.org/10.2196/11510
+  type: journal-article
+  peer_reviewed: yes
+  also: [Z2]
+  opened: abstract-only
+  access: open
+  summary: "Of 394 tasks given to Siri, Alexa and Google Assistant, participants completed 168 (43%); of those, 29% of reported actions could cause some harm and 16% could result in death."
+  note: "Pre-LLM voice assistants. Cut candidate."
+  status: candidate
+
+# ---------- Discussion: evaluation, oversight ----------
+- id: tam2024
+  category: Z1
+  title: "A framework for human evaluation of large language models in healthcare derived from literature review"
+  authors: ["Thomas Yu Chow Tam", "Sonish Sivarajkumar", "Sumit Kapoor", "Alisa V. Stolyar", "Katelyn Polanska", "others"]
+  year: 2024
+  venue: "npj Digital Medicine 7:258"
+  link: https://doi.org/10.1038/s41746-024-01258-7
+  type: journal-article
+  peer_reviewed: yes
+  also: [X2]
+  opened: abstract-only
+  access: "open (CC BY per Europe PMC); publisher page redirected to a login"
+  summary: "Reviews 142 studies of human evaluation of LLMs in healthcare, finds gaps in reliability and generalisability and proposes the QUEST framework (three workflow phases, five principles including expression style and persona, and safety and harm)."
+  note: "Read from Europe PMC only."
+  status: candidate
+- id: zheng2023judge
+  category: Z1
+  title: "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena"
+  authors: ["Lianmin Zheng", "Wei-Lin Chiang", "Ying Sheng", "Siyuan Zhuang", "Zhanghao Wu", "others"]
+  year: 2023
+  venue: "NeurIPS 2023 Datasets and Benchmarks Track (arXiv:2306.05685 v4)"
+  link: https://doi.org/10.48550/arXiv.2306.05685
+  type: conference-paper
+  peer_reviewed: yes
+  also: [P1a]
+  opened: abstract-only
+  access: open
+  summary: "Strong LLMs as judges of chat assistants reach over 80% agreement with human preferences but show position, verbosity and self-enhancement biases and limited reasoning."
+  note: "General chat, not health. Venue from the arXiv comment."
+  status: candidate
+- id: goddard2012
+  category: Z2
+  title: "Automation bias: a systematic review of frequency, effect mediators, and mitigators"
+  authors: ["Kate Goddard", "Abdul Roudsari", "Jeremy C. Wyatt"]
+  year: 2012
+  venue: "Journal of the American Medical Informatics Association 19(1):121-127"
+  link: https://doi.org/10.1136/amiajnl-2011-000089
+  type: journal-article
+  peer_reviewed: yes
+  also: [P1a, X2]
+  opened: abstract-only
+  access: "free copy via PubMed Central PMC3240751 (per Europe PMC)"
+  summary: "Systematic review (74 of 13,821 papers) of over-reliance on clinical decision support: over-reliance depends on trust, workload and task complexity, and design choices such as showing confidence or giving information rather than recommendations can mitigate it."
+  note: "Checked against Crossref (authors, volume, issue, pages). Predates LLMs; decision-support software, not chatbots. Cut candidate."
+  status: candidate
+
+# ---------- Not opened or only partly readable: need the author's download ----------
+- id: zamfirescu2023
+  category: B3
+  title: "Why Johnny can't prompt: how non-AI experts try (and fail) to design LLM prompts"
+  authors: ["Zamfirescu-Pereira", "Wong", "Hartmann", "Yang"]
+  year: 2023
+  venue: "CHI 2023"
+  link: https://doi.org/10.1145/3544548.3581388
+  type: conference-paper
+  peer_reviewed: yes
+  also: [A5, P1a]
+  opened: not-opened
+  access: "ACM page 403; open copy https://people.eecs.berkeley.edu/~bjoern/papers/zamfirescu-johnny-chi2023.pdf was unreadable to the tool"
+  summary: "Per the agent, studied non-experts designing chatbots with a no-code tool (BotDesigner). Participant count and findings unverified."
+  note: "Authors, DOI and venue confirmed from Crossref only. Worth having: please download."
+  status: not-opened
+- id: dabrowski2025
+  category: P1b
+  title: "Intelligent agents for requirements engineering: use, feasibility and evaluation"
+  authors: ["Dąbrowski", "Cai", "Bennaceur", "Nuseibeh", "Alrimawi"]
+  year: 2025
+  venue: "IEEE RE 2025, pp. 535-543"
+  link: https://doi.org/10.1109/RE63999.2025.00064
+  type: conference-paper
+  peer_reviewed: yes
+  also: [P1a]
+  opened: not-opened
+  access: "paywalled; open copy https://prompt-me.github.io/manuscripts/RE_25_preprint.pdf was unreadable to the tool"
+  summary: "Content not confirmed."
+  note: "DOI from search results only. Please download."
+  status: not-opened
+- id: moore2019
+  category: A1
+  title: "Conversational UX design: a practitioner's guide to the natural conversation framework"
+  authors: ["Robert J. Moore", "Raphael Arar"]
+  year: 2019
+  venue: "ACM Books"
+  link: https://doi.org/10.1145/3304087
+  type: book
+  peer_reviewed: unknown
+  also: [D1, A2]
+  opened: not-opened
+  access: "Crossref record only (monograph, no abstract); please obtain a chapter or a library copy"
+  summary: "Per the agent, adapts conversation analysis to chatbot design; the main source from linguistics and conversation analysis."
+  note: "Not opened. Authors' names as commonly given: check."
+  status: not-opened
+- id: dahlback1993
+  category: A5
+  title: "Wizard of Oz studies: why and how"
+  authors: ["Dahlbäck", "Jönsson", "Ahrenberg"]
+  year: 1993
+  venue: "Knowledge-Based Systems (per common citation); not verified"
+  link: https://www.media.mit.edu/gnl/discint00/papers/p193-dahlback.pdf
+  type: journal-article
+  peer_reviewed: unknown
+  also: [A1]
+  opened: not-opened
+  access: "scanned PDF unreadable to the tool; title and authors never seen on the page"
+  summary: "The classic Wizard of Oz reference, per the agent."
+  note: "Nothing verified. Please download and check."
+  status: not-opened
+- id: voelkel2022
+  category: A5
+  title: "Chatbot personality over repeated use (title unconfirmed)"
+  authors: ["Völkel", "others"]
+  year: 2022
+  venue: "CHI 2022"
+  link: https://www.mmi.ifi.lmu.de/pubdb/publications/pub/voelkel2022userperceptions/voelkel2022userperceptions.pdf
+  type: conference-paper
+  peer_reviewed: unknown
+  also: [A1]
+  opened: not-opened
+  access: "PDF unreadable to the tool"
+  summary: "Per a search summary, 34 participants; content not confirmed."
+  note: "Title and DOI unconfirmed. Low priority."
+  status: not-opened
+
+# ---------- Download list for the author (as requested in the contract) ----------
+to_download:
+  - {title: "Always On (Peres, Motti, Alvadia, Gouveia, 2026)", doi: "https://doi.org/10.1109/SEGAH69272.2026.11653305", needs: "abstract, method and author list (the record has no Campos)"}
+  - {title: "Truong, Hayes and Abowd (2006), Storyboarding", doi: "https://doi.org/10.1145/1142405.1142410", needs: "study sizes and results: only the abstract was read"}
+  - {title: "Zamfirescu-Pereira et al. (2023), Why Johnny can't prompt", doi: "https://doi.org/10.1145/3544548.3581388", open_copy: "https://people.eecs.berkeley.edu/~bjoern/papers/zamfirescu-johnny-chi2023.pdf", needs: "everything: not opened"}
+  - {title: "Dąbrowski et al. (2025), Intelligent agents for requirements engineering", doi: "https://doi.org/10.1109/RE63999.2025.00064", open_copy: "https://prompt-me.github.io/manuscripts/RE_25_preprint.pdf", needs: "everything: not opened"}
+  - {title: "Moore and Arar (2019), Conversational UX design", doi: "https://doi.org/10.1145/3304087", needs: "a chapter or library copy"}
+  - {title: "Suchman (1987), Plans and situated actions", needs: "a library copy: the book was not opened"}
+  - {title: "Dahlbäck, Jönsson and Ahrenberg (1993), Wizard of Oz studies", open_copy: "https://www.media.mit.edu/gnl/discint00/papers/p193-dahlback.pdf", needs: "a readable copy"}
+  - {title: "Weizenbaum (1966), ELIZA", doi: "https://doi.org/10.1145/365153.365168", open_copy: "https://cse.buffalo.edu/~rapaport/572/S02/weizenbaum.eliza.1966.pdf", needs: "the DOI and page details (ACM 403)"}
+  - {title: "Lloyd-Jones et al. (2022), Life's Essential 8", doi: "https://doi.org/10.1161/CIR.0000000000001078", needs: "full text (free on PubMed Central)"}
+  - {title: "Khan et al. (2024), PREVENT equations", doi: "https://doi.org/10.1161/CIRCULATIONAHA.123.067626", open_copy: "PMC10910659", needs: "full text"}
+  - {title: "Singhal et al. (2023), Large language models encode clinical knowledge", doi: "https://doi.org/10.1038/s41586-023-06291-2", needs: "full text (CC BY)"}
+  - {title: "Tam et al. (2024), Human evaluation framework for LLMs in healthcare", doi: "https://doi.org/10.1038/s41746-024-01258-7", needs: "full text (CC BY)"}
+  - {title: "Carroll (2000), Five reasons for scenario-based design", doi: "https://doi.org/10.1016/S0953-5438(00)00023-0", needs: "full text: abstract only"}
+  - {title: "Jain et al. (2018), Evaluating and informing the design of chatbots", doi: "https://doi.org/10.1145/3196709.3196735", needs: "full text: abstract only"}
+  - {title: "Ashktorab et al. (2019), Resilient chatbots", doi: "https://doi.org/10.1145/3290605.3300484", needs: "full text: abstract only"}
+  - {title: "Luger and Sellen (2016), Like having a really bad PA", doi: "https://doi.org/10.1145/2858036.2858288", needs: "full text: abstract only"}
+  - {title: "Wester et al. (2024), As an AI language model, I cannot", doi: "https://doi.org/10.1145/3613904.3642135", open_copy: "https://vbn.aau.dk/en/publications/as-an-ai-language-model-i-cannot-investigating-llm-denials-of-use/", needs: "participant numbers"}
+  - {title: "Ostrom, Bitner and Morgan (2008), Service blueprinting", doi: "https://cmr.berkeley.edu/2008/05/50-3-service-blueprinting-a-practical-technique-for-service-innovation/", needs: "author order, pages"}
+  - {title: "Baile et al. (2000), SPIKES", doi: "https://doi.org/10.1634/theoncologist.5-4-302", needs: "full text: abstract only"}
