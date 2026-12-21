@@ -133,9 +133,7 @@ When it came to writing, most of our work on the report was cutting. The agent o
 
 During the course students were encouraged to post drafts of their work. Feedback from the teacher on that work resulted in improvements to stage 7, where the agent now asks the user to reflect on the report against six questions, set out in the Methods: about repetition, what could be cut, too many numbers, the structure of the abstract, whether the discussion returns to the introduction, and finding a balance between looking at the data and performing the correct analysis.
 
-Reviewing the reports handed in at the end of the course led to a further change. Step 7 checks the report against itself, and what we found in the reports was about whether they worked for a reader who had not done the analysis. We added a review step before the export, so the agent now has nine steps. At step 8 the agent writes a short review of the finished report as an outside reader would give it, starting with what works. It then asks whether the abstract says what we now know that we did not know before, whether the aim of the analysis orders its questions, and whether a model fitted to simulated or interpolated data tells us anything about the world. It asks whether the test is the natural one, whether each figure shows the result that answers its question, whether a reader can say what one data point is, and where the same result appears in several versions. The user decides what to change.
-
-The course 
+Reviewing the reports handed in at the end of the course led deeper changes. We added a review step before the export, so the agent now has nine steps. 
 
 ### Evaluating the course
 
