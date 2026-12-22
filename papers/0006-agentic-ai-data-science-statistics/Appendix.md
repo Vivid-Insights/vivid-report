@@ -93,6 +93,12 @@ C evaluates the course as a whole, not the agent alone (the author, 17 December 
 - **B.** The build history of the agent: `full-history-backup` (happiness and GDP) and `forests` (deforestation), with the FRAMEWORK commits that slowed the agent down and made it ask; *How I Built This Folder*.
 - **C.** Laura van Weesep's and Robin Hollifeldt's analysis of the pre- and post-course diagnostic tests. Not yet available.
 
+**Hand-over: the evaluation is Robin's and Laura's (David, 22 December 2026).** The evaluation of the course, the `### Evaluating the course` sub-sections of the `Methods` and the `Results`, belongs to Robin Hollifeldt and Laura van Weesep. When either of them opens the paper to work on it, take them through the steps from step 1 for their part, as for a paper of their own:
+- **Step 1, their material:** the pre- and post-course diagnostic tests (Robin's two Google Forms, recorded above in `Source Material`), the reports the participants uploaded, and anything they have made from them, such as marking schemes or codings. Record each in `Source Material`, with its permission. The uploaded reports are not copied into this repository.
+- **Step 2, their point:** what the evaluation asks, what would count as an answer, and what will show it. Their sentence for the `Abstract` goes into the abstract in their own words. Record it here in `Framing`.
+- **Then their `Methods` and `Results`** under `Evaluating the course`, as steps 3 to 5 describe: the hypothesis and analysis first, then the results, with every number from a saved output.
+The rest of the paper is David's and Jens's: read it for context, and change it only when they ask.
+
 ## Literature
 
 *Step 6, and step 7 for anything new. One row per work considered: which of the three points or which paragraph it belongs to, who found it (the user or the agent), whether it was opened in full or rests on an abstract, and whether it is cited.*
