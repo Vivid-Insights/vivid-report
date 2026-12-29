@@ -135,6 +135,9 @@ During the course students were encouraged to post drafts of their work. Feedbac
 
 Reviewing the first nine reports handed in at the end of the course led to deeper changes. The same problems came up again and again, mostly about presentation rather than analysis: an abstract that said what was done but not what we now know, the same result given in many versions because the agent made each one easy to produce, figures that did not show the result their question was answered by, and measurements described only in axis labels, so that a reader could not say what one data point was. Several reports used methods their authors could not have explained, so at step 4 the agent now asks the user to say in their own words what a test estimates and assumes before it runs it. Several of the problems were also in the happiness sample report that the instructions pointed students to, so we shortened it and added the deforestation analysis as a second sample. We also added a review step before the export, so the agent now has nine steps. At step 8 the agent writes a short review of the finished report as an outside reader would give it: what works, then the big picture, the test and the figures, the design, length and numbers, and whether the discussion returns to the introduction. Its rules came from drafting the course reviews with the agent, whose first drafts sometimes overstated what a report said, so it quotes the report, checks each claim against it, and says so when the analysis is sound and the comments are about presentation.
 
+### Changes resulting from reading hand-ins
+
+
 ### Evaluating the course
 
 [TO WRITE: Step 5.]
