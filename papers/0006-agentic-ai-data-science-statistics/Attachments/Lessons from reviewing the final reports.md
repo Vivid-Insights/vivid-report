@@ -2,7 +2,7 @@
 
 A summary for writing up paper 0006, prepared at David Sumpter's request on 30 December 2026 by the agent working in `human-agentic-data-analysis`. It summarises the issues David identified when reviewing the final reports of the course *Agentic AI for Statistics and Data Science* (Uppsala University, autumn 2026), and the lessons drawn from them.
 
-**Provenance and permissions.** The reviews were written by David between 18 and 30 December 2026, with the agent drafting and checking parts of them; David edited every review and made the final decisions. The reviews and the students' reports are not in this repository and must not be copied here: they are students' work and contain personal details. This document names no student and describes the reports only by rough subject. Of the 27 submissions, 26 had been reviewed when this was written; one was still to come. The changes the reviews led to are recorded, with commit references, in `Framework Changes from Student Feedback.md` on the `main` branch of `Vivid-Insights/human-agentic-data-analysis`.
+**Provenance and permissions.** The reviews were written by David between 18 and 30 December 2026, with the agent drafting and checking parts of them; David edited every review and made the final decisions. The reviews and the students' reports are not in this repository and must not be copied here: they are students' work and contain personal details. This document names no student and describes the reports only by rough subject. All 27 submissions were reviewed. The changes the reviews led to are recorded, with commit references, in `Framework Changes from Student Feedback.md` on the `main` branch of `Vivid-Insights/human-agentic-data-analysis`.
 
 ## The reports
 
@@ -12,7 +12,7 @@ The reports covered a wide range of fields, each analysing data from the student
 - **Biology:** gene expression in algae, DNA binding in microscopy, the spatial arrangement of gene activity in tissue, the quality of sequencing libraries.
 - **Materials and energy:** carbon for sodium-ion batteries (two reports, one from a literature database the student built), alloy processing, the imaging of a porous metal layer.
 - **Earth and climate:** rock chemistry and mineral exploration, fractures in boreholes, ocean waves and wind over sea ice (two reports), a comparison of flood-impact databases, a long temperature record.
-- **Engineering and human factors:** takeover requests in a driving simulator, timing in a hardware-in-the-loop test bench, workload with a collaborative robot.
+- **Engineering and human factors:** takeover requests in a driving simulator, timing in a hardware-in-the-loop test bench, workload with a collaborative robot, grouping the electricity use of machines at an industrial site.
 - **Artificial intelligence:** memory use in chatbot conversations, classifiers for heart recordings, a benchmark for diagnosing AI failures, how neural networks respond to unfamiliar inputs.
 
 Most reports followed the agent's steps, and many were careful pieces of work. The problems below recurred across fields, which is what makes them lessons about working with an agent rather than about any one subject.
@@ -53,6 +53,7 @@ Most reports followed the agent's steps, and many were careful pieces of work. T
 - **Measures built from each other.** Two variables where one was classified partly from the other, so that a link between them is partly built in.
 - **Thin data where more was cheap.** A single one-minute run of a test bench the student controlled, or ten participants with every condition in the same order. Several reports could have used their own variability to design a better study, and did not.
 - **Simulated data.** A few reports analysed data the agent had simulated, so the analysis mostly recovered the assumptions built into the simulation. Where the simulation had a known answer, the report did not check the analysis against it.
+- **Groups presented as discovered when they were chosen.** Clustering always produces groups; one report described its groups as having "emerged" although the number of groups was a pragmatic choice and the groups changed with the analyst's settings. Stability across settings, or agreement with an independent classification, was not shown.
 - **Undocumented data.** A large literature database, built in part automatically, was the basis of one analysis, but the report did not say how it was built or how values were extracted.
 
 ### What the better reports did
